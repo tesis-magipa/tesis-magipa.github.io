@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mengenal Njeleng · E-Modul Njeleng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: buku pelajaran yang hangat dan rapi untuk siswa SMA Lombok; jelas, bersahabat, tidak ramai.
+   IDEA: setiap halaman adalah satu meja di dapur Njeleng: pita tempurung kelapa di atas, isi di atas "kain santan".
+   PICTURE: ilustrasi vektor alat dan bahan Njeleng (wajan, kelapa, parutan, botol minyak) dan molekul yang bisa digerakkan.
+   COLOUR and TYPE: cokelat tempurung dominan, putih santan dasar, emas minyak aksen, hijau daun untuk budaya, oranye bara untuk percobaan; Plus Jakarta Sans.
+   LAYOUT: kolom 880px, pita judul penuh, kotak fitur modul berikon, kartu dan tab untuk memecah materi, tombol Form di akhir. */
+:root{color-scheme:light;
+--bg:#fffdf8;--ink:#2b1d13;--muted:#6e5947;--line:#eadfce;--card:#ffffff;
+--shell:#4a2c19;--shell2:#6b4226;--shell-ink:#fbf3e6;
+--oil:#e9a91f;--oil-ink:#5a3d05;--oil-soft:#fdf1d2;
+--leaf:#2f7d4f;--leaf-soft:#e6f3ea;
+--ember:#c4581f;--ember-soft:#fbe8dc;
+--husk:#8a5a35;--husk-soft:#f4ebe0;
+--sky:#2f6fa8;--sky-soft:#e6f0f9;
+--plum:#7b4f9a;--plum-soft:#f1eaf7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:880px;margin:0 auto;padding:16px clamp(12px,3vw,24px) 40px}
+h1,h2,h3,h4{line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3.4vw,30px);font-weight:800;margin:34px 0 12px}
+h3{font-size:20px;font-weight:800;margin:26px 0 8px}
+h4{font-size:16.5px;font-weight:800;margin:18px 0 6px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:1.35em}
+li{margin-bottom:4px}
+sub,sup{line-height:0}
+b,strong{font-weight:800}
+a{color:var(--sky)}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* pita judul */
+.banner{position:relative;overflow:hidden;background:var(--shell);color:var(--shell-ink);border-radius:24px;padding:clamp(22px,4vw,36px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:center;
+ background-image:radial-gradient(circle at 92% 12%,rgba(233,169,31,.28) 0 90px,transparent 91px),radial-gradient(rgba(255,255,255,.05) 1.2px,transparent 1.3px);background-size:auto,14px 14px}
+.banner .kick{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:700;background:rgba(255,255,255,.12);padding:5px 12px;border-radius:99px;margin-bottom:12px}
+.banner h1{font-size:clamp(28px,4.6vw,44px);font-weight:800;margin-bottom:10px}
+.banner p{margin:0;opacity:.9;font-size:16.5px;max-width:52ch}
+.banner .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.banner .meta span{font-size:13.5px;font-weight:600;border:1px solid rgba(255,255,255,.28);padding:4px 10px;border-radius:99px}
+.banner .art svg{width:100%;height:auto;display:block;max-height:240px}
+@media(max-width:620px){.banner{grid-template-columns:1fr}.banner .art{order:-1;max-width:260px;margin:0 auto}}
+
+/* kotak fitur modul */
+.box{border-radius:18px;padding:18px 20px 16px;margin:20px 0;background:var(--husk-soft)}
+.box>.hd{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:800;font-size:16px}
+.box>.hd .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--husk);color:#fff;flex:none}
+.box>:last-child{margin-bottom:0}
+.box.tujuan{background:var(--husk-soft)}.box.tujuan .ic{background:var(--shell)}
+.box.amati{background:var(--oil-soft)}.box.amati .ic{background:var(--oil);color:var(--oil-ink)}
+.box.pemantik{background:var(--sky-soft)}.box.pemantik .ic{background:var(--sky)}
+.box.ingat{background:var(--card);border:2px dashed var(--husk)}.box.ingat .ic{background:var(--husk)}
+.box.tahu{background:var(--plum-soft)}.box.tahu .ic{background:var(--plum)}
+.box.kaitan{background:var(--leaf-soft)}.box.kaitan .ic{background:var(--leaf)}
+.box.selidik{background:var(--ember-soft)}.box.selidik .ic{background:var(--ember)}
+.box.contoh{background:var(--card);border:1px solid var(--line)}.box.contoh .ic{background:var(--sky)}
+.box.latih{background:var(--shell);color:var(--shell-ink)}.box.latih .ic{background:var(--oil);color:var(--oil-ink)}
+.box.refleksi{background:var(--plum-soft)}.box.refleksi .ic{background:var(--plum)}
+.box.warn{background:#fff4ec;border:1.5px solid var(--ember)}.box.warn .ic{background:var(--ember)}
+
+/* teks pendukung */
+.lead{font-size:18px;color:var(--muted)}
+.cap{font-size:14px;color:var(--muted);margin:6px 2px 0}
+.eq{font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0;overflow-x:auto;white-space:nowrap;text-align:center;font-weight:600}
+.tbl{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--husk-soft);font-weight:800}
+tr:last-child td{border-bottom:0}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{font-size:14px;font-weight:700;padding:5px 12px;border-radius:99px;background:var(--husk-soft);border:1px solid var(--line)}
+.tag{display:inline-block;font-size:12.5px;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--oil-soft);color:var(--oil-ink);white-space:nowrap}
+.tag.g{background:var(--leaf-soft);color:var(--leaf)}.tag.b{background:var(--sky-soft);color:var(--sky)}
+
+/* kartu */
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin:14px 0}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.card h4{margin-top:0}
+.card .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--husk-soft);color:var(--shell);margin-bottom:8px}
+.flip{position:relative;cursor:pointer;min-height:200px;perspective:900px;border-radius:16px;outline:none}
+.flip>div{position:absolute;inset:0;border-radius:16px;padding:14px 16px 34px;font-size:15px;backface-visibility:hidden;transition:transform .5s;overflow:auto}
+.flip .f{background:var(--card);border:1px solid var(--line)}
+.flip .b{background:var(--shell);color:var(--shell-ink);transform:rotateY(180deg);font-size:15px}
+.flip.on .f{transform:rotateY(-180deg)}.flip.on .b{transform:rotateY(0)}
+.flip .hint{position:absolute;right:12px;bottom:10px;font-size:12.5px;color:var(--muted)}
+.flip:focus-visible{box-shadow:0 0 0 3px var(--oil)}
+
+/* tombol dan kontrol */
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:9px 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--husk)}
+.btn.pri{background:var(--shell);color:var(--shell-ink);border-color:var(--shell)}
+.btn.oil{background:var(--oil);color:var(--oil-ink);border-color:var(--oil)}
+.btn.sm{min-height:38px;padding:6px 14px;font-size:14px}
+.btn.form{background:var(--oil);color:var(--oil-ink);border-color:var(--oil);font-size:16px}
+.btn.form.pending{background:var(--husk-soft);color:var(--muted);border-style:dashed;border-color:var(--husk);cursor:default;flex-wrap:wrap}
+.btn.form.pending small{display:block;width:100%;font-weight:600;font-size:12.5px}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--oil);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+input[type=range]{width:100%;accent-color:var(--oil);height:40px}
+input[type=number],select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;min-height:44px}
+label.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}
+label.chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--leaf);flex:none}
+label.chk input:checked+span{text-decoration:line-through;color:var(--muted)}
+
+/* tab */
+.tabs{margin:14px 0}
+.tablist{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tablist button{flex:none;font:inherit;font-size:15px;font-weight:700;min-height:42px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tablist button[aria-selected=true]{background:var(--shell);color:var(--shell-ink);border-color:var(--shell)}
+.tabpanel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:8px}
+.tabpanel[hidden]{display:none}
+
+/* langkah bertahap */
+.steps ol{list-style:none;padding:0;counter-reset:s;margin:0}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 50px;border-bottom:1px dashed var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:34px;height:34px;border-radius:50%;background:var(--shell);color:var(--shell-ink);display:grid;place-items:center;font-weight:800;font-size:14px}
+.steps li.hide{display:none}
+.steps .row{margin-top:10px}
+
+/* rincian */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0}
+summary{cursor:pointer;padding:12px 16px;font-weight:700;min-height:44px}
+details>div{padding:0 16px 14px}
+
+/* tebak / umpan balik */
+.mcq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.mcq .opts{display:grid;gap:8px;margin-top:8px}
+.mcq .opts button{text-align:left;font:inherit;font-size:15.5px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;min-height:44px;color:var(--ink)}
+.mcq .opts button.ok{background:var(--leaf-soft);border-color:var(--leaf)}
+.mcq .opts button.no{background:var(--ember-soft);border-color:var(--ember)}
+.fb{font-size:15px;margin-top:8px;min-height:1.2em}
+.fb.ok{color:var(--leaf);font-weight:700}.fb.no{color:var(--ember);font-weight:700}
+
+/* permainan pilah */
+.sort .pool{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border:2px dashed var(--line);border-radius:14px;min-height:60px;background:#fff}
+.token{font:inherit;font-size:15px;font-weight:700;padding:8px 14px;border-radius:99px;border:1.5px solid var(--husk);background:var(--husk-soft);color:var(--ink);cursor:grab;min-height:42px}
+.token.sel{background:var(--oil);border-color:var(--oil-ink)}
+.token.done{cursor:default;background:var(--leaf-soft);border-color:var(--leaf)}
+.token.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bins{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin-top:12px}
+.bin{border-radius:14px;padding:10px;background:var(--card);border:1.5px solid var(--line);cursor:pointer;min-height:110px}
+.bin.hover{border-color:var(--oil);background:var(--oil-soft)}
+.bin b{display:block;margin-bottom:8px}
+.bin .drop{display:flex;flex-wrap:wrap;gap:6px}
+
+/* grafik batang HTML */
+.bars{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:14px 0}
+.bar{display:grid;grid-template-columns:8em minmax(0,1fr) 6.4em;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.bar .t{position:relative;height:14px;background:var(--husk-soft);border-radius:99px}
+.bar .t i{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--husk)}
+.bar .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* gambar */
+.fig{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin:14px 0}
+.fig svg{display:block;width:100%;height:auto}
+.stage{font-weight:800;color:var(--shell);margin-top:6px}
+.stage small{display:block;font-weight:500;color:var(--muted);font-size:14.5px}
+
+/* penutup halaman */
+.endnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media(max-width:600px){body{font-size:16px}table{font-size:13.5px}.bar{grid-template-columns:6.2em minmax(0,1fr) 5.6em}
+.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7.8em;margin-inline-start:-8.2em;font-weight:700;color:var(--muted)}.stack td:empty{display:none}}
+
+/* Google Form dalam dropdown */
+.gf{background:var(--card);border:1.5px solid var(--oil);border-radius:16px;margin:14px 0;overflow:hidden;color:var(--ink)}
+.gf>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:56px;background:var(--oil);color:var(--oil-ink);font-weight:800;font-size:16px;cursor:pointer}
+.gf>summary::-webkit-details-marker{display:none}
+.gf .gfic{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.45);display:grid;place-items:center;flex:none}
+.gf .gft{flex:1}
+.gf .gfchev{width:12px;height:12px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);transition:transform .2s;margin-right:6px}
+.gf[open] .gfchev{transform:rotate(225deg)}
+.gf .gfbody{padding:10px}
+.gf iframe{display:block;width:100%;height:min(1400px,85vh);min-height:620px;border:0;border-radius:10px;background:#fff}
+.gf .gfnote{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:8px 4px 2px}
+.gf .gfwait{padding:18px;border:2px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted)}
+.box.latih .gf{border-color:var(--oil)}
+
+
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:14px 0}
+.values div{background:var(--leaf-soft);border-radius:14px;padding:12px 14px}
+.values b{display:block;color:var(--leaf)}
+.values span{font-size:14px;color:var(--muted)}
+.tl{display:flex;gap:6px;overflow-x:auto;padding:6px 2px 10px;scroll-snap-type:x mandatory}
+.tl button{flex:1 0 92px;scroll-snap-align:start;font:inherit;font-size:13px;font-weight:700;line-height:1.3;padding:10px 6px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;justify-items:center;gap:6px;min-height:96px}
+.tl button .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--husk-soft);color:var(--shell);font-weight:800}
+.tl button[aria-selected=true]{background:var(--shell);color:var(--shell-ink);border-color:var(--shell)}
+.tl button[aria-selected=true] .n{background:var(--oil);color:var(--oil-ink)}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:6px}
+.detail .pic{background:var(--shell);border-radius:16px;padding:10px}
+.detail .pic svg{width:100%;height:auto;display:block}
+.detail h3{margin:0 0 8px}
+.detail dl{margin:0}.detail dt{font-size:13px;font-weight:800;color:var(--muted);margin-top:8px}.detail dd{margin:2px 0 0}
+@media(max-width:620px){.detail{grid-template-columns:1fr}}
+.ess{background:var(--oil-soft);border-radius:20px;padding:22px 24px;margin:22px 0}
+.ess span{font-size:14px;font-weight:700;color:var(--oil-ink)}
+.ess p{font-size:clamp(19px,2.6vw,23px);font-weight:800;line-height:1.3;margin:6px 0 14px}
+
+
+.topbar{position:sticky;top:0;z-index:50;background:#4a2c19;color:#fbf3e6;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.topbar .in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px clamp(12px,3vw,24px);min-height:52px}
+.topbar a.home{color:inherit;text-decoration:none;font-weight:800;font-size:15px;line-height:1.2;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar a.home small{display:block;font-weight:500;opacity:.8;font-size:12px}
+.topbar .nb{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;min-width:40px;padding:0 12px;border-radius:99px;border:1.5px solid rgba(251,243,230,.45);background:transparent;color:inherit;font:inherit;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
+.topbar .nb[aria-disabled=true]{opacity:.35;pointer-events:none}
+.topbar .nb.menu{background:#e9a91f;color:#2b1d13;border-color:#e9a91f}
+.navdrw{position:fixed;inset:0;z-index:60;display:none}
+.navdrw.open{display:block}
+.navdrw .sh{position:absolute;inset:0;background:rgba(30,18,10,.5)}
+.navdrw .pn{position:absolute;top:0;right:0;bottom:0;width:min(360px,88vw);background:#fffdf8;overflow:auto;padding:16px 16px 40px;box-shadow:-6px 0 24px rgba(0,0,0,.2)}
+.navdrw h2{font-size:18px;margin:4px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.navdrw h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6e5947;margin:16px 0 6px}
+.navdrw a{display:block;padding:9px 12px;border-radius:10px;color:#2b1d13;text-decoration:none;font-weight:600;font-size:15px}
+.navdrw a:hover{background:#f6ecdc}
+.navdrw a.cur{background:#e9a91f;color:#2b1d13}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:880px;margin:0 auto;padding:0 clamp(12px,3vw,24px) 32px}
+.pager a{flex:1 1 220px;display:block;border:1px solid #eadfce;border-radius:14px;padding:10px 14px;color:#2b1d13;text-decoration:none;background:#fff}
+.pager a small{display:block;color:#6e5947;font-size:12px}
+.pager a b{font-size:15px}
+.pager a.nx{text-align:right}
+footer.sf{text-align:center;color:#6e5947;font-size:13px;padding:0 16px 28px}
+
+</style></head><body><nav class="topbar"><div class="in"><a class="home" href="index.html">E-Modul Makromolekul<small>Terintegrasi Budaya Njeleng</small></a><a class="nb" href="02-pendahuluan.html" aria-label="Halaman sebelumnya">&#8592;</a><a class="nb" href="04-0-kp1.html" aria-label="Halaman berikutnya">&#8594;</a><button class="nb menu" type="button" onclick="document.getElementById('navdrw').classList.add('open')">&#9776; Menu</button></div></nav><div class="navdrw" id="navdrw"><div class="sh" onclick="this.parentNode.classList.remove('open')"></div><div class="pn"><h2>Daftar Isi <button class="nb" style="color:#2b1d13;border-color:#eadfce" type="button" onclick="document.getElementById('navdrw').classList.remove('open')">&#10005;</button></h2><h3>Pembuka</h3><a href="index.html">Beranda</a><a href="02-pendahuluan.html">Pendahuluan</a><a href="03-mengenal-njeleng.html" class=cur>Mengenal Njeleng</a><h3>KP 1 · Makromolekul dan Lipid</h3><a href="04-0-kp1.html">KP 1 Makromolekul dan Lipid</a><a href="04-1-makromolekul.html">Makromolekul dan Polimer</a><a href="04-2-biomolekul.html">Biomolekul</a><a href="04-3-lipid.html">Struktur dan Sifat Lipid</a><a href="04-4-menyelidiki-1.html">Ayo Menyelidiki 1</a><a href="04-5-latihan-1.html">Contoh Soal dan Latihan 1</a><h3>KP 2 · Protein, Reaksi Lipid, Maillard</h3><a href="05-0-kp2.html">KP 2 Protein, Reaksi Lipid, dan Maillard</a><a href="05-1-protein.html">Protein dan Denaturasi</a><a href="05-2-reaksi-lipid.html">Reaksi Lipid</a><a href="05-3-maillard.html">Reaksi Maillard</a><a href="05-4-menyelidiki-2.html">Ayo Menyelidiki 2</a><a href="05-5-latihan-2.html">Contoh Soal dan Latihan 2</a><h3>KP 3 · Proyek Njeleng</h3><a href="06-0-kp3.html">KP 3 Proyek Njeleng</a><a href="06-1-tahap-1-2.html">Tahap 1 dan 2 Proyek</a><a href="06-2-tahap-3-4.html">Tahap 3 dan 4 Proyek</a><a href="06-3-tahap-5.html">Tahap 5 Proyek</a><a href="06-4-tahap-6.html">Tahap 6 Refleksi</a><h3>Penutup</h3><a href="07-rangkuman.html">Rangkuman</a><a href="08-glosarium.html">Glosarium</a><a href="09-uji-kompetensi.html">Uji Kompetensi</a><a href="10-tentang.html">Tentang E-Modul</a></div></div><main class="wrap">
+
+<header class="banner"><div><span class="kick">Wacana budaya lokal</span><h1>Mengenal Njeleng</h1><p>Tradisi masyarakat Sasak di Lombok mengolah santan menjadi minyak kelapa, dan kimia yang tersembunyi di setiap tahapnya.</p><div class="meta"><span>Budaya Sasak</span><span>8 tahap</span><span>Pertanyaan esensial</span></div></div><div class="art" data-art="wok"></div></header>
+
+<h2>Njeleng di desa-desa Lombok</h2>
+<p>Di banyak desa di Lombok, masyarakat Sasak masih membuat minyak kelapa sendiri melalui tradisi yang disebut <b>Njeleng</b>. Prosesnya dimulai dengan memilih kelapa tua, lalu memarut daging buahnya dan memerasnya untuk mendapatkan santan. Santan didiamkan beberapa saat, kemudian dipanaskan sambil terus diaduk. Setelah cukup lama, santan berubah menjadi minyak bening dan ampas berwarna kecokelatan. Minyak lalu didinginkan dan disaring (Anwar et al., 2023).</p>
+<p>Bagi masyarakat, Njeleng bukan sekadar cara membuat minyak, tetapi juga mencerminkan nilai-nilai berikut.</p>
+<div class="values">
+ <div><b>Kesabaran</b><span>Santan dipanaskan dan diaduk lama sampai minyak keluar.</span></div>
+ <div><b>Ketelitian</b><span>Api dan lama pemanasan dijaga agar ampas tidak gosong.</span></div>
+ <div><b>Kebersamaan</b><span>Tanyakan kepada pembuat minyak: siapa saja yang ikut bekerja?</span></div>
+ <div><b>Gotong royong</b><span>Tanyakan pula bagaimana tugas memarut, memeras, dan mengaduk dibagi.</span></div>
+</div>
+<p class="cap">Lengkapi nilai-nilai ini dengan cerita dari pembuat minyak di daerahmu saat Tahap 1 proyek.</p>
+
+<h2>Kimia di balik setiap tahap</h2>
+<p>Proses yang tampak sederhana ini menyimpan banyak pertanyaan kimia. Mengapa santan putih bisa berubah menjadi minyak bening? Mengapa ampasnya cokelat dan harum? Mengapa minyak kelapa bisa membeku di tempat dingin, lalu lama-lama berbau tengik? Klik setiap tahap untuk menjelajahinya.</p>
+<div class="tl" id="tl" role="tablist" aria-label="Tahap Njeleng"></div>
+<div class="detail" id="det" aria-live="polite"></div>
+<div class="row"><button class="btn sm" id="prev" type="button">Tahap sebelumnya</button><button class="btn sm pri" id="nextS" type="button">Tahap berikutnya</button></div>
+
+<div class="ess">
+ <span>Pertanyaan esensial</span>
+ <p>Bagaimana cara menghasilkan minyak kelapa Njeleng yang berkualitas baik, tahan lama, dan bernilai jual?</p>
+ <p style="font-size:16px;font-weight:500;margin-bottom:14px">Tuliskan dugaan awalmu sebelum mulai belajar. Kamu akan menjawabnya lagi di akhir proyek dan membandingkan keduanya.</p>
+ <details class="gf" data-gform="dugaan-awal"><summary><span class="gfic" data-ic="upload"></span><span class="gft">Kirim dugaan awal</span><span class="gfchev" aria-hidden="true"></span></summary><div class="gfbody"></div></details>
+</div>
+<div class="endnav"><span>E-Modul Makromolekul Terintegrasi Budaya Njeleng</span><a class="btn pri" data-page="04-0-kp1">Lanjut: Kegiatan Pembelajaran 1 <span data-ic="arrow" style="display:inline-flex"></span></a></div>
+
+</main><div class="pager"><a href="02-pendahuluan.html"><small>&#8592; Sebelumnya</small><b>Pendahuluan</b></a><a class="nx" href="04-0-kp1.html"><small>Berikutnya &#8594;</small><b>KP 1 Makromolekul dan Lipid</b></a></div><footer class="sf">E-Modul Makromolekul Terintegrasi Budaya Njeleng · Sura Juddin · Universitas Mataram</footer>
+<script>
+const NJ={"forms": {"dugaan-awal": "https://docs.google.com/forms/d/e/1FAIpQLSd8KjIPa0_ybzSY9he539bQCpkkfOqqM4NhBU65Z3kJTjhN6Q/viewform", "dugaan-kp1": "https://docs.google.com/forms/d/e/1FAIpQLScL0qbQaobeZiVN7v6KU8gmVxq5N-XOQ2_l6i4uyY9a1YC_IQ/viewform", "lkpd-1": "https://docs.google.com/forms/d/e/1FAIpQLSeo8PvbVYq0_JquUMPb_mLFS5dZwKbGADnXPaw7cofp44z3TA/viewform", "cek-kp1": "https://docs.google.com/forms/d/e/1FAIpQLScuJ8fIynDpwv8XCTQKJlqmfCbqwSVgeMIhsgfnesCKlNickg/viewform", "latihan-1": "https://docs.google.com/forms/d/e/1FAIpQLSfCFnO7HdDjT3SOj3_iUxNMC3xkaksMef_oHuyGkeeP8gLy_w/viewform", "dugaan-kp2": "https://docs.google.com/forms/d/e/1FAIpQLSea2cVNnrzzFJ8LI6gMVx9aUBM4p69HMyjva3skF0Hj9Q4TOg/viewform", "lkpd-2": "https://docs.google.com/forms/d/e/1FAIpQLSfvcNTIRcSAM4HymS99DM7VVdNplHd7uEbtiZJNNCkmY2jS9g/viewform", "cek-kp2": "https://docs.google.com/forms/d/e/1FAIpQLSckeRFhiwqQjbHivjlE3mUo7g_xCGL1NcOgsgv3K4X9WGr4Ng/viewform", "latihan-2": "https://docs.google.com/forms/d/e/1FAIpQLScgE5kIeOPmR005k4SCto2n9Z-FO5OP8GVaf--daovzXbg70A/viewform", "tahap-1": "https://docs.google.com/forms/d/e/1FAIpQLSdOOTFZdWoQaGn4-VvGoT0CLAjVWXLwXfZNHK4UK-XmCkdc5A/viewform", "tahap-2": "https://docs.google.com/forms/d/e/1FAIpQLSd-waOGoCxzOYSdqqTudxxFjdkDDPX53iJuS-eLxNTcj0kXcw/viewform", "tahap-4": "https://docs.google.com/forms/d/e/1FAIpQLSdniTGDXwa26hBTLis-qgZrmmirPK4pv1a-PDOcdrlkT7nvCQ/viewform", "tahap-5": "https://docs.google.com/forms/d/e/1FAIpQLSddxgFKqkro5TwSNUirgDayVr21xzFFG0SdprH9M01UnNFnkA/viewform", "tahap-6": "https://docs.google.com/forms/d/e/1FAIpQLSdGACNrUmoy6RMNu2M6Su1CuOpF5TWB2PHwJqRyFFF6BUE3bA/viewform", "tanggapan": "https://docs.google.com/forms/d/e/1FAIpQLSemmA1kJ2XwbRQxi2Vl30l4uZE5bsXpATsvUNTF58lF4ZaCPg/viewform", "uji-kompetensi": "https://docs.google.com/forms/d/e/1FAIpQLScGOAjwkfb2cWCOhTEQYGi-qhs4yOGqulTKqanL6DFSQVqh7g/viewform"}, "pages": {"01-beranda": "index.html", "02-pendahuluan": "02-pendahuluan.html", "03-mengenal-njeleng": "03-mengenal-njeleng.html", "04-0-kp1": "04-0-kp1.html", "04-1-makromolekul": "04-1-makromolekul.html", "04-2-biomolekul": "04-2-biomolekul.html", "04-3-lipid": "04-3-lipid.html", "04-4-menyelidiki-1": "04-4-menyelidiki-1.html", "04-5-latihan-1": "04-5-latihan-1.html", "05-0-kp2": "05-0-kp2.html", "05-1-protein": "05-1-protein.html", "05-2-reaksi-lipid": "05-2-reaksi-lipid.html", "05-3-maillard": "05-3-maillard.html", "05-4-menyelidiki-2": "05-4-menyelidiki-2.html", "05-5-latihan-2": "05-5-latihan-2.html", "06-0-kp3": "06-0-kp3.html", "06-1-tahap-1-2": "06-1-tahap-1-2.html", "06-2-tahap-3-4": "06-2-tahap-3-4.html", "06-3-tahap-5": "06-3-tahap-5.html", "06-4-tahap-6": "06-4-tahap-6.html", "07-rangkuman": "07-rangkuman.html", "08-glosarium": "08-glosarium.html", "09-uji-kompetensi": "09-uji-kompetensi.html", "10-tentang": "10-tentang.html"}};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem('njl:'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('njl:'+k,v)}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ikon */
+const ICONS={
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+question:'<circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.3a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.6-2.8 4.2"/><path d="M12 17.6h.01"/>',
+book:'<path d="M3 5.5C3 4.7 3.7 4 4.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H3z"/><path d="M21 5.5c0-.8-.7-1.5-1.5-1.5H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h7z"/>',
+star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.6.6.8 1.4.8 2.4h6c0-1 .2-1.8.8-2.4A6 6 0 0 0 12 3z"/>',
+leaf:'<path d="M12 21v-9"/><path d="M12 12C9.5 7.5 5.5 6 2 7c3.5 1.2 6.8 3 10 5z"/><path d="M12 12c2.5-4.5 6.5-6 10-5-3.5 1.2-6.8 3-10 5z"/><path d="M12 12c-.6-4.4-2.6-7.4-6-9 2.4 2.4 4.4 5.4 6 9z"/><path d="M12 12c.6-4.4 2.6-7.4 6-9-2.4 2.4-4.4 5.4-6 9z"/>',
+flask:'<path d="M9 3h6M10 3v6.2L4.6 18.4A2 2 0 0 0 6.3 21.4h11.4a2 2 0 0 0 1.7-3L14 9.2V3"/><path d="M7.2 15h9.6"/>',
+pencil:'<path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-4-4L4 16z"/><path d="M14 6l4 4"/>',
+check:'<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12.3l2.8 2.8L16.3 9"/>',
+mirror:'<ellipse cx="12" cy="9" rx="6" ry="7"/><path d="M12 16v5M8.5 21h7"/><path d="M9.5 6.5c.7-.9 1.6-1.4 2.5-1.5"/>',
+alert:'<path d="M12 3.5L2.5 20h19z"/><path d="M12 10v4.5M12 17.4h.01"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+upload:'<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
+arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+calc:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h3.5"/>',
+search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.2A5 5 0 0 1 21.5 19"/>',
+calendar:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+map:'<path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
+play:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/>',
+fire:'<path d="M12 21c-3.9 0-6.5-2.6-6.5-6 0-3.4 2.6-5.3 3.6-8.5 1.6 1.5 2.1 3 2.1 4.5 1-1 1.6-2.6 1.5-4.5 3 2.2 5.8 5.2 5.8 8.5 0 3.4-2.6 6-6.5 6z"/>',
+drop:'<path d="M12 3c3.5 4.6 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.4 6-11z"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
+$$('[data-ic]').forEach(e=>e.innerHTML=ic(e.dataset.ic));
+
+/* ilustrasi */
+const ART={
+wok:`<svg viewBox="0 0 320 220" role="img" aria-label="Wajan Njeleng di atas tungku">
+<ellipse cx="160" cy="204" rx="130" ry="10" fill="#000" opacity=".22"/>
+<rect x="88" y="168" width="144" height="34" rx="6" fill="#2a170b"/><rect x="98" y="176" width="124" height="20" rx="4" fill="#3d2414"/>
+<path d="M130 170c-8-12-2-22 6-30 0 10 6 12 8 20 4-10 10-14 10-26 10 10 14 22 8 36z" fill="#e8692e"/><path d="M168 170c-6-10 0-18 6-24 0 8 4 10 6 16 4-6 6-10 6-18 8 8 10 18 4 26z" fill="#f2b632"/>
+<path d="M50 112 Q160 196 270 112Z" fill="#fbf6ea"/><path d="M62 120 Q160 166 258 120" fill="none" stroke="#f2b632" stroke-width="7" opacity=".9"/>
+<path d="M50 112 Q160 196 270 112" fill="none" stroke="#1e130a" stroke-width="8" stroke-linecap="round"/><path d="M36 110h-24M284 110h24" stroke="#1e130a" stroke-width="8" stroke-linecap="round"/>
+<g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"><path d="M130 96c-9-12 9-20 0-32"/><path d="M162 92c-9-12 9-20 0-32"/><path d="M194 96c-9-12 9-20 0-32"/></g></svg>`,
+kelapa:`<svg viewBox="0 0 320 220" role="img" aria-label="Buah kelapa tua dan belahannya">
+<ellipse cx="160" cy="200" rx="120" ry="10" fill="#000" opacity=".2"/>
+<path d="M60 40c30-24 70-26 100-16-34 0-58 12-80 34z" fill="#3f8f5a"/><path d="M150 26c30-14 66-8 92 12-30-6-58-4-84 6z" fill="#2f7d4f"/>
+<circle cx="120" cy="130" r="64" fill="#6b4226"/><circle cx="104" cy="112" r="6" fill="#3a2214"/><circle cx="124" cy="104" r="6" fill="#3a2214"/><circle cx="116" cy="126" r="6" fill="#3a2214"/>
+<path d="M120 70c-20 18-30 40-30 60" stroke="#57341d" stroke-width="3" fill="none"/>
+<path d="M178 150a52 30 0 0 0 104 0z" fill="#7a4a2a"/><ellipse cx="230" cy="150" rx="52" ry="16" fill="#fbf6ea"/><ellipse cx="230" cy="150" rx="40" ry="10" fill="#efe3c9"/></svg>`,
+parut:`<svg viewBox="0 0 320 220" role="img" aria-label="Parutan kelapa dan santan">
+<ellipse cx="160" cy="204" rx="130" ry="10" fill="#000" opacity=".2"/>
+<rect x="40" y="40" width="120" height="150" rx="14" fill="#a8743f" transform="rotate(-8 100 115)"/><g transform="rotate(-8 100 115)" fill="#7a4f27">${Array.from({length:30},(_,i)=>`<circle cx="${62+(i%5)*19}" cy="${66+Math.floor(i/5)*20}" r="3"/>`).join('')}</g>
+<path d="M176 170c0-30 18-44 52-44s52 14 52 44z" fill="#7a4a2a"/><ellipse cx="228" cy="170" rx="52" ry="14" fill="#fbf6ea"/>
+<g fill="#fbf6ea">${Array.from({length:10},(_,i)=>`<rect x="${168+i*11}" y="${190+(i%2)*4}" width="8" height="3" rx="1.5" transform="rotate(${i*17} ${172+i*11} 192)"/>`).join('')}</g></svg>`,
+botol:`<svg viewBox="0 0 320 220" role="img" aria-label="Botol kaca berisi minyak kelapa">
+<ellipse cx="160" cy="206" rx="100" ry="9" fill="#000" opacity=".2"/>
+<rect x="138" y="20" width="44" height="22" rx="5" fill="#6b4226"/><path d="M144 42h32v22c0 6 22 16 22 34v94a10 10 0 0 1-10 10h-56a10 10 0 0 1-10-10V98c0-18 22-28 22-34z" fill="#fff" opacity=".35" stroke="#fbf3e6" stroke-width="3"/>
+<path d="M126 110h68v82a8 8 0 0 1-8 8h-52a8 8 0 0 1-8-8z" fill="#f2b632" opacity=".9"/><rect x="132" y="130" width="56" height="40" rx="6" fill="#fbf3e6"/>
+<path d="M146 150c6-10 22-10 28 0" stroke="#2f7d4f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M150 106c6 2 14 2 20 0" stroke="#fff" stroke-width="3" opacity=".6"/>
+<circle cx="236" cy="168" r="30" fill="#6b4226"/><path d="M60 180c10-30 30-40 50-40" stroke="#2f7d4f" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`,
+molekul:`<svg viewBox="0 0 320 220" role="img" aria-label="Rantai molekul polimer">
+<g stroke="#fbf3e6" stroke-width="5" opacity=".7"><path d="M40 150L80 110L120 150L160 110L200 150L240 110L280 150"/></g>
+${[[40,150],[80,110],[120,150],[160,110],[200,150],[240,110],[280,150]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i%3==1?20:16}" fill="${i%3==1?'#f2b632':'#fbf6ea'}"/>`).join('')}
+<circle cx="80" cy="60" r="10" fill="#7fc596"/><circle cx="240" cy="60" r="10" fill="#7fc596"/><path d="M80 70v20M240 70v20" stroke="#fbf3e6" stroke-width="4" opacity=".7"/></svg>`,
+tabung:`<svg viewBox="0 0 320 220" role="img" aria-label="Tabung reaksi pada rak">
+<ellipse cx="160" cy="206" rx="120" ry="9" fill="#000" opacity=".2"/>
+${[['#fbf6ea',60],['#3b3f8f',110],['#c4581f',160],['#7b4f9a',210],['#f2b632',260]].map(([c,x])=>`<rect x="${x-14}" y="40" width="28" height="140" rx="14" fill="#fff" opacity=".3" stroke="#fbf3e6" stroke-width="2.5"/><rect x="${x-11}" y="110" width="22" height="67" rx="11" fill="${c}"/>`).join('')}
+<rect x="30" y="120" width="260" height="14" rx="4" fill="#a8743f"/><rect x="30" y="180" width="260" height="18" rx="4" fill="#8a5a35"/></svg>`,
+protein:`<svg viewBox="0 0 320 220" role="img" aria-label="Rantai protein yang terlipat">
+<path d="M40 170c20-60 60-10 80-60s-30-60 10-80 80 30 60 70-60 40-20 70 80-10 100-40" fill="none" stroke="#f2b632" stroke-width="12" stroke-linecap="round"/>
+<path d="M40 170c20-60 60-10 80-60s-30-60 10-80 80 30 60 70-60 40-20 70 80-10 100-40" fill="none" stroke="#fbf6ea" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+<circle cx="40" cy="170" r="10" fill="#7fc596"/><circle cx="270" cy="130" r="10" fill="#e8692e"/></svg>`,
+proyek:`<svg viewBox="0 0 320 220" role="img" aria-label="Papan proyek dengan daftar tugas">
+<ellipse cx="160" cy="206" rx="110" ry="9" fill="#000" opacity=".2"/>
+<rect x="80" y="30" width="160" height="176" rx="14" fill="#a8743f"/><rect x="94" y="48" width="132" height="148" rx="8" fill="#fbf6ea"/><rect x="130" y="20" width="60" height="22" rx="6" fill="#6b4226"/>
+${[0,1,2,3,4,5].map(i=>`<rect x="106" y="${62+i*22}" width="14" height="14" rx="3" fill="${i<3?'#2f7d4f':'none'}" stroke="#6b4226" stroke-width="2"/><rect x="128" y="${66+i*22}" width="${80-(i%3)*14}" height="6" rx="3" fill="#d9c7ae"/>`).join('')}</svg>`,
+buku:`<svg viewBox="0 0 320 220" role="img" aria-label="Buku terbuka dengan daun kelapa">
+<ellipse cx="160" cy="204" rx="130" ry="9" fill="#000" opacity=".2"/>
+<path d="M30 60c50-14 100-8 130 14v126c-30-22-80-28-130-14z" fill="#fbf6ea"/><path d="M290 60c-50-14-100-8-130 14v126c30-22 80-28 130-14z" fill="#f1e6cf"/>
+<g stroke="#d9c7ae" stroke-width="4" stroke-linecap="round">${[0,1,2,3,4].map(i=>`<path d="M52 ${92+i*18}c30-6 60-4 86 6"/><path d="M182 ${98+i*18}c26-10 56-12 86-6"/>`).join('')}</g>
+<path d="M238 34c18-16 40-18 62-8-22 0-40 6-58 18z" fill="#3f8f5a"/></svg>`};
+$$('[data-art]').forEach(e=>e.innerHTML=ART[e.dataset.art]||'');
+
+/* tautan Form dan halaman */
+$$('details.gf').forEach(d=>{const u=(NJ.forms||{})[d.dataset.gform],body=$('.gfbody',d);
+ d.addEventListener('toggle',()=>{if(!d.open||body.dataset.done)return;body.dataset.done=1;
+  if(!u){body.innerHTML='<div class="gfwait">Google Form untuk bagian ini belum dipasang. Tanyakan kepada guru.</div>';return}
+  const src=u.replace(/\/viewform.*$/,'/viewform')+'?embedded=true';
+  body.innerHTML=`<iframe src="${esc(src)}" title="Google Form" loading="lazy">Memuat…</iframe><div class="gfnote"><span>Isi identitas, jawab semua soal, lalu tekan <b>Kirim</b> di bagian bawah Form.</span><a href="${esc(u)}" target="_blank" rel="noopener">Buka di tab baru</a></div>`})});
+$$('[data-form]').forEach(a=>{const u=(NJ.forms||{})[a.dataset.form];
+ if(u){a.href=u;a.target='_blank';a.rel='noopener'}else{a.classList.add('pending');a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.insertAdjacentHTML('beforeend','<small>Tautan Google Form dipasang menyusul</small>')}});
+$$('[data-page]').forEach(a=>{const u=(NJ.pages||{})[a.dataset.page];if(u){a.href=u;a.target='_self'}else{a.hidden=true}});
+
+/* kartu balik */
+$$('.flip').forEach(c=>{c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-pressed','false');
+ const t=()=>{const on=c.classList.toggle('on');c.setAttribute('aria-pressed',on)};
+ c.addEventListener('click',t);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
+
+/* tab */
+$$('.tabs').forEach(t=>{const bs=$$('.tablist button',t),ps=$$(':scope>.tabpanel',t);
+ const go=i=>{bs.forEach((b,j)=>b.setAttribute('aria-selected',i===j));ps.forEach((p,j)=>p.hidden=i!==j)};
+ bs.forEach((b,i)=>{b.type='button';b.setAttribute('role','tab');b.addEventListener('click',()=>go(i))});go(0)});
+
+/* langkah bertahap */
+$$('.steps').forEach(s=>{const li=$$('li',s);if(!li.length)return;let n=1;
+ const r=document.createElement('div');r.className='row';
+ r.innerHTML='<button class="btn sm pri" type="button">Langkah berikutnya</button><button class="btn sm" type="button">Tampilkan semua</button><span class="cap"></span>';
+ s.appendChild(r);const [nx,all]=$$('button',r),cap=$('.cap',r);
+ const show=()=>{li.forEach((l,i)=>l.classList.toggle('hide',i>=n));cap.textContent=`${Math.min(n,li.length)} dari ${li.length} langkah`;nx.disabled=n>=li.length;nx.style.opacity=n>=li.length?.5:1};
+ nx.addEventListener('click',()=>{n++;show()});all.addEventListener('click',()=>{n=li.length;show()});show()});
+
+/* soal cepat */
+$$('.mcq').forEach(q=>{const ans=+q.dataset.ans,bs=$$('.opts button',q),fb=$('.fb',q),ex=q.dataset.ex||'';
+ bs.forEach((b,i)=>{b.type='button';b.addEventListener('click',()=>{bs.forEach(x=>x.classList.remove('ok','no'));
+  if(i===ans){b.classList.add('ok');fb.className='fb ok';fb.textContent='Tepat! '+ex}else{b.classList.add('no');fb.className='fb no';fb.textContent='Belum tepat, coba lagi.'}})})});
+
+/* ceklis tersimpan */
+$$('input[type=checkbox][data-save]').forEach(c=>{c.checked=store.get(c.dataset.save)==='1';c.addEventListener('change',()=>store.set(c.dataset.save,c.checked?'1':'0'))});
+
+/* permainan pilah */
+$$('.sort').forEach(g=>{let sel=null;const fb=$('.fb',g),pool=$('.pool',g),toks=$$('.token',g),total=toks.length;let done=0;
+ const place=(t,bin)=>{if(!t||t.classList.contains('done'))return;
+  if(t.dataset.ans===bin.dataset.bin){$('.drop',bin).appendChild(t);t.classList.add('done');t.classList.remove('sel');t.draggable=false;done++;fb.className='fb ok';fb.textContent=done===total?'Semua benar! Kerja bagus.':`Benar. ${done} dari ${total} sudah tepat.`}
+  else{t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');fb.className='fb no';fb.textContent=t.dataset.why||'Belum tepat. Perhatikan lagi asal atau ciri bendanya.'}sel=null;toks.forEach(x=>x.classList.remove('sel'))};
+ toks.forEach(t=>{t.type='button';t.draggable=true;
+  t.addEventListener('click',()=>{if(t.classList.contains('done'))return;toks.forEach(x=>x.classList.remove('sel'));sel=t;t.classList.add('sel');fb.className='fb';fb.textContent='Sekarang klik kotak golongannya.'});
+  t.addEventListener('dragstart',e=>{sel=t;e.dataTransfer.setData('text/plain','x')})});
+ $$('.bin',g).forEach(b=>{b.addEventListener('click',()=>place(sel,b));b.addEventListener('dragover',e=>{e.preventDefault();b.classList.add('hover')});b.addEventListener('dragleave',()=>b.classList.remove('hover'));b.addEventListener('drop',e=>{e.preventDefault();b.classList.remove('hover');place(sel,b)})});
+ const rs=$('.reset',g);if(rs)rs.addEventListener('click',()=>{toks.forEach(t=>{t.classList.remove('done','sel');t.draggable=true;pool.appendChild(t)});done=0;fb.textContent=''})});
+
+/* pengatur waktu */
+$$('.timer').forEach(w=>{const min=+w.dataset.min||10,out=$('.t',w),[go,rs]=$$('button',w);let left=min*60,id=null;
+ const show=()=>{out.textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`};
+ go.addEventListener('click',()=>{if(id){clearInterval(id);id=null;go.textContent='Lanjutkan';return}go.textContent='Jeda';id=setInterval(()=>{left--;show();if(left<=0){clearInterval(id);id=null;go.textContent='Mulai';out.textContent='Waktunya mengamati!';left=min*60}},1000)});
+ rs.addEventListener('click',()=>{clearInterval(id);id=null;left=min*60;go.textContent='Mulai';show()});show()});
+
+/* label tabel di HP */
+$$('table.stack').forEach(t=>{const h=$$('thead th',t).map(x=>x.textContent);$$('tbody tr',t).forEach(r=>$$('td',r).forEach((c,i)=>c.dataset.l=h[i]||''))});
+
+{
+
+const T=[['Memilih kelapa tua','Daging buah tebal dan kaya minyak','Lipid sebagai cadangan energi tumbuhan','KP 1','kelapa'],
+['Memarut daging kelapa','Sel-sel daging kelapa rusak dan luas permukaannya bertambah','Lipid, protein, dan karbohidrat lebih mudah keluar dari sel','KP 1','parut'],
+['Memeras dengan air','Diperoleh santan berwarna putih','Emulsi minyak dalam air yang distabilkan protein','KP 2','peras'],
+['Mendiamkan santan','Krim kental naik ke bagian atas','Lipid tidak larut dalam air dan massa jenisnya lebih kecil','KP 1','diam'],
+['Memanaskan dan mengaduk','Air menguap, santan menggumpal, minyak keluar','Denaturasi protein memecah emulsi','KP 2','wok'],
+['Akhir pemanasan','Ampas berubah cokelat dan harum','Reaksi Maillard antara gula dan asam amino','KP 2','ampas'],
+['Mendinginkan dan menyaring','Minyak jernih dipisahkan dari ampas','Minyak yang bebas air lebih tahan hidrolisis','KP 2','saring'],
+['Menyimpan minyak','Minyak dapat membeku atau berbau tengik','Sifat asam lemak jenuh; hidrolisis dan oksidasi','KP 1 dan KP 2','botol']];
+const bowl=(inner)=>`<svg viewBox="0 0 320 220" role="img"><ellipse cx="160" cy="200" rx="120" ry="10" fill="#000" opacity=".25"/>${inner}</svg>`;
+const EXTRA={
+peras:bowl(`<path d="M70 120h180l-14 70a12 12 0 0 1-12 10H96a12 12 0 0 1-12-10z" fill="#7a4a2a"/><ellipse cx="160" cy="120" rx="90" ry="16" fill="#fbf6ea"/><path d="M130 40c-10 20 0 40 30 46s40-10 34-30" fill="#e9d6b8"/><g fill="#fbf6ea"><circle cx="150" cy="96" r="4"/><circle cx="162" cy="106" r="3"/><circle cx="170" cy="94" r="3"/></g>`),
+diam:bowl(`<path d="M80 60h160v120a16 16 0 0 1-16 16H96a16 16 0 0 1-16-16z" fill="#fff" opacity=".25" stroke="#fbf3e6" stroke-width="3"/><rect x="83" y="80" width="154" height="34" fill="#fff8e6"/><rect x="83" y="114" width="154" height="78" rx="0" fill="#e9eef0" opacity=".8"/><text x="250" y="102" fill="#fbf3e6" font-size="15" font-weight="700">krim</text><text x="250" y="160" fill="#fbf3e6" font-size="15" font-weight="700">air</text>`),
+ampas:bowl(`<path d="M30 80 Q160 210 290 80Z" fill="#f2b632" opacity=".9"/><g fill="#7a4a22">${[[110,130,22],[150,145,18],[190,136,24],[226,118,16],[90,110,12],[170,160,14]].map(c=>`<ellipse cx="${c[0]}" cy="${c[1]}" rx="${c[2]}" ry="${c[2]*.55}"/>`).join('')}</g><path d="M30 80 Q160 210 290 80" fill="none" stroke="#1e130a" stroke-width="8" stroke-linecap="round"/><g fill="none" stroke="#fff" stroke-width="3" opacity=".5"><path d="M130 60c-8-10 8-18 0-28"/><path d="M190 60c-8-10 8-18 0-28"/></g>`),
+saring:bowl(`<path d="M100 30h120l-44 70v40h-32v-40z" fill="#fff" opacity=".3" stroke="#fbf3e6" stroke-width="3"/><path d="M110 40h100l-30 46h-40z" fill="#7a4a22"/><path d="M152 140v30" stroke="#f2b632" stroke-width="6" stroke-linecap="round"/><rect x="110" y="168" width="100" height="30" rx="8" fill="#f2b632"/>`)};
+const pic=k=>EXTRA[k]||ART[k];
+let cur=0;const tl=$('#tl'),det=$('#det');
+tl.innerHTML=T.map((t,i)=>`<button type="button" role="tab" aria-selected="false"><span class="n">${i+1}</span>${t[0]}</button>`).join('');
+const bs=$$('button',tl);
+function go(i){cur=(i+T.length)%T.length;const t=T[cur];bs.forEach((b,j)=>b.setAttribute('aria-selected',j===cur));
+ det.innerHTML=`<div class="pic">${pic(t[4])}</div><div><span class="tag">Tahap ${cur+1} dari ${T.length} · ${t[3]}</span><h3 style="margin-top:8px">${t[0]}</h3><dl><dt>Yang terjadi</dt><dd>${t[1]}</dd><dt>Konsep kimia</dt><dd>${t[2]}</dd></dl></div>`;
+ bs[cur].scrollIntoView({block:'nearest',inline:'nearest'})}
+bs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+$('#prev').addEventListener('click',()=>go(cur-1));$('#nextS').addEventListener('click',()=>go(cur+1));
+tl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);bs[cur].focus()}if(e.key==='ArrowLeft'){go(cur-1);bs[cur].focus()}});
+go(0);
+
+}
+</script></body></html>
