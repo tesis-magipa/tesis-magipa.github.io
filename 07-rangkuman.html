@@ -3,23 +3,25 @@
 <title>Rangkuman · E-Modul Njeleng</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
-/* VOICE: buku pelajaran yang hangat dan rapi untuk siswa SMA Lombok; jelas, bersahabat, tidak ramai.
+/* PALET J: zamrud daun kelapa (dominan premium), gading (latar), emas minyak (aksen 10%).
+   VOICE: buku pelajaran yang hangat dan rapi untuk siswa SMA Lombok; jelas, bersahabat, tidak ramai.
    IDEA: setiap halaman adalah satu meja di dapur Njeleng: pita tempurung kelapa di atas, isi di atas "kain santan".
    PICTURE: ilustrasi vektor alat dan bahan Njeleng (wajan, kelapa, parutan, botol minyak) dan molekul yang bisa digerakkan.
    COLOUR and TYPE: cokelat tempurung dominan, putih santan dasar, emas minyak aksen, hijau daun untuk budaya, oranye bara untuk percobaan; Plus Jakarta Sans.
    LAYOUT: kolom 880px, pita judul penuh, kotak fitur modul berikon, kartu dan tab untuk memecah materi, tombol Form di akhir. */
 :root{color-scheme:light;
---bg:#fffdf8;--ink:#2b1d13;--muted:#6e5947;--line:#eadfce;--card:#ffffff;
---shell:#4a2c19;--shell2:#6b4226;--shell-ink:#fbf3e6;
---oil:#e9a91f;--oil-ink:#5a3d05;--oil-soft:#fdf1d2;
---leaf:#2f7d4f;--leaf-soft:#e6f3ea;
---ember:#c4581f;--ember-soft:#fbe8dc;
---husk:#8a5a35;--husk-soft:#f4ebe0;
---sky:#2f6fa8;--sky-soft:#e6f0f9;
---plum:#7b4f9a;--plum-soft:#f1eaf7}
+--bg:#f7f3ea;--ink:#1a2420;--muted:#56615b;--line:#e4ddcd;--card:#ffffff;
+--shell:#1f4d3f;--shell2:#163a2f;--shell-ink:#ffffff;
+--oil:#b07f25;--oil-ink:#1e1403;--oil-soft:#f6edd9;--gold-hi:#e3c27a;
+--leaf:#1f4d3f;--leaf-soft:#e6eee9;
+--ember:#b07f25;--ember-soft:#f6edd9;
+--husk:#1f4d3f;--husk-soft:#e6eee9;
+--sky:#1f4d3f;--sky-soft:#e6eee9;
+--plum:#163a2f;--plum-soft:#e6eee9;
+--bad:#b3452f;--bad-soft:#f8e3dd}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 .wrap{max-width:880px;margin:0 auto;padding:16px clamp(12px,3vw,24px) 40px}
 h1,h2,h3,h4{line-height:1.15;text-wrap:balance;margin:0}
@@ -36,7 +38,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
 /* pita judul */
 .banner{position:relative;overflow:hidden;background:var(--shell);color:var(--shell-ink);border-radius:24px;padding:clamp(22px,4vw,36px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:center;
- background-image:radial-gradient(circle at 92% 12%,rgba(233,169,31,.28) 0 90px,transparent 91px),radial-gradient(rgba(255,255,255,.05) 1.2px,transparent 1.3px);background-size:auto,14px 14px}
+ background-image:radial-gradient(circle at 92% 12%,rgba(227,194,122,.22) 0 90px,transparent 91px),radial-gradient(rgba(255,255,255,.05) 1.2px,transparent 1.3px);background-size:auto,14px 14px}
 .banner .kick{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:700;background:rgba(255,255,255,.12);padding:5px 12px;border-radius:99px;margin-bottom:12px}
 .banner h1{font-size:clamp(28px,4.6vw,44px);font-weight:800;margin-bottom:10px}
 .banner p{margin:0;opacity:.9;font-size:16.5px;max-width:52ch}
@@ -53,14 +55,14 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .box.tujuan{background:var(--husk-soft)}.box.tujuan .ic{background:var(--shell)}
 .box.amati{background:var(--oil-soft)}.box.amati .ic{background:var(--oil);color:var(--oil-ink)}
 .box.pemantik{background:var(--sky-soft)}.box.pemantik .ic{background:var(--sky)}
-.box.ingat{background:var(--card);border:2px dashed var(--husk)}.box.ingat .ic{background:var(--husk)}
+.box.ingat{background:var(--card);border:2px dashed var(--oil)}.box.ingat .ic{background:var(--oil);color:var(--oil-ink)}
 .box.tahu{background:var(--plum-soft)}.box.tahu .ic{background:var(--plum)}
 .box.kaitan{background:var(--leaf-soft)}.box.kaitan .ic{background:var(--leaf)}
-.box.selidik{background:var(--ember-soft)}.box.selidik .ic{background:var(--ember)}
+.box.selidik{background:var(--ember-soft)}.box.selidik .ic{background:var(--ember);color:var(--oil-ink)}
 .box.contoh{background:var(--card);border:1px solid var(--line)}.box.contoh .ic{background:var(--sky)}
-.box.latih{background:var(--shell);color:var(--shell-ink)}.box.latih .ic{background:var(--oil);color:var(--oil-ink)}
+.box.latih{background:var(--shell2);color:var(--shell-ink)}.box.latih .ic{background:var(--oil);color:var(--oil-ink)}
 .box.refleksi{background:var(--plum-soft)}.box.refleksi .ic{background:var(--plum)}
-.box.warn{background:#fff4ec;border:1.5px solid var(--ember)}.box.warn .ic{background:var(--ember)}
+.box.warn{background:var(--bad-soft);border:1.5px solid var(--bad)}.box.warn .ic{background:var(--bad)}
 
 /* teks pendukung */
 .lead{font-size:18px;color:var(--muted)}
@@ -83,12 +85,12 @@ tr:last-child td{border-bottom:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .card h4{margin-top:0}
 .card .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--husk-soft);color:var(--shell);margin-bottom:8px}
-.flip{position:relative;cursor:pointer;min-height:200px;perspective:900px;border-radius:16px;outline:none}
-.flip>div{position:absolute;inset:0;border-radius:16px;padding:14px 16px 34px;font-size:15px;backface-visibility:hidden;transition:transform .5s;overflow:auto}
+.flip{position:relative;cursor:pointer;min-height:200px;perspective:900px;border-radius:16px;outline:none;display:grid}
+.flip>div{grid-area:1/1;position:relative;border-radius:16px;padding:14px 16px 34px;font-size:15px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,1.4,.5,1);overflow-wrap:anywhere}
 .flip .f{background:var(--card);border:1px solid var(--line)}
 .flip .b{background:var(--shell);color:var(--shell-ink);transform:rotateY(180deg);font-size:15px}
 .flip.on .f{transform:rotateY(-180deg)}.flip.on .b{transform:rotateY(0)}
-.flip .hint{position:absolute;right:12px;bottom:10px;font-size:12.5px;color:var(--muted)}
+.flip .hint{position:absolute;right:12px;bottom:10px;animation:hint 2.4s ease-in-out infinite;font-size:12.5px;color:var(--muted)}
 .flip:focus-visible{box-shadow:0 0 0 3px var(--oil)}
 
 /* tombol dan kontrol */
@@ -133,9 +135,9 @@ details>div{padding:0 16px 14px}
 .mcq .opts{display:grid;gap:8px;margin-top:8px}
 .mcq .opts button{text-align:left;font:inherit;font-size:15.5px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;min-height:44px;color:var(--ink)}
 .mcq .opts button.ok{background:var(--leaf-soft);border-color:var(--leaf)}
-.mcq .opts button.no{background:var(--ember-soft);border-color:var(--ember)}
+.mcq .opts button.no{background:var(--bad-soft);border-color:var(--bad)}
 .fb{font-size:15px;margin-top:8px;min-height:1.2em}
-.fb.ok{color:var(--leaf);font-weight:700}.fb.no{color:var(--ember);font-weight:700}
+.fb.ok{color:var(--leaf);font-weight:700}.fb.no{color:var(--bad);font-weight:700}
 
 /* permainan pilah */
 .sort .pool{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border:2px dashed var(--line);border-radius:14px;min-height:60px;background:#fff}
@@ -182,6 +184,148 @@ details>div{padding:0 16px 14px}
 .gf .gfwait{padding:18px;border:2px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted)}
 .box.latih .gf{border-color:var(--oil)}
 
+/* ====== LAPISAN ANIMASI & INTERAKSI (palet J) ====== */
+.banner{box-shadow:0 18px 40px -22px rgba(22,58,47,.7);isolation:isolate}
+.banner::after{content:"";position:absolute;inset:auto -10% -40% auto;width:60%;height:120%;background:radial-gradient(closest-side,rgba(227,194,122,.16),transparent);animation:glow 6s ease-in-out infinite alternate;z-index:-1}
+.banner::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,transparent,var(--gold-hi),var(--oil),transparent);background-size:200% 100%;animation:shine 4s linear infinite}
+.banner .kick{background:rgba(227,194,122,.18);color:#f3dfae}
+.banner .art svg{animation:float 5s ease-in-out infinite}
+.banner h1{animation:rise .7s cubic-bezier(.2,.9,.3,1.2) both}
+.banner p{animation:rise .7s .12s both}.banner .meta{animation:rise .7s .22s both}
+.banner .meta span{transition:background .2s,transform .2s}.banner .meta span:hover{background:rgba(227,194,122,.2);transform:translateY(-2px)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(-1.5deg)}}
+@keyframes glow{from{transform:scale(.9);opacity:.6}to{transform:scale(1.15);opacity:1}}
+@keyframes shine{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes hint{0%,100%{opacity:.55;transform:translateX(0)}50%{opacity:1;transform:translateX(-4px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(176,127,37,.55)}100%{box-shadow:0 0 0 14px rgba(176,127,37,0)}}
+
+/* muncul saat digulir */
+.rv{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.9,.3,1.1)}
+.rv.in{opacity:1;transform:none}
+.rv.in .hd .ic{animation:pop .55s .15s both}
+h2.rv.in::after{transform:scaleX(1)}
+h2{position:relative;padding-bottom:8px}
+h2::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--oil),var(--gold-hi));transform-origin:left;transform:scaleX(0);transition:transform .7s .2s cubic-bezier(.2,.9,.3,1)}
+h2:not(.rv)::after{transform:scaleX(1)}
+
+/* kartu dan tombol hidup */
+.card,.flip,.mcq,.bin,.fig{transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
+.card:hover,.flip:hover{transform:translateY(-4px);box-shadow:0 14px 28px -18px rgba(22,58,47,.55)}
+.card:hover .ic{animation:wig .5s}
+.btn{transition:transform .15s ease,box-shadow .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(22,58,47,.6)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn.pri:hover{background:var(--shell2)}
+.mcq .opts button{transition:transform .15s,background .2s,border-color .2s}
+.mcq .opts button:hover{transform:translateX(4px);border-color:var(--oil)}
+.mcq .opts button.ok{animation:pop .4s}
+.mcq .opts button.no{animation:sh .35s}
+.tablist button{transition:background .2s,color .2s,transform .15s}.tablist button:hover{transform:translateY(-2px)}
+.tabpanel:not([hidden]){animation:rise .45s both}
+details[open]>div{animation:rise .4s both}
+.gf>summary{position:relative;overflow:hidden}
+.gf:not([open])>summary{animation:pulse 2.2s ease-out infinite}
+.gf>summary::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:sweep 3.6s ease-in-out infinite}
+@keyframes sweep{0%,60%{left:-60%}100%{left:130%}}
+.fb.ok{animation:pop .45s}
+.token.done{animation:pop .4s}
+.bar .t i{transition:width 1s cubic-bezier(.2,.9,.3,1)}
+.steps li:not(.hide){animation:rise .45s both}
+.stage{transition:color .3s}
+
+/* tombol putar otomatis untuk slider */
+.playrow{display:flex;gap:8px;align-items:center;margin:6px 0 2px}
+.playbtn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:800;font-size:14.5px;min-height:42px;padding:6px 16px 6px 8px;border-radius:99px;border:0;background:var(--oil);color:var(--oil-ink);cursor:pointer;box-shadow:0 6px 16px -8px rgba(176,127,37,.9)}
+.playbtn i{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.55);display:grid;place-items:center;font-style:normal;font-size:12px}
+.playbtn.on i{animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ====== MASKOT: Si Nyiur ====== */
+.maskot{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:end;margin:18px 0}
+.maskot .mk{width:96px;height:110px}
+.maskot .bub{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:15.5px;box-shadow:0 10px 24px -18px rgba(22,58,47,.6);margin-bottom:22px}
+.maskot .bub b{color:var(--shell)}
+.maskot .bub::before{content:"";position:absolute;left:-9px;bottom:10px;width:16px;height:16px;background:var(--card);border-left:1.5px solid var(--line);border-bottom:1.5px solid var(--line);transform:rotate(45deg) skew(10deg,10deg)}
+.maskot.rv.in .bub{animation:pop .5s .25s both}
+.mk svg{width:100%;height:100%;overflow:visible}
+.mk .body{animation:bob 2.6s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
+.mk .eye{animation:blink 4.2s infinite;transform-origin:center;transform-box:fill-box}
+.mk .arm-r{animation:wave 1.6s ease-in-out infinite;transform-origin:0% 50%;transform-box:fill-box}
+.mk .leaf{animation:sway 3s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
+.mk .leaf.l2{animation-delay:-1.4s}
+.mk[data-mood=think] .arm-r{animation:none;transform:rotate(-70deg)}
+.mk[data-mood=wow] .body{animation:jump 1.4s ease-in-out infinite}
+.mk[data-mood=cheer] .body{animation:jump .9s ease-in-out infinite}
+.mk[data-mood=cheer] .arm-l{animation:wave 1s ease-in-out infinite reverse;transform-origin:100% 50%;transform-box:fill-box}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-4px) scale(1.02,.98)}}
+@keyframes jump{0%,100%{transform:translateY(0)}30%{transform:translateY(-14px) scale(.98,1.04)}55%{transform:translateY(0) scale(1.05,.95)}}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-28deg)}}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
+@media(max-width:520px){.maskot{grid-template-columns:72px minmax(0,1fr)}.maskot .mk{width:72px;height:84px}}
+
+/* maskot pendamping melayang */
+.buddy{position:fixed;right:14px;bottom:14px;z-index:80;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+.buddy .mk{width:66px;height:76px;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 8px 10px rgba(22,58,47,.35))}
+.buddy .bub{pointer-events:auto;max-width:min(260px,62vw);background:var(--shell);color:#fff;font-size:14px;font-weight:600;line-height:1.45;padding:10px 14px;border-radius:16px 16px 4px 16px;box-shadow:0 12px 24px -14px rgba(0,0,0,.6);opacity:0;transform:translateY(10px) scale(.9);transition:opacity .3s,transform .3s;margin-bottom:40px}
+.buddy .bub.show{opacity:1;transform:none}
+.buddy .bub b{color:var(--gold-hi)}
+.buddy.hop .mk .body{animation:jump .6s ease-in-out 2}
+
+/* konfeti */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.confetti i{position:absolute;width:9px;height:14px;border-radius:2px;animation:fall 1.4s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+
+/* ====== panduan langkah demi langkah (proyek) ====== */
+.guide{background:var(--card);border:1.5px solid var(--line);border-radius:20px;margin:16px 0;overflow:hidden;box-shadow:0 14px 30px -24px rgba(22,58,47,.7)}
+.guide .gh{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--shell);color:#fff}
+.guide .gh .mk{width:52px;height:60px;flex:none}
+.guide .gh b{display:block;font-size:16px}.guide .gh small{opacity:.85}
+.guide .gdots{display:flex;gap:6px;padding:12px 16px 0;flex-wrap:wrap}
+.guide .gdots button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:#fff;font:inherit;font-weight:800;font-size:14px;color:var(--muted);cursor:pointer;transition:all .25s}
+.guide .gdots button.cur{border-color:var(--oil);background:var(--oil);color:var(--oil-ink);transform:scale(1.12)}
+.guide .gdots button.ok{border-color:var(--shell);background:var(--shell);color:#fff}
+.guide .gbar{height:6px;margin:10px 16px 0;border-radius:6px;background:var(--leaf-soft);overflow:hidden}
+.guide .gbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--shell),var(--oil));transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.guide .gbody{padding:12px 18px 6px;min-height:140px}
+.guide .gstep{display:none}
+.guide .gstep.cur{display:block;animation:gslide .45s cubic-bezier(.2,.9,.3,1) both}
+.guide.back .gstep.cur{animation-name:gslideb}
+@keyframes gslide{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes gslideb{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+.guide .gstep h4{margin:2px 0 8px;font-size:18px;color:var(--shell)}
+.guide .gstep .ex{background:var(--oil-soft);border-left:4px solid var(--oil);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:15px}
+.guide .gstep .ex b{color:#7a5512}
+.guide .gstep .ok2{background:var(--leaf-soft);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:15px}
+.guide .gnav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:10px 16px 14px;border-top:1px dashed var(--line)}
+.guide .gnav .ct{font-size:13.5px;color:var(--muted);font-weight:700}
+
+/* ====== peta jalan proyek ====== */
+.road2{position:relative;background:linear-gradient(180deg,#fff,var(--leaf-soft));border:1px solid var(--line);border-radius:22px;padding:8px;margin:14px 0}
+.road2 svg{display:block;width:100%;height:auto}
+.road2 .rp{fill:none;stroke:var(--line);stroke-width:14;stroke-linecap:round}
+.road2 .rp2{fill:none;stroke:var(--oil);stroke-width:6;stroke-linecap:round;stroke-dasharray:10 12;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-44}}
+.road2 .ms{cursor:pointer;outline:none}.road2 .ms:focus-visible circle.c{stroke:var(--oil);stroke-width:7}
+.road2 .ms circle.c{fill:#fff;stroke:var(--shell);stroke-width:4;transition:all .25s}
+.road2 .ms text{font:800 20px "Plus Jakarta Sans",sans-serif;fill:var(--shell);text-anchor:middle;pointer-events:none}
+.road2 .ms text.lb{font-size:15px;font-weight:700;fill:var(--ink)}
+.road2 .ms:hover circle.c,.road2 .ms.on circle.c{fill:var(--oil);stroke:var(--oil)}
+.road2 .ms.on text.n{fill:var(--oil-ink)}
+.road2 .ms.done circle.c{fill:var(--shell)}.road2 .ms.done text.n{fill:#fff}
+.rinfo{background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--oil);border-radius:16px;padding:14px 16px;margin:10px 0}
+.rinfo h3{margin:0 0 6px}
+.rinfo .row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;margin:10px 0}
+.rinfo .row3 div{background:var(--leaf-soft);border-radius:12px;padding:8px 10px;font-size:14px}
+.rinfo .row3 div b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.rinfo.flash{animation:rise .4s both}
+@media(max-width:560px){.road2 .ms text.lb{display:none}.road2 .ms circle.c{r:30px}.road2 .ms text.n{font-size:26px}
+.buddy{right:8px;bottom:8px}.buddy .mk{width:52px;height:60px}.buddy .bub{font-size:13px;max-width:62vw;margin-bottom:30px}}
+
 
 .mm{display:grid;gap:12px;margin:14px 0}
 .mm .root{background:var(--shell);color:var(--shell-ink);border-radius:18px;padding:16px;text-align:center;font-weight:800;font-size:20px}
@@ -201,32 +345,38 @@ details>div{padding:0 16px 14px}
 @media(max-width:700px){.info{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 
-.topbar{position:sticky;top:0;z-index:50;background:#4a2c19;color:#fbf3e6;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.topbar{position:sticky;top:0;z-index:50;background:#163a2f;color:#ffffff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 .topbar .in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px clamp(12px,3vw,24px);min-height:52px}
 .topbar a.home{color:inherit;text-decoration:none;font-weight:800;font-size:15px;line-height:1.2;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .topbar a.home small{display:block;font-weight:500;opacity:.8;font-size:12px}
 .topbar .nb{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;min-width:40px;padding:0 12px;border-radius:99px;border:1.5px solid rgba(251,243,230,.45);background:transparent;color:inherit;font:inherit;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
 .topbar .nb[aria-disabled=true]{opacity:.35;pointer-events:none}
-.topbar .nb.menu{background:#e9a91f;color:#2b1d13;border-color:#e9a91f}
+.topbar .nb.menu{background:#b07f25;color:#1e1403;border-color:#b07f25}
+.topbar .nb{transition:transform .15s,background .2s}.topbar .nb:hover{transform:translateY(-2px);background:rgba(255,255,255,.12)}
+.topbar .nb.menu:hover{background:#c8952f}
+.rdbar{position:absolute;left:0;bottom:-3px;height:3px;width:0;background:linear-gradient(90deg,#b07f25,#e3c27a);transition:width .1s}
+.navdrw .pn{animation:drw .35s cubic-bezier(.2,.9,.3,1)}@keyframes drw{from{transform:translateX(100%)}to{transform:none}}
 .navdrw{position:fixed;inset:0;z-index:60;display:none}
 .navdrw.open{display:block}
-.navdrw .sh{position:absolute;inset:0;background:rgba(30,18,10,.5)}
-.navdrw .pn{position:absolute;top:0;right:0;bottom:0;width:min(360px,88vw);background:#fffdf8;overflow:auto;padding:16px 16px 40px;box-shadow:-6px 0 24px rgba(0,0,0,.2)}
+.navdrw .sh{position:absolute;inset:0;background:rgba(10,30,24,.55)}
+.navdrw .pn{position:absolute;top:0;right:0;bottom:0;width:min(360px,88vw);background:#f7f3ea;overflow:auto;padding:16px 16px 40px;box-shadow:-6px 0 24px rgba(0,0,0,.2)}
 .navdrw h2{font-size:18px;margin:4px 0 10px;display:flex;justify-content:space-between;align-items:center}
-.navdrw h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6e5947;margin:16px 0 6px}
-.navdrw a{display:block;padding:9px 12px;border-radius:10px;color:#2b1d13;text-decoration:none;font-weight:600;font-size:15px}
-.navdrw a:hover{background:#f6ecdc}
-.navdrw a.cur{background:#e9a91f;color:#2b1d13}
+.navdrw h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#56615b;margin:16px 0 6px}
+.navdrw a{display:block;padding:9px 12px;border-radius:10px;color:#1a2420;text-decoration:none;font-weight:600;font-size:15px;transition:background .2s,transform .2s}
+.navdrw a:hover{background:#e6eee9;transform:translateX(4px)}
+.navdrw a.cur{background:#1f4d3f;color:#fff}
 .pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:880px;margin:0 auto;padding:0 clamp(12px,3vw,24px) 32px}
-.pager a{flex:1 1 220px;display:block;border:1px solid #eadfce;border-radius:14px;padding:10px 14px;color:#2b1d13;text-decoration:none;background:#fff}
-.pager a small{display:block;color:#6e5947;font-size:12px}
+.pager a{flex:1 1 220px;display:block;border:1px solid #e4ddcd;border-radius:14px;padding:10px 14px;color:#1a2420;text-decoration:none;background:#fff;transition:transform .2s,box-shadow .2s,border-color .2s}
+.pager a:hover{transform:translateY(-3px);border-color:#b07f25;box-shadow:0 12px 24px -16px rgba(22,58,47,.6)}
+.pager a small{display:block;color:#56615b;font-size:12px}
 .pager a b{font-size:15px}
 .pager a.nx{text-align:right}
-footer.sf{text-align:center;color:#6e5947;font-size:13px;padding:0 16px 28px}
+footer.sf{text-align:center;color:#56615b;font-size:13px;padding:0 16px 28px}
 
-</style></head><body><nav class="topbar"><div class="in"><a class="home" href="index.html">E-Modul Makromolekul<small>Terintegrasi Budaya Njeleng</small></a><a class="nb" href="06-4-tahap-6.html" aria-label="Halaman sebelumnya">&#8592;</a><a class="nb" href="08-glosarium.html" aria-label="Halaman berikutnya">&#8594;</a><button class="nb menu" type="button" onclick="document.getElementById('navdrw').classList.add('open')">&#9776; Menu</button></div></nav><div class="navdrw" id="navdrw"><div class="sh" onclick="this.parentNode.classList.remove('open')"></div><div class="pn"><h2>Daftar Isi <button class="nb" style="color:#2b1d13;border-color:#eadfce" type="button" onclick="document.getElementById('navdrw').classList.remove('open')">&#10005;</button></h2><h3>Pembuka</h3><a href="index.html">Beranda</a><a href="02-pendahuluan.html">Pendahuluan</a><a href="03-mengenal-njeleng.html">Mengenal Njeleng</a><h3>KP 1 · Makromolekul dan Lipid</h3><a href="04-0-kp1.html">KP 1 Makromolekul dan Lipid</a><a href="04-1-makromolekul.html">Makromolekul dan Polimer</a><a href="04-2-biomolekul.html">Biomolekul</a><a href="04-3-lipid.html">Struktur dan Sifat Lipid</a><a href="04-4-menyelidiki-1.html">Ayo Menyelidiki 1</a><a href="04-5-latihan-1.html">Contoh Soal dan Latihan 1</a><h3>KP 2 · Protein, Reaksi Lipid, Maillard</h3><a href="05-0-kp2.html">KP 2 Protein, Reaksi Lipid, dan Maillard</a><a href="05-1-protein.html">Protein dan Denaturasi</a><a href="05-2-reaksi-lipid.html">Reaksi Lipid</a><a href="05-3-maillard.html">Reaksi Maillard</a><a href="05-4-menyelidiki-2.html">Ayo Menyelidiki 2</a><a href="05-5-latihan-2.html">Contoh Soal dan Latihan 2</a><h3>KP 3 · Proyek Njeleng</h3><a href="06-0-kp3.html">KP 3 Proyek Njeleng</a><a href="06-1-tahap-1-2.html">Tahap 1 dan 2 Proyek</a><a href="06-2-tahap-3-4.html">Tahap 3 dan 4 Proyek</a><a href="06-3-tahap-5.html">Tahap 5 Proyek</a><a href="06-4-tahap-6.html">Tahap 6 Refleksi</a><h3>Penutup</h3><a href="07-rangkuman.html" class=cur>Rangkuman</a><a href="08-glosarium.html">Glosarium</a><a href="09-uji-kompetensi.html">Uji Kompetensi</a><a href="10-tentang.html">Tentang E-Modul</a></div></div><main class="wrap">
+</style></head><body><nav class="topbar"><div class="in"><a class="home" href="index.html">E-Modul Makromolekul<small>Terintegrasi Budaya Njeleng</small></a><a class="nb" href="06-4-tahap-6.html" aria-label="Halaman sebelumnya">&#8592;</a><a class="nb" href="08-glosarium.html" aria-label="Halaman berikutnya">&#8594;</a><button class="nb menu" type="button" onclick="document.getElementById('navdrw').classList.add('open')">&#9776; Menu</button></div><div class="rdbar" id="rdbar"></div></nav><script>addEventListener("scroll",()=>{const h=document.documentElement;document.getElementById("rdbar").style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+"%"},{passive:true})</script><div class="navdrw" id="navdrw"><div class="sh" onclick="this.parentNode.classList.remove('open')"></div><div class="pn"><h2>Daftar Isi <button class="nb" style="color:#1a2420;border-color:#e4ddcd" type="button" onclick="document.getElementById('navdrw').classList.remove('open')">&#10005;</button></h2><h3>Pembuka</h3><a href="index.html">Beranda</a><a href="02-pendahuluan.html">Pendahuluan</a><a href="03-mengenal-njeleng.html">Mengenal Njeleng</a><h3>KP 1 · Makromolekul dan Lipid</h3><a href="04-0-kp1.html">KP 1 Makromolekul dan Lipid</a><a href="04-1-makromolekul.html">Makromolekul dan Polimer</a><a href="04-2-biomolekul.html">Biomolekul</a><a href="04-3-lipid.html">Struktur dan Sifat Lipid</a><a href="04-4-menyelidiki-1.html">Ayo Menyelidiki 1</a><a href="04-5-latihan-1.html">Contoh Soal dan Latihan 1</a><h3>KP 2 · Protein, Reaksi Lipid, Maillard</h3><a href="05-0-kp2.html">KP 2 Protein, Reaksi Lipid, dan Maillard</a><a href="05-1-protein.html">Protein dan Denaturasi</a><a href="05-2-reaksi-lipid.html">Reaksi Lipid</a><a href="05-3-maillard.html">Reaksi Maillard</a><a href="05-4-menyelidiki-2.html">Ayo Menyelidiki 2</a><a href="05-5-latihan-2.html">Contoh Soal dan Latihan 2</a><h3>KP 3 · Proyek Njeleng</h3><a href="06-0-kp3.html">KP 3 Proyek Njeleng</a><a href="06-1-tahap-1-2.html">Tahap 1 dan 2 Proyek</a><a href="06-2-tahap-3-4.html">Tahap 3 dan 4 Proyek</a><a href="06-3-tahap-5.html">Tahap 5 Proyek</a><a href="06-4-tahap-6.html">Tahap 6 Refleksi</a><h3>Penutup</h3><a href="07-rangkuman.html" class=cur>Rangkuman</a><a href="08-glosarium.html">Glosarium</a><a href="09-0-tes-berpikir.html">Tes Berpikir Kritis dan Kreatif</a><a href="09-uji-kompetensi.html">Uji Kompetensi</a><a href="10-tentang.html">Tentang E-Modul</a></div></div><main class="wrap">
 
 <header class="banner"><div><span class="kick">Bagian penutup</span><h1>Rangkuman</h1><p>Semua konsep e-modul dalam satu peta. Klik cabangnya untuk membuka poin-poin penting.</p><div class="meta"><span>KP 1</span><span>KP 2</span><span>KP 3</span><span>Njeleng dalam satu gambar</span></div></div><div class="art" data-art="buku"></div></header>
+<div class="maskot" data-mood="happy"><div class="bub">Ini ringkasan semua yang sudah kamu pelajari. Cocok untuk mengulang sebelum ujian!</div></div>
 
 <div class="mm">
  <div class="root">Makromolekul dalam tradisi Njeleng</div>
@@ -254,7 +404,7 @@ footer.sf{text-align:center;color:#6e5947;font-size:13px;padding:0 16px 28px}
 
 </main><div class="pager"><a href="06-4-tahap-6.html"><small>&#8592; Sebelumnya</small><b>Tahap 6 Refleksi</b></a><a class="nx" href="08-glosarium.html"><small>Berikutnya &#8594;</small><b>Glosarium</b></a></div><footer class="sf">E-Modul Makromolekul Terintegrasi Budaya Njeleng · Sura Juddin · Universitas Mataram</footer>
 <script>
-const NJ={"forms": {"dugaan-awal": "https://docs.google.com/forms/d/e/1FAIpQLSd8KjIPa0_ybzSY9he539bQCpkkfOqqM4NhBU65Z3kJTjhN6Q/viewform", "dugaan-kp1": "https://docs.google.com/forms/d/e/1FAIpQLScL0qbQaobeZiVN7v6KU8gmVxq5N-XOQ2_l6i4uyY9a1YC_IQ/viewform", "lkpd-1": "https://docs.google.com/forms/d/e/1FAIpQLSeo8PvbVYq0_JquUMPb_mLFS5dZwKbGADnXPaw7cofp44z3TA/viewform", "cek-kp1": "https://docs.google.com/forms/d/e/1FAIpQLScuJ8fIynDpwv8XCTQKJlqmfCbqwSVgeMIhsgfnesCKlNickg/viewform", "latihan-1": "https://docs.google.com/forms/d/e/1FAIpQLSfCFnO7HdDjT3SOj3_iUxNMC3xkaksMef_oHuyGkeeP8gLy_w/viewform", "dugaan-kp2": "https://docs.google.com/forms/d/e/1FAIpQLSea2cVNnrzzFJ8LI6gMVx9aUBM4p69HMyjva3skF0Hj9Q4TOg/viewform", "lkpd-2": "https://docs.google.com/forms/d/e/1FAIpQLSfvcNTIRcSAM4HymS99DM7VVdNplHd7uEbtiZJNNCkmY2jS9g/viewform", "cek-kp2": "https://docs.google.com/forms/d/e/1FAIpQLSckeRFhiwqQjbHivjlE3mUo7g_xCGL1NcOgsgv3K4X9WGr4Ng/viewform", "latihan-2": "https://docs.google.com/forms/d/e/1FAIpQLScgE5kIeOPmR005k4SCto2n9Z-FO5OP8GVaf--daovzXbg70A/viewform", "tahap-1": "https://docs.google.com/forms/d/e/1FAIpQLSdOOTFZdWoQaGn4-VvGoT0CLAjVWXLwXfZNHK4UK-XmCkdc5A/viewform", "tahap-2": "https://docs.google.com/forms/d/e/1FAIpQLSd-waOGoCxzOYSdqqTudxxFjdkDDPX53iJuS-eLxNTcj0kXcw/viewform", "tahap-4": "https://docs.google.com/forms/d/e/1FAIpQLSdniTGDXwa26hBTLis-qgZrmmirPK4pv1a-PDOcdrlkT7nvCQ/viewform", "tahap-5": "https://docs.google.com/forms/d/e/1FAIpQLSddxgFKqkro5TwSNUirgDayVr21xzFFG0SdprH9M01UnNFnkA/viewform", "tahap-6": "https://docs.google.com/forms/d/e/1FAIpQLSdGACNrUmoy6RMNu2M6Su1CuOpF5TWB2PHwJqRyFFF6BUE3bA/viewform", "tanggapan": "https://docs.google.com/forms/d/e/1FAIpQLSemmA1kJ2XwbRQxi2Vl30l4uZE5bsXpATsvUNTF58lF4ZaCPg/viewform", "uji-kompetensi": "https://docs.google.com/forms/d/e/1FAIpQLScGOAjwkfb2cWCOhTEQYGi-qhs4yOGqulTKqanL6DFSQVqh7g/viewform"}, "pages": {"01-beranda": "index.html", "02-pendahuluan": "02-pendahuluan.html", "03-mengenal-njeleng": "03-mengenal-njeleng.html", "04-0-kp1": "04-0-kp1.html", "04-1-makromolekul": "04-1-makromolekul.html", "04-2-biomolekul": "04-2-biomolekul.html", "04-3-lipid": "04-3-lipid.html", "04-4-menyelidiki-1": "04-4-menyelidiki-1.html", "04-5-latihan-1": "04-5-latihan-1.html", "05-0-kp2": "05-0-kp2.html", "05-1-protein": "05-1-protein.html", "05-2-reaksi-lipid": "05-2-reaksi-lipid.html", "05-3-maillard": "05-3-maillard.html", "05-4-menyelidiki-2": "05-4-menyelidiki-2.html", "05-5-latihan-2": "05-5-latihan-2.html", "06-0-kp3": "06-0-kp3.html", "06-1-tahap-1-2": "06-1-tahap-1-2.html", "06-2-tahap-3-4": "06-2-tahap-3-4.html", "06-3-tahap-5": "06-3-tahap-5.html", "06-4-tahap-6": "06-4-tahap-6.html", "07-rangkuman": "07-rangkuman.html", "08-glosarium": "08-glosarium.html", "09-uji-kompetensi": "09-uji-kompetensi.html", "10-tentang": "10-tentang.html"}};
+const NJ={"forms": {"dugaan-awal": "https://docs.google.com/forms/d/e/1FAIpQLSd8KjIPa0_ybzSY9he539bQCpkkfOqqM4NhBU65Z3kJTjhN6Q/viewform", "dugaan-kp1": "https://docs.google.com/forms/d/e/1FAIpQLScL0qbQaobeZiVN7v6KU8gmVxq5N-XOQ2_l6i4uyY9a1YC_IQ/viewform", "lkpd-1": "https://docs.google.com/forms/d/e/1FAIpQLSeo8PvbVYq0_JquUMPb_mLFS5dZwKbGADnXPaw7cofp44z3TA/viewform", "cek-kp1": "https://docs.google.com/forms/d/e/1FAIpQLScuJ8fIynDpwv8XCTQKJlqmfCbqwSVgeMIhsgfnesCKlNickg/viewform", "latihan-1": "https://docs.google.com/forms/d/e/1FAIpQLSfCFnO7HdDjT3SOj3_iUxNMC3xkaksMef_oHuyGkeeP8gLy_w/viewform", "dugaan-kp2": "https://docs.google.com/forms/d/e/1FAIpQLSea2cVNnrzzFJ8LI6gMVx9aUBM4p69HMyjva3skF0Hj9Q4TOg/viewform", "lkpd-2": "https://docs.google.com/forms/d/e/1FAIpQLSfvcNTIRcSAM4HymS99DM7VVdNplHd7uEbtiZJNNCkmY2jS9g/viewform", "cek-kp2": "https://docs.google.com/forms/d/e/1FAIpQLSckeRFhiwqQjbHivjlE3mUo7g_xCGL1NcOgsgv3K4X9WGr4Ng/viewform", "latihan-2": "https://docs.google.com/forms/d/e/1FAIpQLScgE5kIeOPmR005k4SCto2n9Z-FO5OP8GVaf--daovzXbg70A/viewform", "tahap-1": "https://docs.google.com/forms/d/e/1FAIpQLSdOOTFZdWoQaGn4-VvGoT0CLAjVWXLwXfZNHK4UK-XmCkdc5A/viewform", "tahap-2": "https://docs.google.com/forms/d/e/1FAIpQLSd-waOGoCxzOYSdqqTudxxFjdkDDPX53iJuS-eLxNTcj0kXcw/viewform", "tahap-4": "https://docs.google.com/forms/d/e/1FAIpQLSdniTGDXwa26hBTLis-qgZrmmirPK4pv1a-PDOcdrlkT7nvCQ/viewform", "tahap-5": "https://docs.google.com/forms/d/e/1FAIpQLSddxgFKqkro5TwSNUirgDayVr21xzFFG0SdprH9M01UnNFnkA/viewform", "tahap-6": "https://docs.google.com/forms/d/e/1FAIpQLSdGACNrUmoy6RMNu2M6Su1CuOpF5TWB2PHwJqRyFFF6BUE3bA/viewform", "tanggapan": "https://docs.google.com/forms/d/e/1FAIpQLSemmA1kJ2XwbRQxi2Vl30l4uZE5bsXpATsvUNTF58lF4ZaCPg/viewform", "uji-kompetensi": "https://docs.google.com/forms/d/e/1FAIpQLScGOAjwkfb2cWCOhTEQYGi-qhs4yOGqulTKqanL6DFSQVqh7g/viewform", "tes-kritis": "https://docs.google.com/forms/d/e/1FAIpQLSeOoN_BgSPfp6aKFls5Z0ShWYr02EaDtDo_WE75egNce3SNuw/viewform", "tes-kreatif": "https://docs.google.com/forms/d/e/1FAIpQLScC96-klMP2KFR_019Y3-OgP2msfi-u06N_jBSPAm23osngUQ/viewform"}, "pages": {"01-beranda": "index.html", "02-pendahuluan": "02-pendahuluan.html", "03-mengenal-njeleng": "03-mengenal-njeleng.html", "04-0-kp1": "04-0-kp1.html", "04-1-makromolekul": "04-1-makromolekul.html", "04-2-biomolekul": "04-2-biomolekul.html", "04-3-lipid": "04-3-lipid.html", "04-4-menyelidiki-1": "04-4-menyelidiki-1.html", "04-5-latihan-1": "04-5-latihan-1.html", "05-0-kp2": "05-0-kp2.html", "05-1-protein": "05-1-protein.html", "05-2-reaksi-lipid": "05-2-reaksi-lipid.html", "05-3-maillard": "05-3-maillard.html", "05-4-menyelidiki-2": "05-4-menyelidiki-2.html", "05-5-latihan-2": "05-5-latihan-2.html", "06-0-kp3": "06-0-kp3.html", "06-1-tahap-1-2": "06-1-tahap-1-2.html", "06-2-tahap-3-4": "06-2-tahap-3-4.html", "06-3-tahap-5": "06-3-tahap-5.html", "06-4-tahap-6": "06-4-tahap-6.html", "07-rangkuman": "07-rangkuman.html", "08-glosarium": "08-glosarium.html", "09-0-tes-berpikir": "09-0-tes-berpikir.html", "09-uji-kompetensi": "09-uji-kompetensi.html", "10-tentang": "10-tentang.html"}, "web": true, "hello": null, "tips": ["Klik tombol <b>Menu</b> di kanan atas untuk melompat ke halaman mana saja.", "Tombol emas <b>Google Form</b> membuka soal. Tekan <b>Kirim</b> di bagian bawah Form setelah selesai."]};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const store={get(k){try{return localStorage.getItem('njl:'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('njl:'+k,v)}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -391,6 +541,84 @@ $$('.timer').forEach(w=>{const min=+w.dataset.min||10,out=$('.t',w),[go,rs]=$$('
 
 /* label tabel di HP */
 $$('table.stack').forEach(t=>{const h=$$('thead th',t).map(x=>x.textContent);$$('tbody tr',t).forEach(r=>$$('td',r).forEach((c,i)=>c.dataset.l=h[i]||''))});
+
+/* ====== MASKOT Si Nyiur (karakter kelapa) ====== */
+const NYIUR=(mood='happy')=>{const mouth={happy:'<path d="M42 78 Q50 86 58 78" fill="#7a2e1c" stroke="#3b1a0c" stroke-width="2" stroke-linejoin="round"/><path d="M45 81 Q50 84 55 81" fill="#e57d62"/>',
+ wow:'<ellipse cx="50" cy="80" rx="5" ry="6" fill="#5a1f10" stroke="#3b1a0c" stroke-width="1.5"/>',
+ think:'<path d="M44 80 Q50 78 56 81" fill="none" stroke="#3b1a0c" stroke-width="2.4" stroke-linecap="round"/>',
+ cheer:'<path d="M40 76 Q50 90 60 76 Z" fill="#7a2e1c" stroke="#3b1a0c" stroke-width="2" stroke-linejoin="round"/><path d="M44 82 Q50 86 56 82" fill="#e57d62"/>'}[mood]||'';
+ return `<svg viewBox="0 0 100 115" aria-hidden="true"><ellipse cx="50" cy="110" rx="26" ry="4.5" fill="#163a2f" opacity=".18"/>
+<g class="body">
+ <g class="leaf"><path d="M50 30 C40 14 24 10 14 16 C26 18 38 24 50 30Z" fill="#2f7d4f"/><path d="M50 30 C42 20 30 16 22 18" stroke="#1f5c39" stroke-width="1.2" fill="none"/></g>
+ <g class="leaf l2"><path d="M50 30 C58 10 76 4 88 10 C74 13 62 20 50 30Z" fill="#3f9a62"/><path d="M50 30 C58 18 70 12 80 11" stroke="#1f5c39" stroke-width="1.2" fill="none"/></g>
+ <path class="arm-l" d="M20 72 Q8 70 6 58" fill="none" stroke="#6b3f22" stroke-width="6" stroke-linecap="round"/>
+ <g class="arm-r"><path d="M80 72 Q92 66 94 54" fill="none" stroke="#6b3f22" stroke-width="6" stroke-linecap="round"/><circle cx="94" cy="52" r="4.5" fill="#7a4a2a"/></g>
+ <ellipse cx="38" cy="103" rx="8" ry="5" fill="#5a331b"/><ellipse cx="62" cy="103" rx="8" ry="5" fill="#5a331b"/>
+ <circle cx="50" cy="66" r="35" fill="#7a4a2a"/>
+ <path d="M24 52 q6 -6 12 -2 M66 44 q6 -2 10 4 M22 80 q4 4 8 2 M74 84 q4 -2 6 -6" stroke="#5a331b" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+ <ellipse cx="50" cy="72" rx="25" ry="22" fill="#fbf3e0"/>
+ <g class="eye"><ellipse cx="41" cy="66" rx="4.2" ry="5.2" fill="#1f1209"/><circle cx="42.5" cy="64" r="1.5" fill="#fff"/></g>
+ <g class="eye"><ellipse cx="59" cy="66" rx="4.2" ry="5.2" fill="#1f1209"/><circle cx="60.5" cy="64" r="1.5" fill="#fff"/></g>
+ <ellipse cx="34" cy="75" rx="4" ry="2.6" fill="#ef9f86" opacity=".75"/><ellipse cx="66" cy="75" rx="4" ry="2.6" fill="#ef9f86" opacity=".75"/>
+ ${mouth}
+ <path d="M50 88 c-3 4 -4 6 -4 8 a4 4 0 0 0 8 0 c0 -2 -1 -4 -4 -8z" fill="#b07f25" stroke="#7a5512" stroke-width="1"/>
+</g></svg>`};
+const mkHTML=m=>`<div class="mk" data-mood="${m}">${NYIUR(m)}</div>`;
+$$('.maskot').forEach(el=>{const m=el.dataset.mood||'happy';el.insertAdjacentHTML('afterbegin',mkHTML(m))});
+
+/* ====== konfeti dan reaksi jawaban benar ====== */
+const CONF_C=['#b07f25','#e3c27a','#1f4d3f','#3f9a62','#f6edd9','#ffffff'];
+function confetti(x,y,n=26){const c=document.createElement('div');c.className='confetti';
+ for(let i=0;i<n;i++){const s=document.createElement('i');const a=Math.random()*Math.PI*2,d=80+Math.random()*160;
+  s.style.cssText=`left:${x}px;top:${y}px;background:${CONF_C[i%CONF_C.length]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d+120}px;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*.08}s`;c.appendChild(s)}
+ document.body.appendChild(c);setTimeout(()=>c.remove(),1700)}
+const PRAISE=['<b>Hebat!</b> Jawabanmu tepat.','<b>Mantap!</b> Kamu makin paham.','<b>Keren!</b> Lanjutkan.','<b>Tepat sekali!</b> Seperti minyak Njeleng yang jernih.'];
+let buddySay=()=>{};
+new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(t.classList&&t.classList.contains('fb')&&t.classList.contains('ok')&&!t.dataset.cel){t.dataset.cel=1;
+ const r=t.getBoundingClientRect();confetti(r.left+Math.min(r.width,240)/2,r.top+10);buddySay(PRAISE[Math.floor(Math.random()*PRAISE.length)],'cheer');setTimeout(()=>delete t.dataset.cel,2500)}}})
+ .observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+
+/* ====== muncul saat digulir ====== */
+(()=>{const sel='.wrap>h2,.wrap>h3,.box,.card,.flip,.fig,.mcq,.tabs,.maskot,.steps,.bars,.tbl,.sort,.gf,.path>li,.road>*,.cmap2,.rmap,.tl-step';
+ const els=$$(sel).filter(e=>!e.closest('.banner'));if(!('IntersectionObserver' in window)){return}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+ els.forEach((e,i)=>{e.classList.add('rv');const p=e.parentElement;if(p&&p.children.length>1){const k=[...p.children].indexOf(e);e.style.transitionDelay=Math.min(k,6)*60+'ms'}io.observe(e)});
+ setTimeout(()=>els.forEach(e=>e.classList.add('in')),6000)})();
+
+/* ====== tombol putar otomatis untuk slider ber-data-play ====== */
+$$('input[type=range][data-play]').forEach(r=>{const row=document.createElement('div');row.className='playrow';
+ const b=document.createElement('button');b.type='button';b.className='playbtn';b.innerHTML='<i>▶</i><span>'+(r.dataset.play||'Putar animasi')+'</span>';row.appendChild(b);r.insertAdjacentElement('beforebegin',row);
+ let id=null;const min=+r.min||0,max=+r.max||100,st=+r.step||1,dur=+(r.dataset.dur||9000),dt=Math.max(40,dur/((max-min)/st));
+ const stop=()=>{clearInterval(id);id=null;b.classList.remove('on');b.querySelector('i').textContent='▶';b.querySelector('span').textContent=r.dataset.play||'Putar animasi'};
+ b.addEventListener('click',()=>{if(id){stop();return}if(+r.value>=max){r.value=min;r.dispatchEvent(new Event('input',{bubbles:true}))}
+  b.classList.add('on');b.querySelector('i').textContent='❚❚';b.querySelector('span').textContent='Jeda';
+  id=setInterval(()=>{const v=Math.min(max,+r.value+st);r.value=v;r.dispatchEvent(new Event('input',{bubbles:true}));r.dispatchEvent(new Event('change',{bubbles:true}));if(v>=max)stop()},dt)});
+ r.addEventListener('pointerdown',()=>{if(id)stop()})});
+
+/* ====== maskot pendamping (versi website) ====== */
+if(NJ.web){const bd=document.createElement('div');bd.className='buddy';bd.innerHTML='<div class="bub" role="status" aria-live="polite"></div>'+mkHTML('happy');document.body.appendChild(bd);
+ const bub=$('.bub',bd),mk=$('.mk',bd);let tm;
+ buddySay=(html,mood='happy')=>{mk.dataset.mood=mood;mk.innerHTML=NYIUR(mood);bub.innerHTML=html;bub.classList.add('show');bd.classList.remove('hop');void bd.offsetWidth;bd.classList.add('hop');clearTimeout(tm);tm=setTimeout(()=>{bub.classList.remove('show');mk.dataset.mood='happy';mk.innerHTML=NYIUR('happy')},innerWidth<560?3600:4800)};
+ const tips=NJ.tips||[];let ti=0;mk.setAttribute('role','button');mk.setAttribute('tabindex','0');mk.setAttribute('aria-label','Si Nyiur, klik untuk tips');
+ const next=()=>{if(bub.classList.contains('show')){bub.classList.remove('show');return}buddySay(tips.length?tips[ti++%tips.length]:'Halo, aku <b>Si Nyiur</b>! Klik aku kapan saja untuk tips.','wow')};
+ mk.addEventListener('click',next);mk.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}});
+ let said=false;try{said=sessionStorage.getItem('njl-hi-'+location.pathname)}catch(e){}if(!said){try{sessionStorage.setItem('njl-hi-'+location.pathname,1)}catch(e){}setTimeout(()=>buddySay(NJ.hello||'Halo, aku <b>Si Nyiur</b>! Klik aku untuk tips belajar.','happy'),1200)}}
+
+/* ====== panduan langkah demi langkah ====== */
+$$('.guide').forEach(g=>{const steps=$$('.gstep',g),key='guide-'+(g.dataset.key||''),n=steps.length;let cur=0;const done=new Set((store.get(key)||'').split(',').filter(Boolean).map(Number));
+ const head=`<div class="gh">${mkHTML(g.dataset.mood||'happy')}<div><b>${g.dataset.title||'Panduan langkah demi langkah'}</b><small>${g.dataset.sub||'Ikuti langkahnya satu per satu, lalu tandai yang sudah selesai.'}</small></div></div>`;
+ const body=document.createElement('div');body.className='gbody';steps.forEach(s=>body.appendChild(s));
+ g.innerHTML=head+`<div class="gdots">${steps.map((s,i)=>`<button type="button" aria-label="Langkah ${i+1}: ${esc(s.dataset.t||'')}">${i+1}</button>`).join('')}</div><div class="gbar"><i></i></div>`;g.appendChild(body);
+ const nav=document.createElement('div');nav.className='gnav';nav.innerHTML='<button class="btn sm" type="button" data-a="prev">← Sebelumnya</button><span class="ct"></span><label class="chk" style="padding:0"><input type="checkbox" data-a="mark"><span>Sudah kulakukan</span></label><button class="btn sm pri" type="button" data-a="next">Berikutnya →</button>';g.appendChild(nav);
+ steps.forEach((s,i)=>{if(s.dataset.t&&!s.querySelector('h4'))s.insertAdjacentHTML('afterbegin',`<h4>${i+1}. ${s.dataset.t}</h4>`)});
+ const dots=$$('.gdots button',g),mark=$('[data-a=mark]',nav);
+ const show=(i,dir)=>{cur=Math.max(0,Math.min(n-1,i));g.classList.toggle('back',dir<0);steps.forEach((s,k)=>s.classList.toggle('cur',k===cur));
+  dots.forEach((d,k)=>{d.classList.toggle('cur',k===cur);d.classList.toggle('ok',done.has(k)&&k!==cur)});$('.gbar i',g).style.width=(100*done.size/n)+'%';
+  $('.ct',nav).textContent=`Langkah ${cur+1} dari ${n} · ${done.size} selesai`;mark.checked=done.has(cur);$('[data-a=prev]',nav).style.visibility=cur?'visible':'hidden';$('[data-a=next]',nav).textContent=cur===n-1?'Selesai ✓':'Berikutnya →'};
+ dots.forEach((d,k)=>d.addEventListener('click',()=>show(k,k-cur)));
+ nav.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(a==='prev')show(cur-1,-1);if(a==='next'){if(cur===n-1){done.add(cur);store.set(key,[...done].join(','));show(cur,0);if(done.size===n){const r=g.getBoundingClientRect();confetti(r.left+r.width/2,r.top+40,40);buddySay('Semua langkah selesai. <b>Kerja bagus!</b>','cheer')}}else show(cur+1,1)}});
+ mark.addEventListener('change',()=>{mark.checked?done.add(cur):done.delete(cur);store.set(key,[...done].join(','));show(cur,0);if(mark.checked&&cur<n-1)setTimeout(()=>show(cur+1,1),450)});
+ show(0,0)});
 
 {
 
