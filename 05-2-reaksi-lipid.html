@@ -402,7 +402,8 @@ footer.sf{text-align:center;color:#56615b;font-size:13px;padding:0 16px 28px}
 <h3>Cara kerja sabun</h3>
 <div class="mic"><svg id="micSvg" viewBox="0 0 300 220" role="img" aria-label="Molekul sabun mengepung kotoran berminyak"></svg>
  <div><p>Molekul sabun memiliki <b>kepala</b> (–COO<sup>–</sup>Na<sup>+</sup>) yang ionik dan hidrofilik, serta <b>ekor</b> rantai hidrokarbon yang hidrofobik. Ekor masuk ke kotoran berminyak, kepala menghadap air. Molekul-molekul sabun mengepung kotoran membentuk <b>misel</b>, sehingga kotoran terbawa air bilasan.</p>
- <button class="btn sm pri" id="micBtn" type="button">Tambahkan sabun</button>
+ <div class="row" style="margin:6px 0 0"><button class="btn sm pri" id="micBtn" type="button">Tambahkan sabun</button><button class="btn sm" id="micWash" type="button" disabled>Bilas dengan air</button><button class="btn sm" id="micRs" type="button">Ulangi</button></div>
+ <p class="stage" id="micTxt" aria-live="polite" style="font-size:15px">Kain berminyak di dalam air: minyak tidak larut dan tetap menempel.</p>
  <p class="cap" style="margin-top:8px">Cara kerja sabun mirip protein pengemulsi pada santan: keduanya memiliki bagian hidrofilik dan hidrofobik.</p></div></div>
 <p><b>Sabun dalam air sadah.</b> Air sadah mengandung ion Ca<sup>2+</sup> dan Mg<sup>2+</sup> yang bereaksi dengan sabun membentuk endapan, sehingga busa berkurang dan sabun menjadi boros:</p>
 <div class="eq">2 RCOO<sup>–</sup> + Ca<sup>2+</sup> → (RCOO)<sub>2</sub>Ca ↓</div>
@@ -683,13 +684,25 @@ const TG='<div class="col"><span>CH₂–O–CO–R</span><span>CH–O–CO–R<
 stepper($('#rxH'),$('#capH'),$('#goH'),$('#rsH'),[[`${TG}<b>+</b><span class="w">3 H₂O</span>`,'Trigliserida dan tiga molekul air.'],[`<div class="col"><span>CH₂–O<span class="hl">–</span>CO–R</span><span>CH–O<span class="hl">–</span>CO–R</span><span>CH₂–O<span class="hl">–</span>CO–R</span></div><b>+</b><span class="w">3 H₂O</span>`,'Ikatan ester (disorot) diputus oleh air, dibantu asam, panas, atau lipase.'],[`${GL}<b>+</b><span class="s">3 RCOOH</span>`,'Hasilnya gliserol dan tiga asam lemak bebas (ALB).']]);
 stepper($('#rxS'),$('#capS'),$('#goS'),$('#rsS'),[[`${TG}<b>+</b><span class="w">3 NaOH</span>`,'Trigliserida dan basa kuat NaOH.'],[`<div class="col"><span>CH₂–O<span class="hl">–</span>CO–R</span><span>CH–O<span class="hl">–</span>CO–R</span><span>CH₂–O<span class="hl">–</span>CO–R</span></div><b>+</b><span class="w">3 Na⁺ OH⁻</span>`,'Ion OH⁻ memutus ikatan ester.'],[`${GL}<b>+</b><span class="s">3 RCOO⁻Na⁺ (sabun)</span>`,'Terbentuk gliserol dan tiga molekul sabun (garam natrium asam lemak).']]);
 /* misel */
-let soap=false;
-const mic=()=>{let s='<rect width="300" height="220" fill="#d9ecf7"/>';
- if(!soap){s+='<ellipse cx="150" cy="110" rx="60" ry="44" fill="#e2b84a"/><text x="150" y="115" text-anchor="middle" font-size="14" font-weight="700" fill="#5a3d05">kotoran berminyak</text>'}
- else{s+='<circle cx="150" cy="110" r="44" fill="#e2b84a"/>';for(let k=0;k<16;k++){const a=k/16*Math.PI*2,x1=150+Math.cos(a)*34,y1=110+Math.sin(a)*34,x2=150+Math.cos(a)*64,y2=110+Math.sin(a)*64;s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#4a2c19" stroke-width="3"/><circle cx="${x2}" cy="${y2}" r="7" fill="#2f6fa8"/>`}
-  s+='<text x="150" y="206" text-anchor="middle" font-size="13" font-weight="700" fill="#1a2420">misel: ekor di dalam minyak, kepala (biru) menghadap air</text>'}
- $('#micSvg').innerHTML=s;$('#micBtn').textContent=soap?'Kembali tanpa sabun':'Tambahkan sabun'};
-$('#micBtn').addEventListener('click',()=>{soap=!soap;mic()});mic();
+/* misel beranimasi */
+const MS=$('#micSvg'),NS='http://www.w3.org/2000/svg';
+MS.innerHTML=`<defs><radialGradient id="oilG"><stop offset="0" stop-color="#e3c27a"/><stop offset="1" stop-color="#b07f25"/></radialGradient></defs>
+<rect width="300" height="220" fill="#d9ecf7"/><g id="waves" opacity=".5">${[40,90,140,190].map(y=>`<path d="M0 ${y} q25 -8 50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#fff" stroke-width="2"/>`).join('')}</g>
+<rect x="0" y="182" width="300" height="38" fill="#c9b79a"/><text x="150" y="206" text-anchor="middle" font-size="13" font-weight="700" fill="#5a4a32">kain</text>
+<g id="mcl"><ellipse id="oilD" cx="150" cy="150" rx="46" ry="30" fill="url(#oilG)"/><text x="150" y="155" text-anchor="middle" font-size="12" font-weight="800" fill="#3d2a07">kotoran berminyak</text><g id="soaps"></g></g>`;
+const soaps=$('#soaps',MS),N=12;let mst=0,timers=[];
+const mk=(i)=>{const g=document.createElementNS(NS,'g');g.innerHTML='<line x1="0" y1="0" x2="0" y2="22" stroke="#163a2f" stroke-width="3" stroke-linecap="round"/><circle cx="0" cy="-5" r="6" fill="#b3452f"/><text x="0" y="-2" text-anchor="middle" font-size="8" fill="#fff" font-weight="800">–</text>';
+ g.style.transition='transform 1.1s cubic-bezier(.2,.9,.3,1.2)';g.style.transitionDelay=(i*70)+'ms';const x=20+Math.random()*260,y=10+Math.random()*60;g.setAttribute('data-x',x);g.style.transform=`translate(${x}px,${y}px) rotate(${Math.random()*360}deg)`;return g};
+function reset(){timers.forEach(clearTimeout);timers=[];soaps.innerHTML='';mst=0;const c=$('#mcl',MS);c.style.transition='none';c.style.transform='none';c.style.opacity=1;$('#micBtn').disabled=false;$('#micWash').disabled=true;$('#micTxt').textContent='Kain berminyak di dalam air: minyak tidak larut dan tetap menempel.'}
+$('#micBtn').addEventListener('click',()=>{if(mst)return;mst=1;$('#micBtn').disabled=true;
+ for(let i=0;i<N;i++)soaps.appendChild(mk(i));
+ $('#micTxt').textContent='Molekul sabun masuk ke air…';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{[...soaps.children].forEach((g,i)=>{const a=(i/N)*Math.PI*2,rx=46,ry=30,x=150+Math.cos(a)*(rx+6),y=150+Math.sin(a)*(ry+6),deg=Math.atan2(Math.sin(a)*ry,Math.cos(a)*rx)*180/Math.PI+90;
+  g.style.transform=`translate(${x}px,${y}px) rotate(${deg}deg) translate(0,-24px)`})}));
+ timers.push(setTimeout(()=>{$('#micTxt').innerHTML='<b>Ekor</b> hidrofobik masuk ke minyak, <b>kepala</b> hidrofilik menghadap air: terbentuk <b>misel</b>.';$('#micWash').disabled=false;const c=$('#mcl',MS);c.style.transition='transform .6s';c.style.transform='translate(0,-6px)';buddySay('Lihat! Molekul sabun mengepung minyak membentuk <b>misel</b>.','wow')},1800))});
+$('#micWash').addEventListener('click',()=>{$('#micWash').disabled=true;const c=$('#mcl',MS);c.style.transition='transform 2.2s cubic-bezier(.5,0,.6,1),opacity 2.2s';c.style.transform='translate(190px,-120px) scale(.6)';c.style.opacity=.15;
+ $('#micTxt').innerHTML='Misel terbawa air saat dibilas. Kain menjadi bersih!';timers.push(setTimeout(()=>buddySay('Kain bersih! Begitulah sabun dari minyak kelapa bekerja.','cheer'),1500))});
+$('#micRs').addEventListener('click',reset);reset();
 /* simulator penyimpanan */
 const F=[['Kadar air minyak','Air habis dipanaskan','Masih ada sisa air',2.2,'Sisa air memicu hidrolisis (ketengikan hidrolitik), ancaman terbesar bagi minyak kelapa.'],['Tutup wadah','Tertutup rapat','Terbuka',1.4,'Udara (oksigen) memicu oksidasi.'],['Tempat simpan','Gelap','Terang/terkena cahaya',1.1,'Cahaya memicu tahap inisiasi oksidasi.'],['Suhu simpan','Sejuk','Panas',1.1,'Suhu tinggi mempercepat hidrolisis dan oksidasi.'],['Wadah','Kaca','Logam berkarat',.9,'Ion logam memicu inisiasi oksidasi.']];
 const st=F.map(()=>0);const ctl=$('#ctl');

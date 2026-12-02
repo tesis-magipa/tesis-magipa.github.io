@@ -354,6 +354,17 @@ details[open]>div{animation:rise .4s both}
 .lab svg{width:70px;height:auto}
 .sort .bins{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
 .ways .flip{min-height:200px}
+.pepb{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:14px 0}
+.pepb .aa{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.pepb .bead{touch-action:none;user-select:none;cursor:grab;display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:50%;font-weight:800;font-size:14px;color:#fff;box-shadow:0 6px 14px -8px rgba(0,0,0,.6);transition:transform .15s}
+.pepb .bead:hover{transform:scale(1.08)}.pepb .bead.drag{position:fixed;z-index:95;pointer-events:none;transform:scale(1.15);cursor:grabbing}
+.pepb .chain{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:0;min-height:92px;border:2px dashed var(--line);border-radius:16px;padding:12px;background:var(--leaf-soft)}
+.pepb .chain.hov{border-color:var(--oil);background:var(--oil-soft)}
+.pepb .chain .bead{cursor:default;animation:pop .45s}
+.pepb .bond{font-size:12px;font-weight:800;color:var(--shell);padding:0 4px;animation:pop .4s}
+.pepb .h2o{position:absolute;font-weight:800;color:#2f6fa8;font-size:14px;animation:h2o 1.4s ease-out forwards;pointer-events:none}
+@keyframes h2o{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-60px)}}
+.pepb .nm{font-weight:800;color:var(--shell);margin-top:8px}
 
 
 .topbar{position:sticky;top:0;z-index:50;background:#163a2f;color:#ffffff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
@@ -406,6 +417,9 @@ footer.sf{text-align:center;color:#56615b;font-size:13px;padding:0 16px 28px}
 <p>Dua asam amino bergabung melalui reaksi kondensasi antara gugus –COOH asam amino pertama dan gugus –NH<sub>2</sub> asam amino kedua. Ikatan yang terbentuk (–CO–NH–) disebut <b>ikatan peptida</b>, dan reaksinya melepaskan satu molekul air.</p>
 <div class="rx" id="rxP"></div><p class="cap" id="capP"></p>
 <div class="row"><button class="btn sm pri" id="goP" type="button">Langkah berikutnya</button><button class="btn sm" id="rsP" type="button">Ulangi</button></div>
+<div class="pepb" id="pepb"><b>Rangkai sendiri rantai peptida</b><p class="cap" style="margin:2px 0 10px">Seret (atau klik) asam amino ke dalam kotak rantai. Setiap ikatan peptida baru melepaskan satu molekul air.</p>
+<div class="aa" id="aaPool"></div><div class="chain" id="chain"><span class="cap" id="chHint">Letakkan asam amino di sini</span></div>
+<div class="nm" id="pepName" aria-live="polite"></div><div class="row"><button class="btn sm" type="button" id="pepRs">Kosongkan rantai</button></div></div>
 <p>Gabungan dua asam amino disebut dipeptida, tiga asam amino disebut tripeptida, dan rantai panjang asam amino disebut <b>polipeptida</b>. Protein tersusun dari satu atau lebih rantai polipeptida.</p>
 
 <h2>3. Struktur protein</h2>
@@ -688,6 +702,24 @@ $$('.guide').forEach(g=>{const steps=$$('.gstep',g),key='guide-'+(g.dataset.key|
  show(0,0)});
 
 {
+
+/* perakit peptida */
+const PAA=[['Gly','#1f4d3f'],['Ala','#b07f25'],['Val','#2f6fa8'],['Ser','#7b4f9a'],['Leu','#b3452f'],['Cys','#56615b']];
+const ppool=$('#aaPool'),pchain=$('#chain');let pn=0;
+ppool.innerHTML=PAA.map(a=>`<span class="bead" data-a="${a[0]}" style="background:${a[1]}" role="button" tabindex="0" aria-label="Tambahkan ${a[0]}">${a[0]}</span>`).join('');
+const nameOf=k=>k<1?'':k===1?'1 asam amino':k===2?'Dipeptida: 1 ikatan peptida, 1 H₂O dilepaskan':k===3?'Tripeptida: 2 ikatan peptida, 2 H₂O dilepaskan':`Polipeptida (${k} asam amino): ${k-1} ikatan peptida, ${k-1} H₂O dilepaskan`;
+function paddAA(a,col){if(pn>=10){buddySay('Rantainya sudah panjang. Protein tersusun dari satu atau lebih rantai <b>polipeptida</b>!','wow');return}
+ $('#chHint')?.remove();if(pn>0){const b=document.createElement('span');b.className='bond';b.textContent='–CO–NH–';pchain.appendChild(b);const w=document.createElement('span');w.className='h2o';w.textContent='H₂O';const r=b.getBoundingClientRect(),R=pchain.getBoundingClientRect();w.style.left=(r.left-R.left+10)+'px';w.style.top=(r.top-R.top-8)+'px';pchain.appendChild(w);setTimeout(()=>w.remove(),1500)}
+ const e=document.createElement('span');e.className='bead';e.style.background=col;e.textContent=a;pchain.appendChild(e);pn++;$('#pepName').textContent=nameOf(pn);
+ if(pn===2)buddySay('Terbentuk <b>ikatan peptida</b> dan satu molekul air dilepaskan!','cheer');if(pn===3)buddySay('Sekarang <b>tripeptida</b>!','happy')}
+$$('.bead',ppool).forEach(b=>{const a=b.dataset.a,col=b.style.background;let ghost=null,moved=false,sx=0,sy=0;
+ b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();paddAA(a,col)}});
+ b.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;moved=false;b.setPointerCapture(e.pointerId)});
+ b.addEventListener('pointermove',e=>{if(!b.hasPointerCapture(e.pointerId))return;if(!moved&&Math.hypot(e.clientX-sx,e.clientY-sy)>6){moved=true;ghost=b.cloneNode(true);ghost.classList.add('drag');document.body.appendChild(ghost)}
+  if(ghost){ghost.style.left=(e.clientX-31)+'px';ghost.style.top=(e.clientY-31)+'px';const r=pchain.getBoundingClientRect();pchain.classList.toggle('hov',e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)}});
+ b.addEventListener('pointerup',e=>{const r=pchain.getBoundingClientRect(),inside=e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom;
+  if(ghost){ghost.remove();ghost=null;pchain.classList.remove('hov');if(inside)paddAA(a,col)}else paddAA(a,col)})});
+$('#pepRs').addEventListener('click',()=>{pchain.innerHTML='<span class="cap" id="chHint">Letakkan asam amino di sini</span>';pn=0;$('#pepName').textContent=''});
 
 /* asam amino */
 const AA={amina:'<b>Gugus amina (–NH₂)</b>: gugus basa.',alfa:'<b>Karbon alfa</b>: atom karbon pusat yang mengikat empat gugus, termasuk satu atom hidrogen.',r:'<b>Gugus samping (R)</b>: pembeda antara satu asam amino dengan yang lain.',karb:'<b>Gugus karboksil (–COOH)</b>: gugus asam.'};
