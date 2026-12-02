@@ -326,6 +326,40 @@ details[open]>div{animation:rise .4s both}
 @media(max-width:560px){.road2 .ms text.lb{display:none}.road2 .ms circle.c{r:30px}.road2 .ms text.n{font-size:26px}
 .buddy{right:8px;bottom:8px}.buddy .mk{width:52px;height:60px}.buddy .bub{font-size:13px;max-width:62vw;margin-bottom:30px}}
 
+/* ====== LAB VIRTUAL (praktikum animasi bersuara) ====== */
+.vlab{background:var(--card);border:1.5px solid var(--line);border-radius:22px;overflow:hidden;margin:16px 0;box-shadow:0 16px 34px -26px rgba(22,58,47,.7)}
+.vlab .vh{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--shell2);color:#fff}
+.vlab .vh .mk{width:50px;height:58px;flex:none}
+.vlab .vh b{display:block;font-size:16.5px}.vlab .vh small{opacity:.85;font-size:13px}
+.vlab .stage{position:relative;background:linear-gradient(180deg,#eef4f1,#dfe9e3);padding:6px}
+.vlab svg.sc{display:block;width:100%;height:auto;max-height:420px}
+.vlab .cap2{min-height:58px;margin:0;padding:10px 16px;font-size:15.5px;font-weight:600;color:var(--ink);background:#fff;border-top:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.vlab .cap2 .spk{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--oil-soft);color:#7a5512;font-size:13px}
+.vlab .cap2.talk .spk{animation:pulse 1.2s infinite}
+.vlab .ctl{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px;border-top:1px dashed var(--line);align-items:center}
+.vlab .ctl .sp{flex:1}
+.vlab ol.vs{margin:0;padding:8px 16px 12px 36px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.vlab ol.vs li{padding:2px 0;transition:color .3s}
+.vlab ol.vs li.cur{color:var(--shell);font-weight:800}
+.vlab ol.vs li.done{color:var(--ink)}
+.vlab ol.vs li.done::marker{color:var(--oil)}
+.vlab .tbl{margin:0 16px 14px}
+.vlab td.new{animation:pop .5s}
+.vlab .note{font-size:12.5px;color:var(--muted);padding:0 16px 12px;margin:0}
+.vlab .liq,.vlab .lay,.vlab .ppt,.vlab .ring,.vlab .cur2{transition:fill 1.6s ease,opacity 1.4s ease,height 1.2s ease,y 1.2s ease}
+.vlab .pip{transition:transform .7s cubic-bezier(.4,.1,.3,1)}
+.vlab .drop{animation:vdrop .55s ease-in forwards}
+@keyframes vdrop{from{transform:translateY(0);opacity:1}to{transform:translateY(var(--dy));opacity:.2}}
+.vlab .bath{transition:opacity .6s}
+.vlab .bub2{animation:bub2 1.2s ease-in infinite}
+@keyframes bub2{0%{transform:translateY(0);opacity:0}30%{opacity:.9}100%{transform:translateY(-34px);opacity:0}}
+.vlab .flm{transform-box:fill-box;transform-origin:50% 100%;animation:fl .35s ease-in-out infinite alternate}
+.vlab .tb.shk{animation:shk .18s ease-in-out 6}
+@keyframes shk{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.vlab .tb{transform-box:fill-box;transform-origin:50% 0}
+.vlab .steam2 path{animation:steam 2.4s ease-in infinite}
+.bar.u .t i{background:var(--oil)}
+
 
 .rx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:15.5px;font-weight:700;padding:14px 8px;min-height:120px;background:var(--husk-soft);border-radius:14px}
 .rx .col{display:grid;gap:3px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px}
@@ -347,9 +381,17 @@ details[open]>div{animation:rise .4s both}
 .sim .ctl button[aria-pressed=true]{background:var(--shell);color:var(--shell-ink);border-color:var(--shell)}
 .sim svg{width:100%;height:auto}
 .meter{height:16px;border-radius:99px;background:linear-gradient(90deg,#2f7d4f,#e9a91f,#c4581f);position:relative;margin:8px 0 4px}
+.btlA .ray{animation:pulseR 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes pulseR{from{opacity:.35}to{opacity:1}}
+.btlA .hw{animation:hw 1.6s linear infinite}@keyframes hw{from{transform:translateY(0);opacity:1}to{transform:translateY(-16px);opacity:0}}
+.btlA .o2{animation:o2 2.4s linear infinite}@keyframes o2{from{transform:translateY(-30px);opacity:0}30%{opacity:1}to{transform:translateY(80px);opacity:0}}
+.btlA .smell{animation:sm 2s ease-out infinite}@keyframes sm{from{transform:translateY(0);opacity:0}30%{opacity:.9}to{transform:translateY(-26px);opacity:0}}
+.btlA .h2o{animation:wob 1.4s ease-in-out infinite alternate}@keyframes wob{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
 .meter i{position:absolute;top:-5px;width:6px;height:26px;border-radius:3px;background:#1a2420;transition:left .3s}
 @media(max-width:600px){.sim{grid-template-columns:1fr}.sim svg{max-width:200px;margin:0 auto;display:block}}
 .prac{display:grid;gap:10px}
+.tests{display:flex;flex-wrap:wrap;gap:8px}
+.csoS{margin:6px 0 10px;padding-left:22px}.csoS li{margin:6px 0;animation:rise .45s both}.csoS li b{color:var(--shell)}
+.prac .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .prac input{width:9em}
 
 
@@ -381,7 +423,7 @@ details[open]>div{animation:rise .4s both}
 .pager a.nx{text-align:right}
 footer.sf{text-align:center;color:#56615b;font-size:13px;padding:0 16px 28px}
 
-</style></head><body><nav class="topbar"><div class="in"><a class="home" href="index.html">E-Modul Makromolekul<small>Terintegrasi Budaya Njeleng</small></a><a class="nb" href="05-1-protein.html" aria-label="Halaman sebelumnya">&#8592;</a><a class="nb" href="05-3-maillard.html" aria-label="Halaman berikutnya">&#8594;</a><button class="nb menu" type="button" onclick="document.getElementById('navdrw').classList.add('open')">&#9776; Menu</button></div><div class="rdbar" id="rdbar"></div></nav><script>addEventListener("scroll",()=>{const h=document.documentElement;document.getElementById("rdbar").style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+"%"},{passive:true})</script><div class="navdrw" id="navdrw"><div class="sh" onclick="this.parentNode.classList.remove('open')"></div><div class="pn"><h2>Daftar Isi <button class="nb" style="color:#1a2420;border-color:#e4ddcd" type="button" onclick="document.getElementById('navdrw').classList.remove('open')">&#10005;</button></h2><h3>Pembuka</h3><a href="index.html">Beranda</a><a href="02-pendahuluan.html">Pendahuluan</a><a href="03-mengenal-njeleng.html">Mengenal Njeleng</a><h3>KP 1 · Makromolekul dan Lipid</h3><a href="04-0-kp1.html">KP 1 Makromolekul dan Lipid</a><a href="04-1-makromolekul.html">Makromolekul dan Polimer</a><a href="04-2-biomolekul.html">Biomolekul</a><a href="04-3-lipid.html">Struktur dan Sifat Lipid</a><a href="04-4-menyelidiki-1.html">Ayo Menyelidiki 1</a><a href="04-5-latihan-1.html">Contoh Soal dan Latihan 1</a><h3>KP 2 · Protein, Reaksi Lipid, Maillard</h3><a href="05-0-kp2.html">KP 2 Protein, Reaksi Lipid, dan Maillard</a><a href="05-1-protein.html">Protein dan Denaturasi</a><a href="05-2-reaksi-lipid.html" class=cur>Reaksi Lipid</a><a href="05-3-maillard.html">Reaksi Maillard</a><a href="05-4-menyelidiki-2.html">Ayo Menyelidiki 2</a><a href="05-5-latihan-2.html">Contoh Soal dan Latihan 2</a><h3>KP 3 · Proyek Njeleng</h3><a href="06-0-kp3.html">KP 3 Proyek Njeleng</a><a href="06-1-tahap-1-2.html">Tahap 1 dan 2 Proyek</a><a href="06-2-tahap-3-4.html">Tahap 3 dan 4 Proyek</a><a href="06-3-tahap-5.html">Tahap 5 Proyek</a><a href="06-4-tahap-6.html">Tahap 6 Refleksi</a><h3>Penutup</h3><a href="07-rangkuman.html">Rangkuman</a><a href="08-glosarium.html">Glosarium</a><a href="09-0-tes-berpikir.html">Tes Berpikir Kritis dan Kreatif</a><a href="09-uji-kompetensi.html">Uji Kompetensi</a><a href="10-tentang.html">Tentang E-Modul</a></div></div><main class="wrap">
+</style></head><body><nav class="topbar"><div class="in"><a class="home" href="01-beranda.html">E-Modul Makromolekul<small>Terintegrasi Budaya Njeleng</small></a><a class="nb" href="05-1-protein.html" aria-label="Halaman sebelumnya">&#8592;</a><a class="nb" href="05-3-maillard.html" aria-label="Halaman berikutnya">&#8594;</a><button class="nb menu" type="button" onclick="document.getElementById('navdrw').classList.add('open')">&#9776; Menu</button></div><div class="rdbar" id="rdbar"></div></nav><script>addEventListener("scroll",()=>{const h=document.documentElement;document.getElementById("rdbar").style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+"%"},{passive:true})</script><div class="navdrw" id="navdrw"><div class="sh" onclick="this.parentNode.classList.remove('open')"></div><div class="pn"><h2>Daftar Isi <button class="nb" style="color:#1a2420;border-color:#e4ddcd" type="button" onclick="document.getElementById('navdrw').classList.remove('open')">&#10005;</button></h2><h3>Pembuka</h3><a href="index.html">Sampul</a><a href="01-beranda.html">Beranda</a><a href="02-pendahuluan.html">Pendahuluan</a><a href="03-mengenal-njeleng.html">Mengenal Njeleng</a><h3>KP 1 · Makromolekul dan Lipid</h3><a href="04-0-kp1.html">KP 1 Makromolekul dan Lipid</a><a href="04-1-makromolekul.html">Makromolekul dan Polimer</a><a href="04-2-biomolekul.html">Biomolekul</a><a href="04-3-lipid.html">Struktur dan Sifat Lipid</a><a href="04-4-menyelidiki-1.html">Ayo Menyelidiki 1</a><a href="04-5-latihan-1.html">Contoh Soal dan Latihan 1</a><h3>KP 2 · Protein, Reaksi Lipid, Maillard</h3><a href="05-0-kp2.html">KP 2 Protein, Reaksi Lipid, dan Maillard</a><a href="05-1-protein.html">Protein dan Denaturasi</a><a href="05-2-reaksi-lipid.html" class=cur>Reaksi Lipid</a><a href="05-3-maillard.html">Reaksi Maillard</a><a href="05-4-menyelidiki-2.html">Ayo Menyelidiki 2</a><a href="05-5-latihan-2.html">Contoh Soal dan Latihan 2</a><h3>KP 3 · Proyek Njeleng</h3><a href="06-0-kp3.html">KP 3 Proyek Njeleng</a><a href="06-1-tahap-1-2.html">Tahap 1 dan 2 Proyek</a><a href="06-2-tahap-3-4.html">Tahap 3 dan 4 Proyek</a><a href="06-3-tahap-5.html">Tahap 5 Proyek</a><a href="06-4-tahap-6.html">Tahap 6 Refleksi</a><h3>Penutup</h3><a href="07-rangkuman.html">Rangkuman</a><a href="08-glosarium.html">Glosarium</a><a href="09-0-tes-berpikir.html">Tes Berpikir Kritis dan Kreatif</a><a href="09-uji-kompetensi.html">Uji Kompetensi</a><a href="10-tentang.html">Tentang E-Modul</a></div></div><main class="wrap">
 
 <header class="banner"><div><span class="kick">KP 2 · Subbagian 5.2</span><h1>Reaksi Lipid</h1><p>Hidrolisis, penyabunan, hidrogenasi, dan oksidasi: reaksi yang menentukan apakah minyak Njeleng awet atau cepat tengik.</p><div class="meta"><span>Hidrolisis</span><span>Saponifikasi</span><span>Ketengikan</span><span>Mutu minyak</span></div></div><div class="art" data-art="botol"></div></header>
 <div class="maskot" data-mood="think"><div class="bub">Air, udara, dan cahaya bisa membuat minyakku tengik. Coba simulasi penyimpanan, cara mana yang paling awet?</div></div>
@@ -402,7 +444,7 @@ footer.sf{text-align:center;color:#56615b;font-size:13px;padding:0 16px 28px}
 <h3>Cara kerja sabun</h3>
 <div class="mic"><svg id="micSvg" viewBox="0 0 300 220" role="img" aria-label="Molekul sabun mengepung kotoran berminyak"></svg>
  <div><p>Molekul sabun memiliki <b>kepala</b> (–COO<sup>–</sup>Na<sup>+</sup>) yang ionik dan hidrofilik, serta <b>ekor</b> rantai hidrokarbon yang hidrofobik. Ekor masuk ke kotoran berminyak, kepala menghadap air. Molekul-molekul sabun mengepung kotoran membentuk <b>misel</b>, sehingga kotoran terbawa air bilasan.</p>
- <div class="row" style="margin:6px 0 0"><button class="btn sm pri" id="micBtn" type="button">Tambahkan sabun</button><button class="btn sm" id="micWash" type="button" disabled>Bilas dengan air</button><button class="btn sm" id="micRs" type="button">Ulangi</button></div>
+ <div class="row" style="margin:6px 0 0"><button class="btn sm pri" id="micBtn" type="button">Tambahkan sabun</button><button class="btn sm" id="micWash" type="button" disabled>Bilas dengan air</button><button class="btn sm" id="micRs" type="button">⟲ Ulangi animasi</button><button class="btn sm" id="micPlay" type="button">▶ Putar otomatis</button></div>
  <p class="stage" id="micTxt" aria-live="polite" style="font-size:15px">Kain berminyak di dalam air: minyak tidak larut dan tetap menempel.</p>
  <p class="cap" style="margin-top:8px">Cara kerja sabun mirip protein pengemulsi pada santan: keduanya memiliki bagian hidrofilik dan hidrofobik.</p></div></div>
 <p><b>Sabun dalam air sadah.</b> Air sadah mengandung ion Ca<sup>2+</sup> dan Mg<sup>2+</sup> yang bereaksi dengan sabun membentuk endapan, sehingga busa berkurang dan sabun menjadi boros:</p>
@@ -433,8 +475,9 @@ footer.sf{text-align:center;color:#56615b;font-size:13px;padding:0 16px 28px}
 <div class="fig">
  <h4 style="margin-top:0">Simulator: bagaimana menyimpan minyak Njeleng?</h4>
  <p class="cap" style="margin-top:0">Atur kondisinya dan lihat faktor yang mempercepat ketengikan: air, udara, cahaya, suhu tinggi, dan ion logam.</p>
- <div class="sim"><div class="ctl" id="ctl"></div><svg id="btl" viewBox="0 0 200 240" role="img" aria-label="Botol minyak"></svg></div>
+ <div class="sim"><div class="ctl" id="ctl"></div><svg id="btl" class="btlA" viewBox="0 0 200 240" role="img" aria-label="Botol minyak"></svg></div>
  <div class="meter"><i id="needle"></i></div><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted)"><span>lebih awet</span><span>lebih cepat tengik</span></div>
+ <div class="row" style="margin:8px 0"><button class="btn sm pri" id="simGo" type="button">▶ Simulasikan penyimpanan 6 bulan</button><span class="cap" id="simClock" style="font-weight:800"></span></div>
  <div class="stage" id="simTxt" aria-live="polite"></div>
  <p class="cap">Simulator ini menunjukkan arah pengaruh setiap faktor, bukan lama simpan yang sebenarnya.</p>
 </div>
@@ -451,10 +494,18 @@ footer.sf{text-align:center;color:#56615b;font-size:13px;padding:0 16px 28px}
 <p>Kadar asam lemak bebas ditentukan dengan titrasi NaOH. Karena asam lemak terbanyak pada minyak kelapa adalah asam laurat (M<sub>r</sub> = 200), kadar ALB dihitung sebagai asam laurat:</p>
 <div class="eq">% ALB = (V NaOH × N NaOH × 200) / (10 × massa sampel)</div>
 <p class="cap">V dalam mL, N dalam mol/L, massa sampel dalam gram.</p>
+<div class="fig cso">
+ <h4 style="margin:0 0 6px">Contoh soal menghitung % ALB</h4>
+ <div class="tests" id="csoTabs"></div>
+ <p id="csoQ" style="margin:6px 0"></p>
+ <ol class="csoS" id="csoS"></ol>
+ <div class="row" style="margin:0"><button class="btn sm pri" id="csoGo" type="button">Tampilkan langkah berikutnya</button><button class="btn sm" id="csoRs" type="button">⟲ Ulangi</button></div>
+</div>
 <div class="fig prac">
  <h4 style="margin:0">Latihan menghitung % ALB</h4>
+ <p class="cap" style="margin:0">Sekarang giliranmu. Hitung, ketik jawabanmu (boleh memakai koma), lalu tekan <b>Periksa jawaban</b>. Tekan <b>Minta soal baru</b> untuk berlatih lagi.</p>
  <p id="pq" style="margin:0"></p>
- <div class="row" style="margin:0"><label for="pa" style="font-weight:700">Jawabanmu (%):</label><input type="number" id="pa" step="0.01" inputmode="decimal"><button class="btn sm pri" id="pc" type="button">Periksa</button><button class="btn sm" id="pn" type="button">Soal baru</button></div>
+ <div class="row" style="margin:0"><label for="pa" style="font-weight:700">Jawabanmu (%):</label><input type="text" id="pa" inputmode="decimal" autocomplete="off" placeholder="mis. 0,16"><button class="btn sm pri" id="pc" type="button">✔ Periksa jawaban</button><button class="btn sm" id="pn" type="button">🔄 Minta soal baru</button><button class="btn sm" id="ph" type="button">💡 Lihat cara</button></div>
  <div class="fb" id="pf" aria-live="polite"></div>
 </div>
 <div class="endnav"><span>E-Modul Makromolekul Terintegrasi Budaya Njeleng</span><a class="btn pri" data-page="05-3-maillard">Lanjut: Reaksi Maillard <span data-ic="arrow" style="display:inline-flex"></span></a></div>
@@ -462,7 +513,16 @@ footer.sf{text-align:center;color:#56615b;font-size:13px;padding:0 16px 28px}
 </main><div class="pager"><a href="05-1-protein.html"><small>&#8592; Sebelumnya</small><b>Protein dan Denaturasi</b></a><a class="nx" href="05-3-maillard.html"><small>Berikutnya &#8594;</small><b>Reaksi Maillard</b></a></div><footer class="sf">E-Modul Makromolekul Terintegrasi Budaya Njeleng · Sura Juddin · Universitas Mataram</footer>
 <script>(function(){var shown=0;function show(m){if(shown++>2)return;var d=document.createElement('div');d.setAttribute('role','alert');d.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99;max-width:70vw;background:#b3452f;color:#fff;font:600 13px/1.4 sans-serif;padding:8px 12px;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.3)';d.textContent='Ada fitur yang tidak berjalan di perangkat ini. Kirim tangkapan layar ini ke pengembang: '+m;(document.body||document.documentElement).appendChild(d)}window.addEventListener('error',function(e){show((e.message||'galat')+(e.lineno?' (baris '+e.lineno+')':''))})})();</script><script>
 "use strict";
-const NJ = { "forms": { "dugaan-awal": "https://docs.google.com/forms/d/e/1FAIpQLSd8KjIPa0_ybzSY9he539bQCpkkfOqqM4NhBU65Z3kJTjhN6Q/viewform", "dugaan-kp1": "https://docs.google.com/forms/d/e/1FAIpQLScL0qbQaobeZiVN7v6KU8gmVxq5N-XOQ2_l6i4uyY9a1YC_IQ/viewform", "lkpd-1": "https://docs.google.com/forms/d/e/1FAIpQLSeo8PvbVYq0_JquUMPb_mLFS5dZwKbGADnXPaw7cofp44z3TA/viewform", "cek-kp1": "https://docs.google.com/forms/d/e/1FAIpQLScuJ8fIynDpwv8XCTQKJlqmfCbqwSVgeMIhsgfnesCKlNickg/viewform", "latihan-1": "https://docs.google.com/forms/d/e/1FAIpQLSfCFnO7HdDjT3SOj3_iUxNMC3xkaksMef_oHuyGkeeP8gLy_w/viewform", "dugaan-kp2": "https://docs.google.com/forms/d/e/1FAIpQLSea2cVNnrzzFJ8LI6gMVx9aUBM4p69HMyjva3skF0Hj9Q4TOg/viewform", "lkpd-2": "https://docs.google.com/forms/d/e/1FAIpQLSfvcNTIRcSAM4HymS99DM7VVdNplHd7uEbtiZJNNCkmY2jS9g/viewform", "cek-kp2": "https://docs.google.com/forms/d/e/1FAIpQLSckeRFhiwqQjbHivjlE3mUo7g_xCGL1NcOgsgv3K4X9WGr4Ng/viewform", "latihan-2": "https://docs.google.com/forms/d/e/1FAIpQLScgE5kIeOPmR005k4SCto2n9Z-FO5OP8GVaf--daovzXbg70A/viewform", "tahap-1": "https://docs.google.com/forms/d/e/1FAIpQLSdOOTFZdWoQaGn4-VvGoT0CLAjVWXLwXfZNHK4UK-XmCkdc5A/viewform", "tahap-2": "https://docs.google.com/forms/d/e/1FAIpQLSd-waOGoCxzOYSdqqTudxxFjdkDDPX53iJuS-eLxNTcj0kXcw/viewform", "tahap-4": "https://docs.google.com/forms/d/e/1FAIpQLSdniTGDXwa26hBTLis-qgZrmmirPK4pv1a-PDOcdrlkT7nvCQ/viewform", "tahap-5": "https://docs.google.com/forms/d/e/1FAIpQLSddxgFKqkro5TwSNUirgDayVr21xzFFG0SdprH9M01UnNFnkA/viewform", "tahap-6": "https://docs.google.com/forms/d/e/1FAIpQLSdGACNrUmoy6RMNu2M6Su1CuOpF5TWB2PHwJqRyFFF6BUE3bA/viewform", "tanggapan": "https://docs.google.com/forms/d/e/1FAIpQLSemmA1kJ2XwbRQxi2Vl30l4uZE5bsXpATsvUNTF58lF4ZaCPg/viewform", "uji-kompetensi": "https://docs.google.com/forms/d/e/1FAIpQLScGOAjwkfb2cWCOhTEQYGi-qhs4yOGqulTKqanL6DFSQVqh7g/viewform", "tes-kritis": "https://docs.google.com/forms/d/e/1FAIpQLSeOoN_BgSPfp6aKFls5Z0ShWYr02EaDtDo_WE75egNce3SNuw/viewform", "tes-kreatif": "https://docs.google.com/forms/d/e/1FAIpQLScC96-klMP2KFR_019Y3-OgP2msfi-u06N_jBSPAm23osngUQ/viewform" }, "pages": { "01-beranda": "index.html", "02-pendahuluan": "02-pendahuluan.html", "03-mengenal-njeleng": "03-mengenal-njeleng.html", "04-0-kp1": "04-0-kp1.html", "04-1-makromolekul": "04-1-makromolekul.html", "04-2-biomolekul": "04-2-biomolekul.html", "04-3-lipid": "04-3-lipid.html", "04-4-menyelidiki-1": "04-4-menyelidiki-1.html", "04-5-latihan-1": "04-5-latihan-1.html", "05-0-kp2": "05-0-kp2.html", "05-1-protein": "05-1-protein.html", "05-2-reaksi-lipid": "05-2-reaksi-lipid.html", "05-3-maillard": "05-3-maillard.html", "05-4-menyelidiki-2": "05-4-menyelidiki-2.html", "05-5-latihan-2": "05-5-latihan-2.html", "06-0-kp3": "06-0-kp3.html", "06-1-tahap-1-2": "06-1-tahap-1-2.html", "06-2-tahap-3-4": "06-2-tahap-3-4.html", "06-3-tahap-5": "06-3-tahap-5.html", "06-4-tahap-6": "06-4-tahap-6.html", "07-rangkuman": "07-rangkuman.html", "08-glosarium": "08-glosarium.html", "09-0-tes-berpikir": "09-0-tes-berpikir.html", "09-uji-kompetensi": "09-uji-kompetensi.html", "10-tentang": "10-tentang.html" }, "web": true, "hello": null, "tips": ["Klik tombol <b>Menu</b> di kanan atas untuk melompat ke halaman mana saja.", "Tombol emas <b>Google Form</b> membuka soal. Tekan <b>Kirim</b> di bagian bawah Form setelah selesai."] };
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+const NJ = { "forms": { "dugaan-awal": "https://docs.google.com/forms/d/e/1FAIpQLSd8KjIPa0_ybzSY9he539bQCpkkfOqqM4NhBU65Z3kJTjhN6Q/viewform", "dugaan-kp1": "https://docs.google.com/forms/d/e/1FAIpQLScL0qbQaobeZiVN7v6KU8gmVxq5N-XOQ2_l6i4uyY9a1YC_IQ/viewform", "lkpd-1": "https://docs.google.com/forms/d/e/1FAIpQLSeo8PvbVYq0_JquUMPb_mLFS5dZwKbGADnXPaw7cofp44z3TA/viewform", "cek-kp1": "https://docs.google.com/forms/d/e/1FAIpQLScuJ8fIynDpwv8XCTQKJlqmfCbqwSVgeMIhsgfnesCKlNickg/viewform", "latihan-1": "https://docs.google.com/forms/d/e/1FAIpQLSfCFnO7HdDjT3SOj3_iUxNMC3xkaksMef_oHuyGkeeP8gLy_w/viewform", "dugaan-kp2": "https://docs.google.com/forms/d/e/1FAIpQLSea2cVNnrzzFJ8LI6gMVx9aUBM4p69HMyjva3skF0Hj9Q4TOg/viewform", "lkpd-2": "https://docs.google.com/forms/d/e/1FAIpQLSfvcNTIRcSAM4HymS99DM7VVdNplHd7uEbtiZJNNCkmY2jS9g/viewform", "cek-kp2": "https://docs.google.com/forms/d/e/1FAIpQLSckeRFhiwqQjbHivjlE3mUo7g_xCGL1NcOgsgv3K4X9WGr4Ng/viewform", "latihan-2": "https://docs.google.com/forms/d/e/1FAIpQLScgE5kIeOPmR005k4SCto2n9Z-FO5OP8GVaf--daovzXbg70A/viewform", "tahap-1": "https://docs.google.com/forms/d/e/1FAIpQLSdOOTFZdWoQaGn4-VvGoT0CLAjVWXLwXfZNHK4UK-XmCkdc5A/viewform", "tahap-2": "https://docs.google.com/forms/d/e/1FAIpQLSd-waOGoCxzOYSdqqTudxxFjdkDDPX53iJuS-eLxNTcj0kXcw/viewform", "tahap-4": "https://docs.google.com/forms/d/e/1FAIpQLSdniTGDXwa26hBTLis-qgZrmmirPK4pv1a-PDOcdrlkT7nvCQ/viewform", "tahap-5": "https://docs.google.com/forms/d/e/1FAIpQLSddxgFKqkro5TwSNUirgDayVr21xzFFG0SdprH9M01UnNFnkA/viewform", "tahap-6": "https://docs.google.com/forms/d/e/1FAIpQLSdGACNrUmoy6RMNu2M6Su1CuOpF5TWB2PHwJqRyFFF6BUE3bA/viewform", "tanggapan": "https://docs.google.com/forms/d/e/1FAIpQLSemmA1kJ2XwbRQxi2Vl30l4uZE5bsXpATsvUNTF58lF4ZaCPg/viewform", "uji-kompetensi": "https://docs.google.com/forms/d/e/1FAIpQLScGOAjwkfb2cWCOhTEQYGi-qhs4yOGqulTKqanL6DFSQVqh7g/viewform", "tes-kritis": "https://docs.google.com/forms/d/e/1FAIpQLSeOoN_BgSPfp6aKFls5Z0ShWYr02EaDtDo_WE75egNce3SNuw/viewform", "tes-kreatif": "https://docs.google.com/forms/d/e/1FAIpQLScC96-klMP2KFR_019Y3-OgP2msfi-u06N_jBSPAm23osngUQ/viewform" }, "pages": { "00-sampul": "index.html", "01-beranda": "01-beranda.html", "02-pendahuluan": "02-pendahuluan.html", "03-mengenal-njeleng": "03-mengenal-njeleng.html", "04-0-kp1": "04-0-kp1.html", "04-1-makromolekul": "04-1-makromolekul.html", "04-2-biomolekul": "04-2-biomolekul.html", "04-3-lipid": "04-3-lipid.html", "04-4-menyelidiki-1": "04-4-menyelidiki-1.html", "04-5-latihan-1": "04-5-latihan-1.html", "05-0-kp2": "05-0-kp2.html", "05-1-protein": "05-1-protein.html", "05-2-reaksi-lipid": "05-2-reaksi-lipid.html", "05-3-maillard": "05-3-maillard.html", "05-4-menyelidiki-2": "05-4-menyelidiki-2.html", "05-5-latihan-2": "05-5-latihan-2.html", "06-0-kp3": "06-0-kp3.html", "06-1-tahap-1-2": "06-1-tahap-1-2.html", "06-2-tahap-3-4": "06-2-tahap-3-4.html", "06-3-tahap-5": "06-3-tahap-5.html", "06-4-tahap-6": "06-4-tahap-6.html", "07-rangkuman": "07-rangkuman.html", "08-glosarium": "08-glosarium.html", "09-0-tes-berpikir": "09-0-tes-berpikir.html", "09-uji-kompetensi": "09-uji-kompetensi.html", "10-tentang": "10-tentang.html" }, "web": true, "nobuddy": false, "hello": null, "tips": ["Klik tombol <b>Menu</b> di kanan atas untuk melompat ke halaman mana saja.", "Tombol emas <b>Google Form</b> membuka soal. Tekan <b>Kirim</b> di bagian bawah Form setelah selesai."] };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const store = { get(k) { try {
         return localStorage.getItem('njl:' + k);
@@ -808,7 +868,7 @@ $$('input[type=range][data-play]').forEach(r => {
         stop(); });
 });
 /* ====== maskot pendamping (versi website) ====== */
-if (NJ.web) {
+if (NJ.web && !NJ.nobuddy) {
     const bd = document.createElement('div');
     bd.className = 'buddy';
     bd.innerHTML = '<div class="bub" role="status" aria-live="polite"></div>' + mkHTML('happy');
@@ -892,6 +952,365 @@ $$('.guide').forEach(g => {
         setTimeout(() => show(cur + 1, 1), 450); });
     show(0, 0);
 });
+/* ====== LAB VIRTUAL: praktikum beranimasi dengan narasi suara ====== */
+const VOICE = { on: true, v: null };
+try {
+    const pick = () => { const vs = speechSynthesis.getVoices(); VOICE.v = vs.find(v => /^id/i.test(v.lang)) || vs.find(v => /ms|indones/i.test(v.lang + v.name)) || null; };
+    pick();
+    speechSynthesis.onvoiceschanged = pick;
+}
+catch (e) { }
+function speak(t, cb) {
+    const plain = t.replace(/<[^>]+>/g, '').replace(/₂/g, '2').replace(/₃/g, '3'), est = Math.max(1800, plain.length * 62);
+    let done = false;
+    const fin = () => { if (done)
+        return; done = true; cb && cb(); };
+    if (VOICE.on && 'speechSynthesis' in window) {
+        try {
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(plain);
+            u.lang = 'id-ID';
+            if (VOICE.v)
+                u.voice = VOICE.v;
+            u.rate = 1;
+            u.onend = fin;
+            u.onerror = () => setTimeout(fin, est);
+            speechSynthesis.speak(u);
+            setTimeout(fin, est + 6000);
+            return;
+        }
+        catch (e) { }
+    }
+    setTimeout(fin, Math.min(est, 4200));
+}
+let ACX = null;
+function blip(f = 880, d = .09) { try {
+    ACX = ACX || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ACX.createOscillator(), g = ACX.createGain();
+    o.frequency.value = f;
+    o.type = 'sine';
+    g.gain.setValueAtTime(.12, ACX.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001, ACX.currentTime + d);
+    o.connect(g);
+    g.connect(ACX.destination);
+    o.start();
+    o.stop(ACX.currentTime + d);
+}
+catch (e) { } }
+const mixC = (a, b, t) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b); return '#' + A.map((x, i) => Math.round(x + (B[i] - x) * t).toString(16).padStart(2, '0')).join(''); };
+function VLab(host, cfg) {
+    const NS = 'http://www.w3.org/2000/svg', n = cfg.tubes.length, W = Math.max(380, Math.min(680, n * 130 + 80)), H = cfg.h || 360, gap = Math.min(110, (W - 80) / n), x0 = W / 2 - gap * (n - 1) / 2;
+    const TX = i => x0 + i * gap, TOP = 70, TH = 190, TW = 40;
+    host.classList.add('vlab');
+    if (host._vlStop)
+        host._vlStop();
+    host.innerHTML = `<div class="vh">${mkHTML('wow')}<div><b>${cfg.title}</b><small>${cfg.sub || 'Tekan ▶ Putar praktikum dan amati. Narasi bisa dimatikan.'}</small></div></div>
+ <div class="stage"><svg class="sc" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(cfg.title)}"></svg></div>
+ <p class="cap2" aria-live="polite"><span class="spk">🔊</span><span class="ct">${cfg.intro || 'Siap memulai praktikum virtual.'}</span></p>
+ <div class="ctl"><button class="playbtn" type="button" data-a="play"><i>▶</i><span>Putar praktikum</span></button><button class="btn sm" type="button" data-a="step">Langkah berikutnya ⏭</button><button class="btn sm" type="button" data-a="reset">⟲ Ulangi</button><span class="sp"></span><button class="btn sm" type="button" data-a="snd" aria-pressed="${VOICE.on}">${VOICE.on ? '🔊 Suara: aktif' : '🔇 Suara: mati'}</button></div>
+ <ol class="vs">${cfg.steps.map(s => `<li>${s.label}</li>`).join('')}</ol>
+ ${cfg.table ? `<div class="tbl"><table><thead><tr><th>${cfg.table.head[0]}</th>${cfg.table.head.slice(1).map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${cfg.table.rows.map((r, i) => `<tr><th>${r}</th>${cfg.table.head.slice(1).map((h, j) => `<td data-c="${i}-${j}">…</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
+ <p class="note">${cfg.note || 'Hasil di atas adalah simulasi berdasarkan materi e-modul. Hasil percobaan nyata dapat sedikit berbeda.'}</p>`;
+    const svg = $('svg.sc', host), cap = $('.ct', host), capP = $('.cap2', host), lis = $$('ol.vs li', host);
+    const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a)
+        e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
+    let T = [], pip, bath = [], fridge, clockT, steam, cur = 0, playing = false, busy = false, token = 0;
+    function draw() {
+        svg.innerHTML = '';
+        T = [];
+        el('rect', { x: 0, y: H - 52, width: W, height: 52, fill: '#c9b79a' });
+        bath = [];
+        cfg.tubes.forEach((t, i) => {
+            const x = TX(i), hb = el('g', { class: 'bath', opacity: 0 });
+            el('rect', { x: x - gap / 2 + 6, y: TOP + TH * 0.42, width: gap - 12, height: TH * 0.62, rx: 12, fill: '#9fc8e6', opacity: .55 }, hb);
+            for (let k = 0; k < 4; k++)
+                el('circle', { cx: x - gap / 2 + 14 + Math.random() * (gap - 28), cy: TOP + TH * .95, r: 2 + Math.random() * 3, fill: '#fff', class: 'bub2', style: `animation-delay:${(Math.random() * 1.2).toFixed(2)}s` }, hb);
+            [-10, 10].forEach((d, k) => el('path', { d: `M${x + d} ${H - 52} q-9 -14 0 -30 q9 16 0 30z`, fill: k ? '#ffb02e' : '#f06a2a', class: 'flm' }, hb));
+            bath.push(hb);
+        });
+        fridge = el('g', { class: 'bath', opacity: 0 });
+        el('rect', { x: x0 - gap / 2 - 6, y: TOP - 30, width: gap * n + 12, height: TH + 50, rx: 16, fill: '#cfe6f7', opacity: .45, stroke: '#7fb2d9', 'stroke-width': 3 }, fridge);
+        ['❄', '❄', '❄'].forEach((c, k) => { const t2 = el('text', { x: x0 - gap / 2 + 10 + k * (gap * n / 3), y: TOP - 8, 'font-size': 18, fill: '#5d9bd0' }, fridge); t2.textContent = c; });
+        clockT = el('text', { x: 14, y: 30, 'text-anchor': 'start', 'font-size': 20, 'font-weight': 800, fill: '#163a2f', 'font-family': 'Plus Jakarta Sans, sans-serif' });
+        clockT.textContent = '';
+        cfg.tubes.forEach((t, i) => {
+            const g = el('g', { class: 'tb' }), x = TX(i);
+            el('rect', { x: x - TW / 2, y: TOP, width: TW, height: TH, rx: TW / 2, fill: '#ffffff', opacity: .55, stroke: '#8aa39a', 'stroke-width': 2.5 }, g);
+            const clipId = 'c' + Math.random().toString(36).slice(2);
+            const cp = el('clipPath', { id: clipId }, g);
+            el('rect', { x: x - TW / 2 + 3, y: TOP, width: TW - 6, height: TH - 3, rx: TW / 2 - 3 }, cp);
+            const lg = el('g', { 'clip-path': `url(#${clipId})` }, g);
+            const lv = t.vol || 0.45, ly = TOP + TH * (1 - lv);
+            const liq = el('rect', { class: 'liq', x: x - TW / 2, y: ly, width: TW, height: TH * lv, style: `fill:${t.color}` }, lg);
+            const lay = el('rect', { class: 'lay', x: x - TW / 2, y: ly, width: TW, height: 0, style: 'fill:#f3e3a6', opacity: 0 }, lg);
+            const ring = el('rect', { class: 'ring', x: x - TW / 2, y: ly, width: TW, height: 7, style: 'fill:#7b3f9a', opacity: 0 }, lg);
+            const ppt = el('rect', { class: 'ppt', x: x - TW / 2, y: TOP + TH - 14, width: TW, height: 14, style: 'fill:#b5452a', opacity: 0 }, lg);
+            const curd = el('g', { class: 'cur2', opacity: 0 }, lg);
+            for (let k = 0; k < 6; k++)
+                el('ellipse', { cx: x - 12 + Math.random() * 24, cy: ly + 10 + Math.random() * TH * lv * .6, rx: 4 + Math.random() * 4, ry: 3 + Math.random() * 3, fill: '#fffdf3', stroke: '#d8cfb8', 'stroke-width': .8 }, curd);
+            const oil = el('g', { class: 'cur2', opacity: 0 }, lg);
+            for (let k = 0; k < 5; k++)
+                el('circle', { cx: x - 12 + k * 6, cy: ly + 4 + (k % 2) * 3, r: 2.6, fill: '#f2c84b' }, oil);
+            el('rect', { x: x - TW / 2 - 5, y: TOP - 6, width: TW + 10, height: 9, rx: 4, fill: '#8aa39a' }, g);
+            const fs = Math.min(19, gap / 5.4), words = t.name.split(' '), two = t.name.length > 9 && words.length > 1, lb = el('text', { x, y: two ? H - 24 : H - 14, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 800, fill: '#3b2d24', 'font-family': 'Plus Jakarta Sans, sans-serif' }, svg);
+            if (two) {
+                const cut = Math.ceil(words.length / 2);
+                [words.slice(0, cut).join(' '), words.slice(cut).join(' ')].forEach((w, k) => { const ts = el('tspan', { x, dy: k ? fs * 1.05 : 0 }, lb); ts.textContent = w; });
+            }
+            else
+                lb.textContent = t.name;
+            T.push({ g, liq, lay, ring, ppt, curd, oil, x, ly, lv, color: t.color });
+        });
+        steam = el('g', { class: 'bath steam2', opacity: 0, fill: 'none', stroke: '#fff', 'stroke-width': 4, 'stroke-linecap': 'round' });
+        [0, 1, 2].forEach(k => el('path', { d: `M${x0 + k * gap} ${TOP - 10} q8 -14 0 -26 q-8 -12 0 -24`, style: `animation-delay:${k * .6}s` }, steam));
+        pip = el('g', { class: 'pip', transform: `translate(${W - 40},20)` });
+        el('rect', { x: -5, y: 0, width: 10, height: 44, rx: 3, fill: '#e8f2f8', stroke: '#7f9c8c' }, pip);
+        el('path', { d: 'M-5 44 L0 58 L5 44z', fill: '#e8f2f8', stroke: '#7f9c8c' }, pip);
+        el('ellipse', { cx: 0, cy: -6, rx: 9, ry: 11, fill: '#b3452f' }, pip);
+        const ptxt = el('text', { x: 0, y: -22, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#163a2f', 'font-family': 'Plus Jakarta Sans, sans-serif' }, pip);
+        ptxt.textContent = '';
+        T.ptxt = ptxt;
+    }
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const idx = v => v === 'all' ? T.map((_, i) => i) : (Array.isArray(v) ? v : [v]);
+    function act(a, tk) {
+        return __awaiter(this, void 0, void 0, function* () {
+            if (tk !== token)
+                return;
+            if (a.a === 'drop') {
+                T.ptxt.textContent = a.name || '';
+                pip.querySelector('ellipse').setAttribute('fill', a.color || '#b3452f');
+                for (const i of idx(a.tubes)) {
+                    if (tk !== token)
+                        return;
+                    const t = T[i];
+                    pip.setAttribute('transform', `translate(${t.x},${TOP - 70})`);
+                    yield wait(720);
+                    for (let k = 0; k < (a.n || 2); k++) {
+                        const d = el('circle', { cx: t.x, cy: TOP - 10, r: 3.5, fill: a.color || '#6aa0d8', class: 'drop', style: `--dy:${t.ly - TOP + 10}px` });
+                        blip(900 + k * 60);
+                        setTimeout(() => d.remove(), 600);
+                        yield wait(260);
+                    }
+                    if (a.tint !== false) {
+                        t.color = mixC(t.color, a.color || '#6aa0d8', a.tint || .25);
+                        t.liq.style.fill = t.color;
+                    }
+                    if (a.add) {
+                        t.lv = Math.min(.8, t.lv + a.add);
+                        t.ly = TOP + TH * (1 - t.lv);
+                        t.liq.setAttribute('y', t.ly);
+                        t.liq.setAttribute('height', TH * t.lv);
+                    }
+                    yield wait(200);
+                }
+                pip.setAttribute('transform', `translate(${W - 40},20)`);
+                yield wait(500);
+            }
+            else if (a.a === 'heat') {
+                const ids = idx(a.tubes || 'all');
+                ids.forEach(i => bath[i].setAttribute('opacity', 1));
+                steam.setAttribute('opacity', .7);
+                blip(220, .3);
+                yield wait(a.ms || 3000);
+                if (a.off !== false) {
+                    steam.setAttribute('opacity', 0);
+                    ids.forEach(i => bath[i].setAttribute('opacity', 0));
+                    yield wait(400);
+                }
+            }
+            else if (a.a === 'fridge') {
+                fridge.setAttribute('opacity', a.on === false ? 0 : 1);
+                yield wait(a.ms || 800);
+            }
+            else if (a.a === 'clock') {
+                clockT.textContent = a.v || '';
+                blip(1200, .05);
+                yield wait(a.ms || 300);
+            }
+            else if (a.a === 'shake') {
+                idx(a.tubes).forEach(i => { T[i].g.classList.remove('shk'); void T[i].g.getBBox(); T[i].g.classList.add('shk'); });
+                blip(500, .15);
+                yield wait(1200);
+            }
+            else if (a.a === 'set') {
+                for (const i of idx(a.tubes)) {
+                    const t = T[i];
+                    if (a.color) {
+                        t.color = a.color;
+                        t.liq.style.fill = a.color;
+                    }
+                    if (a.ppt) {
+                        t.ppt.style.fill = a.ppt;
+                        t.ppt.setAttribute('opacity', 1);
+                    }
+                    if (a.ring) {
+                        t.ring.style.fill = a.ring;
+                        t.ring.setAttribute('y', t.ly + (a.ringAt || 8));
+                        t.ring.setAttribute('opacity', 1);
+                    }
+                    if (a.layer) {
+                        t.lay.style.fill = a.layer;
+                        t.lay.setAttribute('y', t.ly);
+                        t.lay.setAttribute('height', TH * t.lv * (a.layerH || .35));
+                        t.lay.setAttribute('opacity', 1);
+                    }
+                    if (a.curd) {
+                        t.curd.setAttribute('opacity', 1);
+                    }
+                    if (a.oil) {
+                        t.oil.setAttribute('opacity', 1);
+                    }
+                }
+                yield wait(a.ms || 1700);
+            }
+            else if (a.a === 'cell') {
+                const c = $(`td[data-c="${a.r}-${a.c}"]`, host);
+                if (c) {
+                    c.innerHTML = a.v;
+                    c.classList.remove('new');
+                    void c.offsetWidth;
+                    c.classList.add('new');
+                }
+                yield wait(250);
+            }
+            else if (a.a === 'wait') {
+                yield wait(a.ms || 1000);
+            }
+        });
+    }
+    function runStep(i, tk) {
+        return __awaiter(this, void 0, void 0, function* () {
+            lis.forEach((l, k) => { l.classList.toggle('cur', k === i); l.classList.toggle('done', k < i); });
+            const s = cfg.steps[i];
+            capP.classList.add('talk');
+            cap.innerHTML = s.say;
+            const sp = new Promise(r => speak(s.say, r));
+            for (const a of s.do || []) {
+                yield act(a, tk);
+                if (tk !== token)
+                    return;
+            }
+            yield sp;
+            capP.classList.remove('talk');
+            if (tk !== token)
+                return;
+            lis[i].classList.add('done');
+            lis[i].classList.remove('cur');
+        });
+    }
+    const pb = $('[data-a=play]', host), setPB = on => { pb.classList.toggle('on', on); $('i', pb).textContent = on ? '❚❚' : '▶'; $('span', pb).textContent = on ? 'Berjalan…' : 'Putar praktikum'; };
+    function play() {
+        return __awaiter(this, void 0, void 0, function* () {
+            if (playing)
+                return;
+            playing = true;
+            setPB(true);
+            const tk = token;
+            while (cur < cfg.steps.length && tk === token) {
+                busy = true;
+                yield runStep(cur, tk);
+                busy = false;
+                if (tk !== token)
+                    break;
+                cur++;
+            }
+            playing = false;
+            setPB(false);
+            if (cur >= cfg.steps.length && tk === token) {
+                cap.innerHTML = cfg.end || 'Praktikum selesai. Jawab pertanyaan diskusi berdasarkan pengamatanmu.';
+                const r = host.getBoundingClientRect();
+                confetti(r.left + r.width / 2, r.top + 80, 30);
+                buddySay(cfg.cheer || 'Praktikum virtual selesai! Catat hasilnya, ya.', 'cheer');
+            }
+        });
+    }
+    function stepOne() {
+        return __awaiter(this, void 0, void 0, function* () { if (playing || busy || cur >= cfg.steps.length)
+            return; busy = true; const tk = token; yield runStep(cur, tk); busy = false; if (tk === token)
+            cur++; if (cur >= cfg.steps.length) {
+            cap.innerHTML = cfg.end || 'Praktikum selesai.';
+        } });
+    }
+    function reset() { token++; playing = false; busy = false; cur = 0; setPB(false); try {
+        speechSynthesis.cancel();
+    }
+    catch (e) { } draw(); lis.forEach(l => l.classList.remove('cur', 'done')); $$('td[data-c]', host).forEach(td => td.textContent = '…'); cap.innerHTML = cfg.intro || 'Siap memulai praktikum virtual.'; capP.classList.remove('talk'); }
+    if (host._vlH)
+        host.removeEventListener('click', host._vlH);
+    host._vlStop = () => { token++; try {
+        speechSynthesis.cancel();
+    }
+    catch (e) { } };
+    host._vlH = e => {
+        const b = e.target.closest('button');
+        if (!b)
+            return;
+        const a = b.dataset.a;
+        if (a === 'play') {
+            if (playing) {
+                token++;
+                playing = false;
+                busy = false;
+                setPB(false);
+                try {
+                    speechSynthesis.cancel();
+                }
+                catch (e) { }
+                const k = cur;
+                reset();
+            }
+            else
+                play();
+        }
+        if (a === 'step')
+            stepOne();
+        if (a === 'reset')
+            reset();
+        if (a === 'snd') {
+            VOICE.on = !VOICE.on;
+            b.setAttribute('aria-pressed', VOICE.on);
+            b.textContent = VOICE.on ? '🔊 Suara: aktif' : '🔇 Suara: mati';
+            if (!VOICE.on)
+                try {
+                    speechSynthesis.cancel();
+                }
+                catch (e) { }
+        }
+    };
+    host.addEventListener('click', host._vlH);
+    draw();
+    return { reset };
+}
+window.VLab = VLab;
+/* ====== animIn: gambar SVG/HTML muncul bertahap ====== */
+function animIn(root, o = {}) {
+    if (!root || !root.animate)
+        return;
+    const sp = o.step || 40;
+    let k = 0;
+    root.querySelectorAll('path,line,polyline').forEach(e => {
+        let L = 0;
+        try {
+            L = e.getTotalLength ? e.getTotalLength() : 0;
+        }
+        catch (x) { }
+        if (!L && e.tagName === 'line') {
+            L = Math.hypot(e.x2.baseVal.value - e.x1.baseVal.value, e.y2.baseVal.value - e.y1.baseVal.value);
+        }
+        if (!L || L > 4000)
+            return;
+        e.animate([{ strokeDasharray: L, strokeDashoffset: L }, { strokeDasharray: L, strokeDashoffset: 0 }], { duration: o.dur || 700, delay: (k++) * sp, easing: 'ease-out', fill: 'backwards' });
+    });
+    root.querySelectorAll('circle,ellipse,text,rect:not(:first-child)').forEach(e => { e.animate([{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 420, delay: (k++) * sp * .6, easing: 'cubic-bezier(.2,.9,.3,1.3)', fill: 'backwards' }); e.style.transformBox = 'fill-box'; e.style.transformOrigin = 'center'; });
+}
+function animKids(root, sp = 90) { if (!root || !root.animate)
+    return; [...root.children].forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 450, delay: i * sp, easing: 'ease-out', fill: 'backwards' })); }
+function countUp(el, to, dec = 1, ms = 900) { const t0 = performance.now(), f = n => { const k = Math.min(1, (n - t0) / ms), v = to * (1 - Math.pow(1 - k, 3)); el.textContent = v.toFixed(dec).replace('.', ','); if (k < 1)
+    requestAnimationFrame(f); }; requestAnimationFrame(f); }
+window.animIn = animIn;
+window.animKids = animKids;
+window.countUp = countUp;
 
 </script><script>
 "use strict";
@@ -920,7 +1339,7 @@ $$('.guide').forEach(g => {
         g.style.transform = `translate(${x}px,${y}px) rotate(${Math.random() * 360}deg)`;
         return g;
     };
-    function reset() { timers.forEach(clearTimeout); timers = []; soaps.innerHTML = ''; mst = 0; const c = $('#mcl', MS); c.style.transition = 'none'; c.style.transform = 'none'; c.style.opacity = 1; $('#micBtn').disabled = false; $('#micWash').disabled = true; $('#micTxt').textContent = 'Kain berminyak di dalam air: minyak tidak larut dan tetap menempel.'; }
+    function reset() { timers.forEach(clearTimeout); timers = []; soaps.innerHTML = ''; mst = 0; const c = $('#mcl', MS); c.style.transition = 'none'; c.style.transform = 'translate(0px,0px)'; c.style.opacity = 1; void c.getBoundingClientRect(); $('#micBtn').disabled = false; $('#micWash').disabled = true; $('#micTxt').textContent = 'Kain berminyak di dalam air: minyak tidak larut dan tetap menempel.'; }
     $('#micBtn').addEventListener('click', () => {
         if (mst)
             return;
@@ -946,22 +1365,53 @@ $$('.guide').forEach(g => {
         $('#micTxt').innerHTML = 'Misel terbawa air saat dibilas. Kain menjadi bersih!';
         timers.push(setTimeout(() => buddySay('Kain bersih! Begitulah sabun dari minyak kelapa bekerja.', 'cheer'), 1500));
     });
-    $('#micRs').addEventListener('click', reset);
+    function micPlay() { reset(); timers.push(setTimeout(() => $('#micBtn').click(), 500)); timers.push(setTimeout(() => { if (!$('#micWash').disabled)
+        $('#micWash').click(); }, 3300)); }
+    $('#micRs').addEventListener('click', micPlay);
+    $('#micPlay').addEventListener('click', micPlay);
     reset();
     /* simulator penyimpanan */
     const F = [['Kadar air minyak', 'Air habis dipanaskan', 'Masih ada sisa air', 2.2, 'Sisa air memicu hidrolisis (ketengikan hidrolitik), ancaman terbesar bagi minyak kelapa.'], ['Tutup wadah', 'Tertutup rapat', 'Terbuka', 1.4, 'Udara (oksigen) memicu oksidasi.'], ['Tempat simpan', 'Gelap', 'Terang/terkena cahaya', 1.1, 'Cahaya memicu tahap inisiasi oksidasi.'], ['Suhu simpan', 'Sejuk', 'Panas', 1.1, 'Suhu tinggi mempercepat hidrolisis dan oksidasi.'], ['Wadah', 'Kaca', 'Logam berkarat', .9, 'Ion logam memicu inisiasi oksidasi.']];
     const st = F.map(() => 0);
     const ctl = $('#ctl');
     ctl.innerHTML = F.map((f, i) => `<div><b>${f[0]}</b><button type="button" data-i="${i}" data-v="0" aria-pressed="true">${f[1]}</button><button type="button" data-i="${i}" data-v="1" aria-pressed="false">${f[2]}</button></div>`).join('');
+    let simAge = 0, simTk = 0;
     const sim = () => {
-        const score = F.reduce((a, f, i) => a + st[i] * f[3], 0), max = F.reduce((a, f) => a + f[3], 0), p = score / max;
+        const score = F.reduce((a, f, i) => a + st[i] * f[3], 0), max = F.reduce((a, f) => a + f[3], 0), p = score / max, dmg = Math.min(1, p * simAge / 6 * 1.4);
         $('#needle').style.left = `calc(${(p * 100).toFixed(0)}% - 3px)`;
         const bad = F.filter((f, i) => st[i]).map(f => f[4]);
         $('#simTxt').innerHTML = (p < .15 ? 'Kondisi terbaik: minyak paling awet' : p < .5 ? 'Cukup baik, masih ada faktor yang mempercepat ketengikan' : 'Berisiko cepat tengik') + '<small>' + (bad.length ? bad.join(' ') : 'Air habis, wadah kaca tertutup rapat, disimpan di tempat gelap dan sejuk.') + '</small>';
-        const oil = st[0] ? '#e9c35a' : '#f2b632', cap = st[1] ? '' : '<rect x="74" y="18" width="52" height="24" rx="6" fill="#6b4226"/>', light = st[2] ? '<g stroke="#e9a91f" stroke-width="4" stroke-linecap="round"><path d="M170 20l14-10M176 44h18M170 68l14 10"/></g><circle cx="170" cy="44" r="10" fill="#f2b632"/>' : '', hot = st[3] ? '<g fill="none" stroke="#c4581f" stroke-width="3"><path d="M24 200c-6-10 6-16 0-26"/><path d="M36 200c-6-10 6-16 0-26"/></g>' : '', glass = st[4] ? '#a3846a' : '#ffffff';
-        $('#btl').innerHTML = `${light}${hot}${cap}<path d="M80 42h40v24c0 6 24 16 24 34v110a12 12 0 0 1-12 12H68a12 12 0 0 1-12-12V100c0-18 24-28 24-34z" fill="${glass}" opacity="${st[4] ? .9 : .5}" stroke="#bfae96" stroke-width="3"/><path d="M60 120h80v90a8 8 0 0 1-8 8H68a8 8 0 0 1-8-8z" fill="${oil}" opacity=".9"/>${st[0] ? '<g fill="#9fc3df">' + [[80, 206], [100, 212], [118, 204]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`).join('') + '</g>' : ''}`;
+        const mix = (a, b, t) => { const h = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)); const A = h(a), B = h(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+        const oil = mix(st[0] ? '#e9c35a' : '#f2c64a', '#a8742a', dmg), cloud = st[0] ? .25 + dmg * .3 : dmg * .25;
+        const cap = st[1] ? '<g class="o2" fill="#2f6fa8" font-size="11" font-weight="800"><text x="84" y="40">O₂</text><text x="106" y="20" style="animation-delay:.8s">O₂</text><text x="94" y="0" style="animation-delay:1.6s">O₂</text></g>' : '<rect x="74" y="18" width="52" height="24" rx="6" fill="#6b4226"/>';
+        const light = st[2] ? '<g class="ray" stroke="#e9a91f" stroke-width="4" stroke-linecap="round"><path d="M170 20l14-10M176 44h18M170 68l14 10"/></g><circle cx="170" cy="44" r="10" fill="#f2b632"/>' : '';
+        const hot = st[3] ? '<g fill="none" stroke="#c4581f" stroke-width="3"><path class="hw" d="M24 200c-6-10 6-16 0-26"/><path class="hw" style="animation-delay:.5s" d="M36 200c-6-10 6-16 0-26"/><path class="hw" style="animation-delay:1s" d="M164 200c-6-10 6-16 0-26"/></g>' : '';
+        const glass = st[4] ? '#a3846a' : '#ffffff', rust = st[4] ? '<g fill="#8a4a1f">' + [[66, 150], [132, 170], [70, 196], [128, 128]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join('') + '</g>' : '';
+        const smell = dmg > .35 ? '<g class="smell" fill="none" stroke="#7a6a3a" stroke-width="2.5" stroke-linecap="round">' + [80, 100, 120].map((x, k) => `<path style="animation-delay:${k * .5}s" d="M${x} 112 q-6 -8 0 -16 q6 -8 0 -16"/>`).join('') + '</g><text x="100" y="236" text-anchor="middle" font-size="12" font-weight="800" fill="#b3452f">bau tengik!</text>' : '';
+        $('#btl').innerHTML = `${light}${hot}${cap}<path d="M80 42h40v24c0 6 24 16 24 34v110a12 12 0 0 1-12 12H68a12 12 0 0 1-12-12V100c0-18 24-28 24-34z" fill="${glass}" opacity="${st[4] ? .9 : .5}" stroke="#bfae96" stroke-width="3"/><path d="M60 120h80v90a8 8 0 0 1-8 8H68a8 8 0 0 1-8-8z" fill="${oil}" opacity=".9"/><path d="M60 120h80v90a8 8 0 0 1-8 8H68a8 8 0 0 1-8-8z" fill="#fff" opacity="${cloud.toFixed(2)}"/>${rust}${st[0] ? '<g class="h2o" fill="#9fc3df">' + [[80, 206], [100, 212], [118, 204]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`).join('') + '</g>' : ''}${smell}`;
     };
-    $$('button', ctl).forEach(b => b.addEventListener('click', () => { const i = +b.dataset.i; st[i] = +b.dataset.v; $$(`button[data-i="${i}"]`, ctl).forEach(x => x.setAttribute('aria-pressed', x === b)); sim(); }));
+    $$('button', ctl).forEach(b => b.addEventListener('click', () => { const i = +b.dataset.i; st[i] = +b.dataset.v; $$(`button[data-i="${i}"]`, ctl).forEach(x => x.setAttribute('aria-pressed', x === b)); simAge = 0; simTk++; $('#simClock').textContent = ''; $('#simGo').disabled = false; sim(); }));
+    $('#simGo').addEventListener('click', () => {
+        const tk = ++simTk;
+        simAge = 0;
+        $('#simGo').disabled = true;
+        const tick = () => {
+            if (tk !== simTk)
+                return;
+            simAge += .25;
+            $('#simClock').textContent = '⏳ Bulan ke-' + Math.ceil(simAge);
+            sim();
+            if (simAge < 6)
+                setTimeout(tick, 180);
+            else {
+                $('#simGo').disabled = false;
+                const p = F.reduce((a, f, i) => a + st[i] * f[3], 0) / F.reduce((a, f) => a + f[3], 0);
+                $('#simClock').textContent = '✔ 6 bulan berlalu';
+                buddySay(p < .15 ? 'Setelah 6 bulan minyaknya <b>tetap jernih dan harum</b>. Cara simpan yang tepat!' : p < .5 ? 'Minyak mulai berubah. Coba perbaiki faktor yang masih berisiko.' : 'Minyak menjadi <b>keruh, gelap, dan berbau tengik</b>. Ubah cara penyimpanannya!', p < .15 ? 'cheer' : 'think');
+            }
+        };
+        tick();
+    });
     sim();
     /* latihan ALB acak */
     let cur;
@@ -986,6 +1436,34 @@ $$('.guide').forEach(g => {
     });
     $('#pn').addEventListener('click', newQ);
     newQ();
+    /* contoh soal ALB */
+    {
+        const CS = [{ t: 'Contoh 1', q: 'Sebanyak <b>10 g</b> minyak Njeleng dititrasi dengan larutan NaOH <b>0,1 N</b> dan memerlukan <b>0,8 mL</b> NaOH. Hitunglah kadar asam lemak bebas (sebagai asam laurat), lalu tentukan apakah minyak tersebut memenuhi batas mutu 0,2%.',
+                s: ['<b>Diketahui:</b> V NaOH = 0,8 mL; N NaOH = 0,1 N; massa sampel = 10 g; M<sub>r</sub> asam laurat = 200.', '<b>Rumus:</b> % ALB = (V × N × 200) / (10 × massa sampel)', '<b>Substitusi:</b> % ALB = (0,8 × 0,1 × 200) / (10 × 10) = 16 / 100', '<b>Hasil:</b> % ALB = 0,16%', '<b>Kesimpulan:</b> 0,16% &lt; 0,2%, jadi minyak <b>memenuhi</b> syarat mutu untuk parameter asam lemak bebas.'] },
+            { t: 'Contoh 2', q: 'Sebanyak <b>8 g</b> minyak kelapa yang sudah lama disimpan dititrasi dengan NaOH <b>0,1 N</b> dan memerlukan <b>1,2 mL</b>. Berapa % ALB-nya dan bagaimana mutunya?',
+                s: ['<b>Diketahui:</b> V = 1,2 mL; N = 0,1 N; massa = 8 g.', '<b>Substitusi:</b> % ALB = (1,2 × 0,1 × 200) / (10 × 8) = 24 / 80', '<b>Hasil:</b> % ALB = 0,3%', '<b>Kesimpulan:</b> 0,3% &gt; 0,2%, jadi minyak <b>tidak memenuhi</b> syarat mutu; sudah banyak trigliserida yang terhidrolisis (ketengikan hidrolitik).'] }];
+        let ci = 0, cs = 0;
+        const tabs = $('#csoTabs');
+        tabs.innerHTML = CS.map((c, i) => `<button type="button" class="btn sm" data-i="${i}">${c.t}</button>`).join('');
+        const showC = () => {
+            $$('button', tabs).forEach((b, i) => b.classList.toggle('pri', i === ci));
+            $('#csoQ').innerHTML = CS[ci].q;
+            $('#csoS').innerHTML = CS[ci].s.slice(0, cs).map(x => `<li>${x}</li>`).join('');
+            const done = cs >= CS[ci].s.length;
+            $('#csoGo').disabled = done;
+            $('#csoGo').textContent = done ? 'Selesai ✔' : 'Tampilkan langkah berikutnya';
+        };
+        $$('button', tabs).forEach(b => b.addEventListener('click', () => { ci = +b.dataset.i; cs = 0; showC(); }));
+        $('#csoGo').addEventListener('click', () => { cs++; showC(); if (cs >= CS[ci].s.length)
+            buddySay('Sudah paham? Coba kerjakan latihan di bawahnya!', 'happy'); });
+        $('#csoRs').addEventListener('click', () => { cs = 0; showC(); });
+        showC();
+    }
+    $('#ph').addEventListener('click', () => { const f = $('#pf'); f.className = 'fb'; f.innerHTML = `Cara: % ALB = (${fmt(cur.v)} × ${fmt(cur.n)} × 200) / (10 × ${cur.m}) = ${fmt(+(cur.v * cur.n * 200).toFixed(2))} / ${10 * cur.m} = <b>${fmt(+cur.a.toFixed(3))}%</b>`; });
+    $('#pa').addEventListener('keydown', e => { if (e.key === 'Enter') {
+        e.preventDefault();
+        $('#pc').click();
+    } });
 }
 
 </script></body></html>
