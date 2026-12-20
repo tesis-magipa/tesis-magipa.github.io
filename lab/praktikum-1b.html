@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praktikum virtual 1B: kelarutan dan pembekuan minyak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="stage" aria-label="Meja praktikum">
+    <canvas id="cv" width="180" height="320" aria-label="Tabung dan gelas minyak; ikuti langkah untuk uji kelarutan dan pembekuan"></canvas>
+    <div class="bar"><button id="zoom">Perbesar ke molekul</button><button id="reset">Ulangi</button></div>
+  </section>
+  <div>
+    <section class="card"><h3>1. Pilih percobaan</h3><div class="tabs" id="tabs"></div><ul class="steps" id="steps"></ul></section>
+    <section class="card" aria-live="polite"><h3>2. Ikuti langkahnya</h3>
+      <p class="say" id="say"></p><div id="act"></div>
+      <div class="timer" id="timerBox" hidden><label for="tm" id="tml">Waktu</label><input type="range" id="tm" min="0" max="300" value="0" step="5"><output id="tmo">0:00</output></div>
+      <div class="sound"><button id="voice" class="on" aria-pressed="true">Narasi suara: aktif</button><button id="sfx" class="on" aria-pressed="true">Efek bunyi: aktif</button></div>
+      <p class="note" id="vnote">Narasi memakai suara bahasa Indonesia dari perangkatmu. Ketuk tombol apa saja untuk mengaktifkan suara.</p>
+    </section>
+    <section class="card"><h3>3. Tabel pengamatan</h3><div id="tablewrap"></div><div class="concl" id="concl"></div></section>
+  </div>
+</main>
+<script src="common.js"></script>
+<script src="praktikum-1b.js"></script>
+</body>
+</html>

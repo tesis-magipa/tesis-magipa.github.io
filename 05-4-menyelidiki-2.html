@@ -427,6 +427,14 @@ footer.sf{text-align:center;color:#56615b;font-size:13px;padding:0 16px 28px}
   <li>Tabung ketiga ditetesi 10 tetes alkohol 70%, lalu dikocok perlahan.</li>
   <li>Amati perubahan yang terjadi (penggumpalan, endapan, atau lapisan minyak) dan catat pada tabel.</li>
  </ol></div>
+ <div class="px8">
+ <h4>🎮 Animasi 8-bit</h4>
+ <p>Tonton dulu animasi pengaruh panas, cuka, dan alkohol terhadap protein santan dan putih telur. Tekan putar dan nyalakan suara. Perhatikan bagian yang diperbesar sampai tingkat molekul.</p>
+ <video class="px8-vid" controls playsinline preload="metadata" poster="video/anim-praktikum-2.jpg" src="video/anim-praktikum-2.mp4">Peramban ini tidak dapat memutar video.</video>
+ <h4>🕹️ Lab pixel interaktif </h4>
+ <p>Sekarang giliranmu! Buat prediksi, lakukan setiap langkah sendiri, lalu perbesar ke tingkat molekul. Narasi suara dan efek bunyi dapat dimatikan, dan tabel pengamatan terisi otomatis.</p>
+ <iframe class="px8-lab" src="lab/praktikum-2.html" title="Lab pixel interaktif" loading="lazy"></iframe>
+</div>
  <h4>🎬 Praktikum virtual dengan narasi</h4>
  <p>Tekan <b>▶ Putar praktikum</b> untuk menyaksikan percobaan lengkap beserta suaranya, atau tekan <b>Langkah berikutnya</b> untuk mengamati satu per satu. Tabung 1–3 berisi santan encer, tabung 4–6 berisi larutan putih telur.</p>
  <div id="vl2"></div>
@@ -1269,4 +1277,6 @@ window.countUp = countUp;
         end: 'Praktikum selesai. Gunakan hasil pengamatan ini untuk menjawab pertanyaan diskusi, lalu bandingkan dengan percobaan nyata di kelas.' });
 }
 
-</script></body></html>
+</script><style>.px8{margin:18px 0 22px}.px8-vid{display:block;width:100%;max-width:340px;margin:10px auto 18px;border-radius:14px;background:#0e1417;border:3px solid #2f453f}.px8-lab{display:block;width:100%;height:900px;border:0;border-radius:14px;background:#f7f3ea}</style>
+<script>window.addEventListener('message',function(e){var d=e.data;if(!d||!d.labH)return;var fs=document.querySelectorAll('iframe.px8-lab');for(var i=0;i<fs.length;i++){if(fs[i].contentWindow===e.source)fs[i].style.height=d.labH+'px'}});</script>
+</body></html>

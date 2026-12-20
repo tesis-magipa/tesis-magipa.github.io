@@ -423,6 +423,14 @@ footer.sf{text-align:center;color:#56615b;font-size:13px;padding:0 16px 28px}
   <li><b>Uji Benedict:</b> pada tabung lain, campurkan 2 mL sampel dengan 2 mL pereaksi Benedict, lalu panaskan dalam penangas air mendidih selama ±5 menit. Amati warna dan endapan yang terbentuk.</li>
   <li>Catat hasilnya pada tabel pengamatan di Google Form LKPD 1.</li>
  </ol></div>
+ <div class="px8">
+ <h4>🎮 Animasi 8-bit Bagian A</h4>
+ <p>Tonton dulu animasi uji iodin dan uji Benedict pada bahan <i>Njeleng</i>. Tekan putar dan nyalakan suara. Perhatikan bagian yang diperbesar sampai tingkat molekul.</p>
+ <video class="px8-vid" controls playsinline preload="metadata" poster="video/anim-praktikum-1a.jpg" src="video/anim-praktikum-1a.mp4">Peramban ini tidak dapat memutar video.</video>
+ <h4>🕹️ Lab pixel interaktif Bagian A</h4>
+ <p>Sekarang giliranmu! Buat prediksi, lakukan setiap langkah sendiri, lalu perbesar ke tingkat molekul. Narasi suara dan efek bunyi dapat dimatikan, dan tabel pengamatan terisi otomatis.</p>
+ <iframe class="px8-lab" src="lab/praktikum-1a.html" title="Lab pixel interaktif Bagian A" loading="lazy"></iframe>
+</div>
  <h4>🎬 Praktikum virtual Bagian A</h4>
  <p>Belum sempat ke laboratorium? Tonton dan ikuti praktikumnya langsung di sini. Pilih uji, tekan <b>▶ Putar praktikum</b>, dengarkan narasinya, lalu amati perubahan warna pada setiap tabung. Hasil pengamatan otomatis tercatat di tabel.</p>
  <div class="tests" id="testsA" role="tablist" aria-label="Pilih uji"></div>
@@ -453,6 +461,14 @@ footer.sf{text-align:center;color:#56615b;font-size:13px;padding:0 16px 28px}
   <li>Simpan kedua gelas di lemari es (bukan <i>freezer</i>). Amati wujud dan warna keduanya setiap 10 menit selama 60 menit, lalu catat suhu di dalam lemari es.</li>
   <li>Keluarkan gelas, biarkan pada suhu kamar, dan catat waktu yang diperlukan hingga minyak kembali cair.</li>
  </ol></div>
+ <div class="px8">
+ <h4>🎮 Animasi 8-bit Bagian B</h4>
+ <p>Tonton dulu animasi uji kelarutan dan pembekuan minyak kelapa. Tekan putar dan nyalakan suara. Perhatikan bagian yang diperbesar sampai tingkat molekul.</p>
+ <video class="px8-vid" controls playsinline preload="metadata" poster="video/anim-praktikum-1b.jpg" src="video/anim-praktikum-1b.mp4">Peramban ini tidak dapat memutar video.</video>
+ <h4>🕹️ Lab pixel interaktif Bagian B</h4>
+ <p>Sekarang giliranmu! Buat prediksi, lakukan setiap langkah sendiri, lalu perbesar ke tingkat molekul. Narasi suara dan efek bunyi dapat dimatikan, dan tabel pengamatan terisi otomatis.</p>
+ <iframe class="px8-lab" src="lab/praktikum-1b.html" title="Lab pixel interaktif Bagian B" loading="lazy"></iframe>
+</div>
  <h4>🎬 Praktikum virtual Bagian B</h4>
  <p><b>Langkah 1: uji kelarutan.</b> Amati apa yang terjadi saat minyak kelapa dicampur air dan etanol.</p>
  <div id="vlB1"></div>
@@ -1332,4 +1348,6 @@ window.countUp = countUp;
         end: 'Minyak kelapa lebih cepat memadat karena didominasi asam lemak jenuh (terutama asam laurat). Minyak sawit mengandung lebih banyak asam lemak tak jenuh (asam oleat). Lanjutkan ke pertanyaan diskusi nomor 2 dan 3.' });
 }
 
-</script></body></html>
+</script><style>.px8{margin:18px 0 22px}.px8-vid{display:block;width:100%;max-width:340px;margin:10px auto 18px;border-radius:14px;background:#0e1417;border:3px solid #2f453f}.px8-lab{display:block;width:100%;height:900px;border:0;border-radius:14px;background:#f7f3ea}</style>
+<script>window.addEventListener('message',function(e){var d=e.data;if(!d||!d.labH)return;var fs=document.querySelectorAll('iframe.px8-lab');for(var i=0;i<fs.length;i++){if(fs[i].contentWindow===e.source)fs[i].style.height=d.labH+'px'}});</script>
+</body></html>
