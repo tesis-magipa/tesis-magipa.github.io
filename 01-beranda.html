@@ -904,13 +904,13 @@ $$('.guide').forEach(g => {
 /* ====== LAB VIRTUAL: praktikum beranimasi dengan narasi suara ====== */
 const VOICE = { on: true, v: null };
 try {
-    const pick = () => { const vs = speechSynthesis.getVoices(); VOICE.v = vs.find(v => /^id/i.test(v.lang)) || vs.find(v => /ms|indones/i.test(v.lang + v.name)) || null; };
+    const pick = () => { const all = speechSynthesis.getVoices(); let saved = null; try { saved = localStorage.getItem('emodul-voice'); } catch (e) { } const vs = all.filter(v => /^id|indones/i.test(v.lang + ' ' + v.name)); const sc = v => (/natural|neural|online/i.test(v.name) ? 6 : 0) + (/premium|enhanced|siri/i.test(v.name) ? 5 : 0) + (/google/i.test(v.name) ? 4 : 0) + (/damayanti|gadis|ardi/i.test(v.name) ? 2 : 0) + (/^id[-_]ID/i.test(v.lang) ? 1 : 0) - (/espeak|compact/i.test(v.name) ? 6 : 0); VOICE.v = all.find(v => v.name === saved) || vs.sort((a, b) => sc(b) - sc(a))[0] || all.find(v => /ms|indones/i.test(v.lang + v.name)) || null; };
     pick();
     speechSynthesis.onvoiceschanged = pick;
 }
 catch (e) { }
 function speak(t, cb) {
-    const plain = t.replace(/<[^>]+>/g, '').replace(/₂/g, '2').replace(/₃/g, '3'), est = Math.max(1800, plain.length * 62);
+    const plain = t.replace(/<[^>]+>/g, '').replace(/₂/g, '2').replace(/₃/g, '3').replace(/\s*→\s*/g, ', lalu ').replace(/(\d)\s*[–-]\s*(\d)/g, '$1 sampai $2').replace(/(\d)\s*%/g, '$1 persen').replace(/\s+/g, ' ').trim(), est = Math.max(1800, plain.length * 62);
     let done = false;
     const fin = () => { if (done)
         return; done = true; cb && cb(); };
@@ -921,7 +921,8 @@ function speak(t, cb) {
             u.lang = 'id-ID';
             if (VOICE.v)
                 u.voice = VOICE.v;
-            u.rate = 1;
+            u.rate = 0.94;
+            u.pitch = 1;
             u.onend = fin;
             u.onerror = () => setTimeout(fin, est);
             speechSynthesis.speak(u);

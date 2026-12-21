@@ -435,9 +435,7 @@ footer.sf{text-align:center;color:#56615b;font-size:13px;padding:0 16px 28px}
  <p>Sekarang giliranmu! Buat prediksi, lakukan setiap langkah sendiri, lalu perbesar ke tingkat molekul. Narasi suara dan efek bunyi dapat dimatikan, dan tabel pengamatan terisi otomatis.</p>
  <iframe class="px8-lab" src="lab/praktikum-2.html" title="Lab pixel interaktif" loading="lazy"></iframe>
 </div>
- <h4>🎬 Praktikum virtual dengan narasi</h4>
- <p>Tekan <b>▶ Putar praktikum</b> untuk menyaksikan percobaan lengkap beserta suaranya, atau tekan <b>Langkah berikutnya</b> untuk mengamati satu per satu. Tabung 1–3 berisi santan encer, tabung 4–6 berisi larutan putih telur.</p>
- <div id="vl2"></div>
+ 
  <div class="timer" data-min="5"><span data-ic="clock" style="display:inline-flex"></span><span class="t"></span><button class="btn sm pri" type="button">Mulai</button><button class="btn sm" type="button">Atur ulang</button><span class="cap">Pengatur waktu pemanasan (5 menit)</span></div>
  <h4>Tabel pengamatan</h4>
  <div class="tbl"><table class="stack"><thead><tr><th>Perlakuan</th><th>Santan encer</th><th>Larutan putih telur</th><th>Keterangan</th></tr></thead><tbody><tr><td>Dipanaskan</td><td></td><td></td><td></td></tr><tr><td>Ditambah cuka</td><td></td><td></td><td></td></tr><tr><td>Ditambah alkohol</td><td></td><td></td><td></td></tr></tbody></table></div>
@@ -901,13 +899,13 @@ $$('.guide').forEach(g => {
 /* ====== LAB VIRTUAL: praktikum beranimasi dengan narasi suara ====== */
 const VOICE = { on: true, v: null };
 try {
-    const pick = () => { const vs = speechSynthesis.getVoices(); VOICE.v = vs.find(v => /^id/i.test(v.lang)) || vs.find(v => /ms|indones/i.test(v.lang + v.name)) || null; };
+    const pick = () => { const all = speechSynthesis.getVoices(); let saved = null; try { saved = localStorage.getItem('emodul-voice'); } catch (e) { } const vs = all.filter(v => /^id|indones/i.test(v.lang + ' ' + v.name)); const sc = v => (/natural|neural|online/i.test(v.name) ? 6 : 0) + (/premium|enhanced|siri/i.test(v.name) ? 5 : 0) + (/google/i.test(v.name) ? 4 : 0) + (/damayanti|gadis|ardi/i.test(v.name) ? 2 : 0) + (/^id[-_]ID/i.test(v.lang) ? 1 : 0) - (/espeak|compact/i.test(v.name) ? 6 : 0); VOICE.v = all.find(v => v.name === saved) || vs.sort((a, b) => sc(b) - sc(a))[0] || all.find(v => /ms|indones/i.test(v.lang + v.name)) || null; };
     pick();
     speechSynthesis.onvoiceschanged = pick;
 }
 catch (e) { }
 function speak(t, cb) {
-    const plain = t.replace(/<[^>]+>/g, '').replace(/₂/g, '2').replace(/₃/g, '3'), est = Math.max(1800, plain.length * 62);
+    const plain = t.replace(/<[^>]+>/g, '').replace(/₂/g, '2').replace(/₃/g, '3').replace(/\s*→\s*/g, ', lalu ').replace(/(\d)\s*[–-]\s*(\d)/g, '$1 sampai $2').replace(/(\d)\s*%/g, '$1 persen').replace(/\s+/g, ' ').trim(), est = Math.max(1800, plain.length * 62);
     let done = false;
     const fin = () => { if (done)
         return; done = true; cb && cb(); };
@@ -918,7 +916,8 @@ function speak(t, cb) {
             u.lang = 'id-ID';
             if (VOICE.v)
                 u.voice = VOICE.v;
-            u.rate = 1;
+            u.rate = 0.94;
+            u.pitch = 1;
             u.onend = fin;
             u.onerror = () => setTimeout(fin, est);
             speechSynthesis.speak(u);
@@ -1257,25 +1256,6 @@ function countUp(el, to, dec = 1, ms = 900) { const t0 = performance.now(), f = 
 window.animIn = animIn;
 window.animKids = animKids;
 window.countUp = countUp;
-
-</script><script>
-"use strict";
-{
-    VLab($('#vl2'), { title: 'Praktikum virtual: faktor penyebab denaturasi', intro: 'Enam tabung: tiga berisi santan encer dan tiga berisi larutan putih telur. Tekan ▶ Putar praktikum.', h: 370,
-        tubes: [{ name: 'Santan 1', color: '#fbf6ea' }, { name: 'Santan 2', color: '#fbf6ea' }, { name: 'Santan 3', color: '#fbf6ea' }, { name: 'Telur 4', color: '#eef0dc' }, { name: 'Telur 5', color: '#eef0dc' }, { name: 'Telur 6', color: '#eef0dc' }],
-        steps: [
-            { label: 'Siapkan 3 tabung santan encer dan 3 tabung larutan putih telur (3 mL).', say: 'Siapkan enam tabung reaksi. Tabung satu sampai tiga berisi tiga mililiter santan encer. Tabung empat sampai enam berisi tiga mililiter larutan putih telur yang sudah diencerkan.', do: [{ a: 'shake', tubes: 'all' }] },
-            { label: 'Tabung 1 dan 4: panaskan dalam penangas air mendidih 5 menit.', say: 'Panaskan tabung satu dan tabung empat dalam penangas air mendidih selama lima menit. Amati! Putih telur berubah menjadi putih pekat dan menggumpal. Santan juga menggumpal dan mulai muncul tetesan minyak di permukaannya.', do: [{ a: 'heat', tubes: [0, 3], ms: 3200, off: false }, { a: 'set', tubes: [3], color: '#fbfbf4', curd: 1, ms: 700 }, { a: 'set', tubes: [0], curd: 1, oil: 1, color: '#f4ecd8', ms: 700 }, { a: 'heat', tubes: [0, 3], ms: 600 },
-                    { a: 'cell', r: 0, c: 0, v: 'Menggumpal, muncul tetes minyak' }, { a: 'cell', r: 0, c: 1, v: 'Putih pekat, menggumpal' }, { a: 'cell', r: 0, c: 2, v: 'Panas merusak lipatan protein (koagulasi)' }] },
-            { label: 'Tabung 2 dan 5: teteskan 10 tetes cuka, kocok perlahan.', say: 'Teteskan sepuluh tetes cuka dapur ke tabung dua dan tabung lima, lalu kocok perlahan. Santan pecah: muncul gumpalan putih dan lapisan minyak tipis di atas. Larutan putih telur menjadi keruh dengan gumpalan halus.', do: [{ a: 'drop', name: 'Cuka', color: '#f3f1e4', tubes: [1, 4], n: 4, tint: false, add: .04 }, { a: 'shake', tubes: [1, 4] }, { a: 'set', tubes: [1], curd: 1, layer: '#f2d470', layerH: .18, color: '#f4eedc' }, { a: 'set', tubes: [4], color: '#f3f2e8', curd: 1 },
-                    { a: 'cell', r: 1, c: 0, v: 'Pecah, menggumpal, lapisan minyak tipis' }, { a: 'cell', r: 1, c: 1, v: 'Keruh, gumpalan halus' }, { a: 'cell', r: 1, c: 2, v: 'Asam mengubah muatan gugus R (pH mendekati titik isoelektrik)' }] },
-            { label: 'Tabung 3 dan 6: teteskan 10 tetes alkohol 70%, kocok perlahan.', say: 'Teteskan sepuluh tetes alkohol tujuh puluh persen ke tabung tiga dan tabung enam, lalu kocok perlahan. Ingat, jauhkan alkohol dari api. Kedua tabung menjadi keruh dan terbentuk endapan atau gumpalan putih.', do: [{ a: 'drop', name: 'Alkohol 70%', color: '#eef3f7', tubes: [2, 5], n: 4, tint: false, add: .04 }, { a: 'shake', tubes: [2, 5] }, { a: 'set', tubes: [2], color: '#f6f1e2', curd: 1 }, { a: 'set', tubes: [5], color: '#f6f6ee', curd: 1 },
-                    { a: 'cell', r: 2, c: 0, v: 'Keruh, menggumpal' }, { a: 'cell', r: 2, c: 1, v: 'Keruh, endapan putih' }, { a: 'cell', r: 2, c: 2, v: 'Alkohol mengganggu ikatan hidrogen dan interaksi hidrofobik' }] },
-            { label: 'Bandingkan keenam tabung.', say: 'Bandingkan keenam tabung. Ketiga perlakuan sama-sama merusak struktur protein, atau denaturasi. Pada santan, protein yang rusak tidak lagi membungkus butiran minyak, sehingga minyak keluar. Inilah prinsip Njeleng.', do: [{ a: 'shake', tubes: [0, 1, 2] }] }
-        ],
-        table: { head: ['Perlakuan', 'Santan encer', 'Larutan putih telur', 'Keterangan'], rows: ['Dipanaskan', 'Ditambah cuka', 'Ditambah alkohol'] },
-        end: 'Praktikum selesai. Gunakan hasil pengamatan ini untuk menjawab pertanyaan diskusi, lalu bandingkan dengan percobaan nyata di kelas.' });
-}
 
 </script><style>.px8{margin:18px 0 22px}.px8-vid{display:block;width:100%;max-width:340px;margin:10px auto 18px;border-radius:14px;background:#0e1417;border:3px solid #2f453f}.px8-lab{display:block;width:100%;height:900px;border:0;border-radius:14px;background:#f7f3ea}</style>
 <script>window.addEventListener('message',function(e){var d=e.data;if(!d||!d.labH)return;var fs=document.querySelectorAll('iframe.px8-lab');for(var i=0;i<fs.length;i++){if(fs[i].contentWindow===e.source)fs[i].style.height=d.labH+'px'}});</script>

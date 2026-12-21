@@ -24,15 +24,28 @@ var AC=null,sfxOn=true,voiceOn=true,voices=[];
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state=='suspended'){try{AC.resume()}catch(e){}}return AC}
 function tone(f,d,type,v,t0,f2){var a=ac();if(!a||!sfxOn)return;try{var o=a.createOscillator(),gn=a.createGain(),t=a.currentTime+(t0||0);o.type=type||'square';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);gn.gain.setValueAtTime(v||.06,t);gn.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(gn);gn.connect(a.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
 var sfx={drop:function(){tone(1400,.12,'sine',.12,0,300)},blip:function(n){tone(660*Math.pow(2,(n||0)/12),.1,'square',.05)},win:function(){[0,4,7,12].forEach(function(n,i){tone(523*Math.pow(2,n/12),.12,'square',.06,i*.1)})},bad:function(){tone(220,.25,'square',.05,0,120)},bub:function(){tone(500+Math.random()*500,.05,'sine',.04,0,1600)},zoom:function(){tone(300,.4,'sawtooth',.04,0,1800)},shake:function(){for(var i=0;i<8;i++)tone(180+Math.random()*80,.05,'square',.03,i*.09)}};
-function lv(){try{voices=speechSynthesis.getVoices()}catch(e){}}
+function vscore(v){return (/natural|neural|online/i.test(v.name)?6:0)+(/premium|enhanced|siri/i.test(v.name)?5:0)+(/google/i.test(v.name)?4:0)+(/damayanti|gadis|ardi/i.test(v.name)?2:0)+(/^id[-_]ID/i.test(v.lang)?1:0)-(/espeak|compact/i.test(v.name)?6:0)}
+var chosen=null;
+function lv(){try{voices=speechSynthesis.getVoices().filter(function(v){return /^id|indones/i.test(v.lang+' '+v.name)}).sort(function(a,b){return vscore(b)-vscore(a)})}catch(e){voices=[]}
+ var saved=null;try{saved=localStorage.getItem('emodul-voice')}catch(e){}
+ chosen=voices.filter(function(v){return v.name===saved})[0]||voices[0]||null;
+ var sel=$('vsel');if(!sel)return;
+ if(!voices.length){sel.innerHTML='<option>Suara bawaan perangkat</option>';sel.disabled=true;return}
+ sel.disabled=false;sel.innerHTML=voices.map(function(v,i){return '<option value="'+i+'"'+(v===chosen?' selected':'')+'>'+v.name.replace(/^(Microsoft|Google)\s*/,'')+(i===0?' (disarankan)':'')+'</option>'}).join('')}
 try{lv();speechSynthesis.onvoiceschanged=lv}catch(e){}
+setTimeout(lv,600);setTimeout(lv,2000);
 var armed=false;['pointerdown','keydown','touchstart'].forEach(function(ev){document.addEventListener(ev,function(){armed=true},true)});
-function speak(t){if(!voiceOn||!armed)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang='id-ID';var v=voices.filter(function(v){return /^id/i.test(v.lang)})[0];if(v)u.voice=v;u.rate=1;speechSynthesis.speak(u)}catch(e){var n=$('vnote');if(n)n.textContent='Narasi suara tidak didukung di peramban ini. Teks narasi tetap tampil.'}}
+function clean(t){return t.replace(/<[^>]+>/g,'').replace(/Cu²⁺/g,'tembaga dua').replace(/Cu₂O/g,'tembaga satu oksida').replace(/I₃⁻/g,'ion triiodida').replace(/\s*→\s*/g,', lalu ').replace(/(\d)\s*[–-]\s*(\d)/g,'$1 sampai $2').replace(/(\d)\s*°\s*C/g,'$1 derajat Celsius').replace(/(\d)\s*%/g,'$1 persen').replace(/(\d)\s*mL\b/g,'$1 mililiter').replace(/\s+/g,' ').trim()}
+function speak(t){if(!voiceOn||!armed)return;try{speechSynthesis.cancel();
+ var parts=clean(t).match(/[^.!?]+[.!?]*/g)||[clean(t)];
+ parts.forEach(function(p){p=p.trim();if(!p)return;var u=new SpeechSynthesisUtterance(p);u.lang=chosen?chosen.lang:'id-ID';if(chosen)u.voice=chosen;u.rate=.94;u.pitch=1;u.volume=1;speechSynthesis.speak(u)})}
+ catch(e){var n=$('vnote');if(n)n.textContent='Narasi suara tidak didukung di peramban ini. Teks narasi tetap tampil.'}}
+function voicePicker(){var sel=$('vsel');if(!sel)return;sel.onchange=function(){chosen=voices[+sel.value]||null;try{localStorage.setItem('emodul-voice',chosen?chosen.name:'')}catch(e){}armed=true;speak('Halo, ini suara narator yang kamu pilih.')};lv()}
 function say(t,act){$('say').innerHTML=t;$('act').innerHTML=act||'';speak(t)}
 function steps(list,cur){$('steps').innerHTML=list.map(function(s,i){return '<li class="'+(i<cur?'done':i==cur?'now':'')+'">'+(i+1)+'. '+s+'</li>'}).join('')}
 function predictUI(q,opts,correct,onDone){say(q,'<div class="opts">'+opts.map(function(o,i){return '<button data-p="'+i+'">'+o+'</button>'}).join('')+'</div><p class="fb" id="fb"></p>');
   Array.prototype.forEach.call($('act').querySelectorAll('[data-p]'),function(b){b.onclick=function(){ac();var i=+b.getAttribute('data-p'),ok=correct.indexOf(i)>=0;Array.prototype.forEach.call($('act').querySelectorAll('[data-p]'),function(x){x.disabled=true});b.classList.add(ok?'good':'bad');if(ok)sfx.win();else sfx.bad();var m=ok?'Prediksimu tepat! Sekarang buktikan dengan percobaan.':'Belum tepat, tapi tidak apa-apa. Mari buktikan lewat percobaan.';$('fb').textContent=m;speak(m);setTimeout(onDone,1900)}})}
-function toggles(){$('voice').onclick=function(e){voiceOn=!voiceOn;var b=e.currentTarget;b.classList.toggle('on',voiceOn);b.setAttribute('aria-pressed',voiceOn);b.textContent='Narasi suara: '+(voiceOn?'aktif':'mati');if(!voiceOn)try{speechSynthesis.cancel()}catch(x){}};
+function toggles(){voicePicker();$('voice').onclick=function(e){voiceOn=!voiceOn;var b=e.currentTarget;b.classList.toggle('on',voiceOn);b.setAttribute('aria-pressed',voiceOn);b.textContent='Narasi suara: '+(voiceOn?'aktif':'mati');if(!voiceOn)try{speechSynthesis.cancel()}catch(x){}};
   $('sfx').onclick=function(e){sfxOn=!sfxOn;var b=e.currentTarget;b.classList.toggle('on',sfxOn);b.setAttribute('aria-pressed',sfxOn);b.textContent='Efek bunyi: '+(sfxOn?'aktif':'mati')}}
 function canvasX(e){var r=cv.getBoundingClientRect();return (e.clientX-r.left)*W/r.width}
 /* tinggi untuk iframe induk */

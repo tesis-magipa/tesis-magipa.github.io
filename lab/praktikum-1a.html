@@ -20,7 +20,8 @@
       <p class="say" id="say"></p><div id="act"></div>
       <div class="timer" id="timerBox" hidden><label for="tm" id="tml">Waktu</label><input type="range" id="tm" min="0" max="300" value="0" step="5"><output id="tmo">0:00</output></div>
       <div class="sound"><button id="voice" class="on" aria-pressed="true">Narasi suara: aktif</button><button id="sfx" class="on" aria-pressed="true">Efek bunyi: aktif</button></div>
-      <p class="note" id="vnote">Narasi memakai suara bahasa Indonesia dari perangkatmu. Ketuk tombol apa saja untuk mengaktifkan suara.</p>
+      <label class="vpick" for="vsel">Suara narator <select id="vsel"><option>Memuat suara…</option></select></label>
+      <p class="note" id="vnote">Pilih suara yang paling natural di perangkatmu. Suara bertanda “disarankan” biasanya paling alami.</p>
     </section>
     <section class="card"><h3>3. Tabel pengamatan</h3><div id="tablewrap"></div><div class="concl" id="concl"></div></section>
   </div>

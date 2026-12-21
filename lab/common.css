@@ -29,3 +29,4 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 .note{font-size:13px;color:var(--mute);margin:8px 0 0}
 small{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.vpick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-weight:600;font-size:15px}.vpick select{font:15px Inter,system-ui,sans-serif;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--deep);background:var(--panel);color:var(--ink);flex:1 1 200px}

@@ -431,10 +431,7 @@ footer.sf{text-align:center;color:#56615b;font-size:13px;padding:0 16px 28px}
  <p>Sekarang giliranmu! Buat prediksi, lakukan setiap langkah sendiri, lalu perbesar ke tingkat molekul. Narasi suara dan efek bunyi dapat dimatikan, dan tabel pengamatan terisi otomatis.</p>
  <iframe class="px8-lab" src="lab/praktikum-1a.html" title="Lab pixel interaktif Bagian A" loading="lazy"></iframe>
 </div>
- <h4>🎬 Praktikum virtual Bagian A</h4>
- <p>Belum sempat ke laboratorium? Tonton dan ikuti praktikumnya langsung di sini. Pilih uji, tekan <b>▶ Putar praktikum</b>, dengarkan narasinya, lalu amati perubahan warna pada setiap tabung. Hasil pengamatan otomatis tercatat di tabel.</p>
- <div class="tests" id="testsA" role="tablist" aria-label="Pilih uji"></div>
- <div id="vlA"></div>
+ 
  <div class="timer" data-min="5"><span data-ic="clock" style="display:inline-flex"></span><span class="t"></span><button class="btn sm pri" type="button">Mulai</button><button class="btn sm" type="button">Atur ulang</button><span class="cap">Pengatur waktu pemanasan Benedict (5 menit)</span></div>
  <h4>Tabel pengamatan</h4>
  <div class="tbl"><table class="stack"><thead><tr><th>Sampel</th><th>Uji iodin (warna)</th><th>Uji Benedict (warna/endapan)</th><th>Kesimpulan</th></tr></thead><tbody>
@@ -469,11 +466,7 @@ footer.sf{text-align:center;color:#56615b;font-size:13px;padding:0 16px 28px}
  <p>Sekarang giliranmu! Buat prediksi, lakukan setiap langkah sendiri, lalu perbesar ke tingkat molekul. Narasi suara dan efek bunyi dapat dimatikan, dan tabel pengamatan terisi otomatis.</p>
  <iframe class="px8-lab" src="lab/praktikum-1b.html" title="Lab pixel interaktif Bagian B" loading="lazy"></iframe>
 </div>
- <h4>🎬 Praktikum virtual Bagian B</h4>
- <p><b>Langkah 1: uji kelarutan.</b> Amati apa yang terjadi saat minyak kelapa dicampur air dan etanol.</p>
- <div id="vlB1"></div>
- <p style="margin-top:16px"><b>Langkah 2–4: uji pembekuan.</b> Waktu di lemari es dipercepat: 60 menit ditampilkan dalam sekitar satu menit.</p>
- <div id="vlB2"></div>
+ 
  <div class="timer" data-min="10"><span data-ic="clock" style="display:inline-flex"></span><span class="t"></span><button class="btn sm pri" type="button">Mulai</button><button class="btn sm" type="button">Atur ulang</button><span class="cap">Pengingat pengamatan setiap 10 menit</span></div>
  <h4>Tabel pengamatan</h4>
  <div class="tbl"><table><thead><tr><th>Waktu (menit)</th><th class="num">10</th><th class="num">20</th><th class="num">30</th><th class="num">45</th><th class="num">60</th></tr></thead><tbody><tr><td>Minyak kelapa</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Minyak sawit</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
@@ -932,13 +925,13 @@ $$('.guide').forEach(g => {
 /* ====== LAB VIRTUAL: praktikum beranimasi dengan narasi suara ====== */
 const VOICE = { on: true, v: null };
 try {
-    const pick = () => { const vs = speechSynthesis.getVoices(); VOICE.v = vs.find(v => /^id/i.test(v.lang)) || vs.find(v => /ms|indones/i.test(v.lang + v.name)) || null; };
+    const pick = () => { const all = speechSynthesis.getVoices(); let saved = null; try { saved = localStorage.getItem('emodul-voice'); } catch (e) { } const vs = all.filter(v => /^id|indones/i.test(v.lang + ' ' + v.name)); const sc = v => (/natural|neural|online/i.test(v.name) ? 6 : 0) + (/premium|enhanced|siri/i.test(v.name) ? 5 : 0) + (/google/i.test(v.name) ? 4 : 0) + (/damayanti|gadis|ardi/i.test(v.name) ? 2 : 0) + (/^id[-_]ID/i.test(v.lang) ? 1 : 0) - (/espeak|compact/i.test(v.name) ? 6 : 0); VOICE.v = all.find(v => v.name === saved) || vs.sort((a, b) => sc(b) - sc(a))[0] || all.find(v => /ms|indones/i.test(v.lang + v.name)) || null; };
     pick();
     speechSynthesis.onvoiceschanged = pick;
 }
 catch (e) { }
 function speak(t, cb) {
-    const plain = t.replace(/<[^>]+>/g, '').replace(/₂/g, '2').replace(/₃/g, '3'), est = Math.max(1800, plain.length * 62);
+    const plain = t.replace(/<[^>]+>/g, '').replace(/₂/g, '2').replace(/₃/g, '3').replace(/\s*→\s*/g, ', lalu ').replace(/(\d)\s*[–-]\s*(\d)/g, '$1 sampai $2').replace(/(\d)\s*%/g, '$1 persen').replace(/\s+/g, ' ').trim(), est = Math.max(1800, plain.length * 62);
     let done = false;
     const fin = () => { if (done)
         return; done = true; cb && cb(); };
@@ -949,7 +942,8 @@ function speak(t, cb) {
             u.lang = 'id-ID';
             if (VOICE.v)
                 u.voice = VOICE.v;
-            u.rate = 1;
+            u.rate = 0.94;
+            u.pitch = 1;
             u.onend = fin;
             u.onerror = () => setTimeout(fin, est);
             speechSynthesis.speak(u);
@@ -1288,65 +1282,6 @@ function countUp(el, to, dec = 1, ms = 900) { const t0 = performance.now(), f = 
 window.animIn = animIn;
 window.animKids = animKids;
 window.countUp = countUp;
-
-</script><script>
-"use strict";
-{
-    const R5 = ['Air kelapa', 'Santan encer', 'Air perasan ampas', 'Larutan pati', 'Larutan glukosa'];
-    const TB5 = [{ name: 'Air kelapa', color: '#eef2e2' }, { name: 'Santan', color: '#fbf7ec' }, { name: 'Air ampas', color: '#f3eee1' }, { name: 'Pati', color: '#f1f1ec' }, { name: 'Glukosa', color: '#eaf2f5' }];
-    const cells = (rows) => { const o = []; rows.forEach((r, i) => r.forEach((v, j) => o.push({ a: 'cell', r: i, c: j, v }))); return o; };
-    const LA = {
-        Iodin: { info: '<b>Uji iodin</b> mendeteksi <b>pati (amilum)</b>. Iodin masuk ke dalam heliks amilosa dan membentuk kompleks berwarna <b>biru tua kehitaman</b>. Gula sederhana tidak bereaksi, sehingga warnanya tetap kuning kecokelatan seperti iodin.',
-            steps: [
-                { label: 'Masukkan ±2 mL setiap sampel ke tabung berlabel.', say: 'Siapkan lima tabung reaksi. Masukkan kira-kira dua mililiter air kelapa, santan encer, air perasan ampas, larutan pati, dan larutan glukosa, lalu beri label.', do: [{ a: 'shake', tubes: 'all' }] },
-                { label: 'Teteskan 2–3 tetes larutan iodin ke setiap tabung.', say: 'Teteskan dua sampai tiga tetes larutan iodin yang berwarna cokelat kekuningan ke setiap tabung, lalu goyangkan perlahan.', do: [{ a: 'drop', name: 'Iodin', color: '#c98a2c', tubes: 'all', n: 3, tint: .4 }, { a: 'shake', tubes: 'all' }] },
-                { label: 'Amati perubahan warnanya.', say: 'Perhatikan! Hanya larutan pati yang berubah menjadi biru tua kehitaman. Air kelapa, santan, air ampas, dan glukosa tetap kuning kecokelatan. Artinya, pati tidak terdeteksi pada bahan Njeleng.', do: [{ a: 'set', tubes: [3], color: '#1d2050' }].concat(cells([['Kuning kecokelatan', 'Pati (−)'], ['Kuning kecokelatan', 'Pati (−)'], ['Kuning kecokelatan', 'Pati (−)'], ['Biru tua kehitaman', 'Pati (+)'], ['Kuning kecokelatan', 'Pati (−)']])) }
-            ],
-            head: ['Sampel', 'Warna setelah iodin', 'Kesimpulan'] },
-        Benedict: { info: '<b>Uji Benedict</b> mendeteksi <b>gula pereduksi</b> (misalnya glukosa dan fruktosa). Saat dipanaskan, ion Cu²⁺ (biru) direduksi menjadi Cu₂O sehingga warna berubah hijau → kuning → jingga → <b>endapan merah bata</b>. Makin banyak gula pereduksi, makin merah warnanya.',
-            steps: [
-                { label: 'Masukkan 2 mL setiap sampel ke tabung berlabel.', say: 'Siapkan lima tabung baru berisi dua mililiter setiap sampel.', do: [{ a: 'shake', tubes: 'all' }] },
-                { label: 'Tambahkan 2 mL pereaksi Benedict (biru), lalu kocok.', say: 'Tambahkan dua mililiter pereaksi Benedict yang berwarna biru ke setiap tabung, lalu kocok.', do: [{ a: 'drop', name: 'Benedict', color: '#3f7fd0', tubes: 'all', n: 3, tint: .75, add: .12 }, { a: 'shake', tubes: 'all' }] },
-                { label: 'Panaskan dalam penangas air mendidih ±5 menit.', say: 'Panaskan semua tabung dalam penangas air mendidih selama kurang lebih lima menit. Pegang tabung dengan penjepit dan arahkan mulut tabung menjauhi teman.', do: [{ a: 'heat', ms: 3000, off: false }, { a: 'set', tubes: [0, 4], color: '#7fa84a', ms: 700 }, { a: 'set', tubes: [1], color: '#6c9f8a', ms: 500 }, { a: 'set', tubes: [0, 4], color: '#d9a238', ms: 700 }, { a: 'set', tubes: [1], color: '#a9b84a', ms: 500 }, { a: 'heat', ms: 1000 }] },
-                { label: 'Amati warna dan endapan.', say: 'Air kelapa dan larutan glukosa membentuk endapan merah bata, artinya mengandung gula pereduksi. Santan encer berubah hijau kekuningan, artinya gula pereduksinya sedikit. Air ampas hanya biru kehijauan, dan larutan pati tetap biru.', do: [{ a: 'set', tubes: [0, 4], color: '#cf6f35', ppt: '#a83a1e' }, { a: 'set', tubes: [2], color: '#4f97a3', ms: 600 }].concat(cells([['Jingga, endapan merah bata', 'Gula pereduksi (+)'], ['Hijau kekuningan', 'Gula pereduksi sedikit (±)'], ['Biru kehijauan', 'Sangat sedikit/negatif'], ['Tetap biru', 'Negatif'], ['Endapan merah bata', 'Gula pereduksi (+)']])) }
-            ],
-            head: ['Sampel', 'Warna/endapan setelah dipanaskan', 'Kesimpulan'] }
-    };
-    const tA = $('#testsA');
-    tA.innerHTML = Object.keys(LA).map(k => `<button type="button" class="btn sm">Uji ${k}</button>`).join('') + '<div class="codeinfo" id="infoA" style="flex-basis:100%;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--oil);border-radius:14px;padding:12px 14px;margin-top:4px"></div>';
-    const pickA = k => {
-        $$('button', tA).forEach(b => b.classList.toggle('pri', b.textContent === 'Uji ' + k));
-        $('#infoA').innerHTML = LA[k].info;
-        VLab($('#vlA'), { title: 'Praktikum virtual: uji ' + k + ' pada bahan Njeleng', intro: 'Uji ' + k + ' pada air kelapa, santan encer, air ampas, serta pembanding pati dan glukosa. Tekan ▶ Putar praktikum.', tubes: TB5, steps: LA[k].steps, table: { head: LA[k].head, rows: R5 }, h: 380 });
-    };
-    $$('button', tA).forEach(b => b.addEventListener('click', () => pickA(b.textContent.replace('Uji ', ''))));
-    pickA('Iodin');
-    VLab($('#vlB1'), { title: 'Praktikum virtual: kelarutan minyak kelapa', intro: 'Dua tabung berisi 2 mL minyak kelapa hasil Njeleng. Tekan ▶ Putar praktikum.', h: 340,
-        tubes: [{ name: 'Minyak + air', color: '#f4dd8a', vol: .28 }, { name: 'Minyak + etanol', color: '#f4dd8a', vol: .28 }],
-        steps: [
-            { label: 'Masukkan 2 mL minyak kelapa ke dua tabung.', say: 'Kedua tabung berisi dua mililiter minyak kelapa hasil Njeleng yang berwarna kuning jernih.', do: [{ a: 'shake', tubes: 'all' }] },
-            { label: 'Tambahkan 2 mL air ke tabung 1 dan 2 mL etanol 70% ke tabung 2.', say: 'Tambahkan dua mililiter air ke tabung pertama, dan dua mililiter etanol tujuh puluh persen ke tabung kedua.', do: [{ a: 'drop', name: 'Air', color: '#d6ebf7', tubes: [0], n: 3, tint: false, add: .26 }, { a: 'drop', name: 'Etanol 70%', color: '#eef3f7', tubes: [1], n: 3, tint: false, add: .26 }] },
-            { label: 'Kocok kedua tabung.', say: 'Kocok kedua tabung dengan kuat selama beberapa detik.', do: [{ a: 'set', tubes: 'all', color: '#f3ead0', ms: 300 }, { a: 'shake', tubes: 'all' }, { a: 'shake', tubes: 'all' }] },
-            { label: 'Diamkan 2 menit, lalu amati.', say: 'Setelah didiamkan dua menit, minyak dan air memisah menjadi dua lapisan. Minyak berada di atas karena massa jenisnya lebih kecil. Campuran minyak dan etanol tampak keruh lebih lama dan lapisannya lebih tipis, karena etanol kurang polar dibanding air sehingga minyak sedikit lebih mudah bercampur.', do: [{ a: 'wait', ms: 900 }, { a: 'set', tubes: [0], color: '#d6ebf7', layer: '#f2d470', layerH: .5 }, { a: 'set', tubes: [1], color: '#f1e6c4', layer: '#f2d470', layerH: .22 },
-                    { a: 'cell', r: 0, c: 0, v: 'Dua lapisan jelas, minyak di atas' }, { a: 'cell', r: 0, c: 1, v: 'Tidak bercampur' }, { a: 'cell', r: 1, c: 0, v: 'Keruh, lapisan minyak tipis' }, { a: 'cell', r: 1, c: 1, v: 'Sedikit bercampur' }] }
-        ],
-        table: { head: ['Tabung', 'Pengamatan setelah 2 menit', 'Kesimpulan'], rows: ['Minyak kelapa + air', 'Minyak kelapa + etanol 70%'] },
-        end: 'Minyak kelapa bersifat nonpolar, sehingga tidak larut dalam air yang sangat polar. Sekarang jawab pertanyaan diskusi nomor 1.' });
-    const fz = (t, kel, saw, ck, cs, extra) => ({ label: 'Menit ke-' + t, say: 'Menit ke ' + t + '. ' + extra, do: [{ a: 'clock', v: '⏱ ' + t + ' menit' }].concat(kel).concat(saw).concat([{ a: 'cell', r: 0, c: ck, v: cs[0] }, { a: 'cell', r: 1, c: ck, v: cs[1] }]) });
-    VLab($('#vlB2'), { title: 'Praktikum virtual: pembekuan minyak di lemari es', intro: 'Gelas kiri: 20 mL minyak kelapa Njeleng. Gelas kanan: 20 mL minyak goreng sawit kemasan. Tekan ▶ Putar praktikum.', h: 340,
-        tubes: [{ name: 'Minyak kelapa', color: '#f7e9a8', vol: .55 }, { name: 'Minyak sawit', color: '#efc23f', vol: .55 }],
-        steps: [
-            { label: 'Masukkan kedua gelas ke lemari es (bukan freezer).', say: 'Masukkan kedua gelas ke dalam lemari es, bukan ke freezer. Suhu di dalam lemari es sekitar lima sampai delapan derajat Celsius.', do: [{ a: 'fridge' }, { a: 'clock', v: '⏱ 0 menit · ±6 °C' }] },
-            fz(10, [{ a: 'set', tubes: [0], color: '#f3ead0' }], [], 0, ['Cair, mulai keruh', 'Cair, jernih'], 'Minyak kelapa mulai keruh, sedangkan minyak sawit masih cair dan jernih.'),
-            fz(20, [{ a: 'set', tubes: [0], color: '#f5efdc', layer: '#fbf8ee', layerH: .45 }], [], 1, ['Sebagian memadat, putih', 'Cair, jernih'], 'Bagian atas minyak kelapa mulai memadat dan berwarna putih.'),
-            fz(30, [{ a: 'set', tubes: [0], color: '#fbf8ee', layer: '#fffdf6', layerH: 1 }], [], 2, ['Padat, putih', 'Cair, jernih'], 'Minyak kelapa sudah memadat seluruhnya dan berwarna putih. Minyak sawit tetap cair.'),
-            fz(45, [], [{ a: 'set', tubes: [1], color: '#ecc85c' }], 3, ['Padat, putih', 'Cair, sedikit keruh'], 'Minyak sawit mulai sedikit keruh, tetapi masih cair.'),
-            fz(60, [], [{ a: 'set', tubes: [1], color: '#e9cc72' }], 4, ['Padat, putih', 'Cair, keruh'], 'Setelah satu jam, minyak kelapa padat, sedangkan minyak sawit tetap cair dan hanya keruh.'),
-            { label: 'Keluarkan gelas dan biarkan pada suhu kamar.', say: 'Keluarkan kedua gelas dan biarkan pada suhu kamar. Minyak kelapa kembali mencair dalam waktu sekitar sepuluh sampai lima belas menit, karena titik lelehnya sekitar dua puluh empat derajat Celsius, hanya sedikit di bawah suhu kamar.', do: [{ a: 'fridge', on: false }, { a: 'clock', v: '🌡 suhu kamar' }, { a: 'wait', ms: 900 }, { a: 'set', tubes: [0], color: '#f7e9a8', layer: '#f7e9a8', layerH: .01 }, { a: 'set', tubes: [1], color: '#efc23f' }] }
-        ],
-        table: { head: ['Minyak', '10', '20', '30', '45', '60'], rows: ['Minyak kelapa', 'Minyak sawit'] },
-        end: 'Minyak kelapa lebih cepat memadat karena didominasi asam lemak jenuh (terutama asam laurat). Minyak sawit mengandung lebih banyak asam lemak tak jenuh (asam oleat). Lanjutkan ke pertanyaan diskusi nomor 2 dan 3.' });
-}
 
 </script><style>.px8{margin:18px 0 22px}.px8-vid{display:block;width:100%;max-width:340px;margin:10px auto 18px;border-radius:14px;background:#0e1417;border:3px solid #2f453f}.px8-lab{display:block;width:100%;height:900px;border:0;border-radius:14px;background:#f7f3ea}</style>
 <script>window.addEventListener('message',function(e){var d=e.data;if(!d||!d.labH)return;var fs=document.querySelectorAll('iframe.px8-lab');for(var i=0;i<fs.length;i++){if(fs[i].contentWindow===e.source)fs[i].style.height=d.labH+'px'}});</script>
